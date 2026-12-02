@@ -1,0 +1,29 @@
+{
+  "channels": [
+    {
+      "url": "https://www.youtube.com/@fxevolutionvideo",
+      "channel_id": "UCvJZEG5x-DVYZKTz--pS39w"
+    }
+  ],
+  "videos_per_channel": 10,
+  "transcript_languages": ["pl", "en"],
+  "prompt_version": "recommendations_v2",
+  "system_prompt_path": "prompts/recommendations_v2.txt",
+  "gemini_model": "gemini-2.5-flash",
+  "instruments": [
+    "sp500",
+    "gold",
+    "silver",
+    "oil",
+    "btc",
+    "eth",
+    "us 10years bonds",
+    "us 2years bonds",
+    "microsoft",
+    "amazon",
+    "nvidia",
+    "dax",
+    "dolar",
+    "euro"
+  ]
+}

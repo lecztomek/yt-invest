@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+llm_config*.json
+cookies.txt
+.env
+web/node_modules
+web/dist

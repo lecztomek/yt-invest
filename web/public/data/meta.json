@@ -1,0 +1,450 @@
+{
+ "generatedAt": "2026-12-02T12:47:32.693998+00:00",
+ "defaultRunId": "gemini:recommendations_v2",
+ "horizons": [
+  1,
+  5,
+  20
+ ],
+ "passBand": 0.01,
+ "runs": [
+  {
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "promptVersion": "recommendations_v2",
+   "videos": 20,
+   "id": "gemini:recommendations_v2"
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite-preview",
+   "promptVersion": "recommendations_v1",
+   "videos": 2,
+   "id": "gemini:recommendations_v1"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v8",
+   "videos": 2,
+   "id": "groq:recommendations_v8"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v2",
+   "videos": 1,
+   "id": "groq:recommendations_v2"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v3",
+   "videos": 1,
+   "id": "groq:recommendations_v3"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v4",
+   "videos": 1,
+   "id": "groq:recommendations_v4"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v5",
+   "videos": 1,
+   "id": "groq:recommendations_v5"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v6",
+   "videos": 1,
+   "id": "groq:recommendations_v6"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v7",
+   "videos": 1,
+   "id": "groq:recommendations_v7"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v9",
+   "videos": 1,
+   "id": "groq:recommendations_v9"
+  }
+ ],
+ "instruments": [
+  {
+   "key": "sp500",
+   "slug": "sp500",
+   "name": "S&P 500",
+   "ticker": "^GSPC",
+   "group": "Indeksy",
+   "signalCount": 30,
+   "lastClose": 7404.2001953125,
+   "lastDate": "2026-12-01"
+  },
+  {
+   "key": "dax",
+   "slug": "dax",
+   "name": "DAX",
+   "ticker": "^GDAXI",
+   "group": "Indeksy",
+   "signalCount": 1,
+   "lastClose": 25727.720703125,
+   "lastDate": "2026-12-02"
+  },
+  {
+   "key": "gold",
+   "slug": "gold",
+   "name": "Złoto",
+   "ticker": "GC=F",
+   "group": "Surowce",
+   "signalCount": 30,
+   "lastClose": 3662.0,
+   "lastDate": "2026-12-02"
+  },
+  {
+   "key": "silver",
+   "slug": "silver",
+   "name": "Srebro",
+   "ticker": "SI=F",
+   "group": "Surowce",
+   "signalCount": 28,
+   "lastClose": 44.025001525878906,
+   "lastDate": "2026-12-02"
+  },
+  {
+   "key": "oil",
+   "slug": "oil",
+   "name": "Ropa WTI",
+   "ticker": "CL=F",
+   "group": "Surowce",
+   "signalCount": 30,
+   "lastClose": 87.91999816894531,
+   "lastDate": "2026-12-02"
+  },
+  {
+   "key": "btc",
+   "slug": "btc",
+   "name": "Bitcoin",
+   "ticker": "BTC-USD",
+   "group": "Krypto",
+   "signalCount": 30,
+   "lastClose": 59934.37890625,
+   "lastDate": "2026-12-02"
+  },
+  {
+   "key": "eth",
+   "slug": "eth",
+   "name": "Ethereum",
+   "ticker": "ETH-USD",
+   "group": "Krypto",
+   "signalCount": 23,
+   "lastClose": 1682.3800048828125,
+   "lastDate": "2026-12-02"
+  },
+  {
+   "key": "microsoft",
+   "slug": "microsoft",
+   "name": "Microsoft",
+   "ticker": "MSFT",
+   "group": "Akcje",
+   "signalCount": 21,
+   "lastClose": 475.4599914550781,
+   "lastDate": "2026-12-01"
+  },
+  {
+   "key": "amazon",
+   "slug": "amazon",
+   "name": "Amazon",
+   "ticker": "AMZN",
+   "group": "Akcje",
+   "signalCount": 7,
+   "lastClose": 262.4800109863281,
+   "lastDate": "2026-12-01"
+  },
+  {
+   "key": "nvidia",
+   "slug": "nvidia",
+   "name": "Nvidia",
+   "ticker": "NVDA",
+   "group": "Akcje",
+   "signalCount": 27,
+   "lastClose": 156.6699981689453,
+   "lastDate": "2026-12-01"
+  },
+  {
+   "key": "dolar",
+   "slug": "dolar",
+   "name": "Indeks dolara (DXY)",
+   "ticker": "DX-Y.NYB",
+   "group": "Waluty",
+   "signalCount": 30,
+   "lastClose": 104.74400329589844,
+   "lastDate": "2026-12-02"
+  },
+  {
+   "key": "euro",
+   "slug": "euro",
+   "name": "EUR/USD",
+   "ticker": "EURUSD=X",
+   "group": "Waluty",
+   "signalCount": 1,
+   "lastClose": 1.0864840745925903,
+   "lastDate": "2026-12-02"
+  },
+  {
+   "key": "us 10years bonds",
+   "slug": "us_10years_bonds",
+   "name": "US 10Y (futures, cena)",
+   "ticker": "ZN=F",
+   "group": "Obligacje",
+   "signalCount": 7,
+   "lastClose": 105.59375,
+   "lastDate": "2026-12-02"
+  },
+  {
+   "key": "us 2years bonds",
+   "slug": "us_2years_bonds",
+   "name": "US 2Y (futures, cena)",
+   "ticker": "ZT=F",
+   "group": "Obligacje",
+   "signalCount": 9,
+   "lastClose": 101.70703125,
+   "lastDate": "2026-12-02"
+  }
+ ],
+ "videos": [
+  {
+   "id": "q8pyyW-yteg",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-08-26T03:26:24+00:00",
+   "url": "https://www.youtube.com/watch?v=q8pyyW-yteg",
+   "lang": "en"
+  },
+  {
+   "id": "ijBQp104DkE",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-06-24T02:59:03+00:00",
+   "url": "https://www.youtube.com/watch?v=ijBQp104DkE",
+   "lang": "en"
+  },
+  {
+   "id": "ozxv--dgLmw",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-06-14T01:53:16+00:00",
+   "url": "https://www.youtube.com/watch?v=ozxv--dgLmw",
+   "lang": "en"
+  },
+  {
+   "id": "hdLCjzkip_k",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-06-11T02:29:11+00:00",
+   "url": "https://www.youtube.com/watch?v=hdLCjzkip_k",
+   "lang": "en"
+  },
+  {
+   "id": "EfpoEuSVteQ",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-06-10T04:11:42+00:00",
+   "url": "https://www.youtube.com/watch?v=EfpoEuSVteQ",
+   "lang": "en"
+  },
+  {
+   "id": "XHSlQ5qHUHA",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-05-29T03:40:09+00:00",
+   "url": "https://www.youtube.com/watch?v=XHSlQ5qHUHA",
+   "lang": "en"
+  },
+  {
+   "id": "gHPc0xxp1z0",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-05-27T05:39:45+00:00",
+   "url": "https://www.youtube.com/watch?v=gHPc0xxp1z0",
+   "lang": "en"
+  },
+  {
+   "id": "a6135ro83Ls",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-05-22T04:22:01+00:00",
+   "url": "https://www.youtube.com/watch?v=a6135ro83Ls",
+   "lang": "en"
+  },
+  {
+   "id": "SrYITC5quRY",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-05-15T05:16:03+00:00",
+   "url": "https://www.youtube.com/watch?v=SrYITC5quRY",
+   "lang": "en"
+  },
+  {
+   "id": "_0V_a5XubBk",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-05-13T03:51:10+00:00",
+   "url": "https://www.youtube.com/watch?v=_0V_a5XubBk",
+   "lang": "en"
+  },
+  {
+   "id": "zFTZCLiEqfA",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-05-12T04:49:50+00:00",
+   "url": "https://www.youtube.com/watch?v=zFTZCLiEqfA",
+   "lang": "en"
+  },
+  {
+   "id": "eLe2rzUa-DY",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-04-30T05:02:33+00:00",
+   "url": "https://www.youtube.com/watch?v=eLe2rzUa-DY",
+   "lang": "en"
+  },
+  {
+   "id": "xoYnqz4zPHQ",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-04-29T04:38:02+00:00",
+   "url": "https://www.youtube.com/watch?v=xoYnqz4zPHQ",
+   "lang": "en"
+  },
+  {
+   "id": "NtELy5taTWk",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-04-28T05:01:29+00:00",
+   "url": "https://www.youtube.com/watch?v=NtELy5taTWk",
+   "lang": "en"
+  },
+  {
+   "id": "vBVRQnc0Kow",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-04-26T03:41:47+00:00",
+   "url": "https://www.youtube.com/watch?v=vBVRQnc0Kow",
+   "lang": "en"
+  },
+  {
+   "id": "NfCD3UF74ew",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-04-24T03:04:17+00:00",
+   "url": "https://www.youtube.com/watch?v=NfCD3UF74ew",
+   "lang": "en"
+  },
+  {
+   "id": "SotOfjAReno",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-04-23T03:33:31+00:00",
+   "url": "https://www.youtube.com/watch?v=SotOfjAReno",
+   "lang": "en"
+  },
+  {
+   "id": "zRhysXNGawA",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-22T04:52:38+00:00",
+   "url": "https://www.youtube.com/watch?v=zRhysXNGawA",
+   "lang": "en"
+  },
+  {
+   "id": "i12WCJUE4zM",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-21T06:16:31+00:00",
+   "url": "https://www.youtube.com/watch?v=i12WCJUE4zM",
+   "lang": "en"
+  },
+  {
+   "id": "lWaei_4JSxU",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-17T04:12:49+00:00",
+   "url": "https://www.youtube.com/watch?v=lWaei_4JSxU",
+   "lang": "en"
+  },
+  {
+   "id": "9b74RqtDvHU",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-16T05:47:12+00:00",
+   "url": "https://www.youtube.com/watch?v=9b74RqtDvHU",
+   "lang": "en"
+  },
+  {
+   "id": "n1YCHFA4uKg",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-15T03:14:22+00:00",
+   "url": "https://www.youtube.com/watch?v=n1YCHFA4uKg",
+   "lang": "en"
+  },
+  {
+   "id": "RXjTAR1CRy0",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-14T02:48:23+00:00",
+   "url": "https://www.youtube.com/watch?v=RXjTAR1CRy0",
+   "lang": "en"
+  },
+  {
+   "id": "4U2ApEVNOLw",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-13T07:46:09+00:00",
+   "url": "https://www.youtube.com/watch?v=4U2ApEVNOLw",
+   "lang": "en"
+  },
+  {
+   "id": "-K_or7zNHDw",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-10T03:36:24+00:00",
+   "url": "https://www.youtube.com/watch?v=-K_or7zNHDw",
+   "lang": "en"
+  },
+  {
+   "id": "VD2NvQxPt70",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-09T03:10:34+00:00",
+   "url": "https://www.youtube.com/watch?v=VD2NvQxPt70",
+   "lang": "en"
+  },
+  {
+   "id": "tCWqA9gcm-U",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-08T01:35:38+00:00",
+   "url": "https://www.youtube.com/watch?v=tCWqA9gcm-U",
+   "lang": "en"
+  },
+  {
+   "id": "tIzPT6ZgtRM",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-07T05:32:40+00:00",
+   "url": "https://www.youtube.com/watch?v=tIzPT6ZgtRM",
+   "lang": "en"
+  },
+  {
+   "id": "WNzMMsZsVcI",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-06T00:32:47+00:00",
+   "url": "https://www.youtube.com/watch?v=WNzMMsZsVcI",
+   "lang": "en"
+  },
+  {
+   "id": "BPp6MGweNdw",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-02T04:08:23+00:00",
+   "url": "https://www.youtube.com/watch?v=BPp6MGweNdw",
+   "lang": "en"
+  },
+  {
+   "id": "KgB1oa1E4rk",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-04-01T04:03:18+00:00",
+   "url": "https://www.youtube.com/watch?v=KgB1oa1E4rk",
+   "lang": "en"
+  },
+  {
+   "id": "1_BnxF7fhpk",
+   "channel": "FX Evolution",
+   "publishedAt": "2026-03-20T03:17:41+00:00",
+   "url": "https://www.youtube.com/watch?v=1_BnxF7fhpk",
+   "lang": "en"
+  }
+ ]
+}
