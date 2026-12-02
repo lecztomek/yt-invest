@@ -13,8 +13,8 @@
   ],
   "max_analyses_per_run": 4,
   "transcript_languages": [
-    "pl",
-    "en"
+    "en",
+    "pl"
   ],
   "prompt_version": "recommendations_v2",
   "system_prompt_path": "prompts/recommendations_v2.txt",
