@@ -73,6 +73,10 @@
       "description": "Nvidia stock (NVDA)"
     },
     {
+      "key": "anthropic",
+      "description": "Anthropic stock (ticker ANT, listed on Nasdaq since November 2026; aliases: ANT, Anthropic IPO)"
+    },
+    {
       "key": "dolar",
       "description": "US Dollar Index (DXY, 'the dollar')"
     },

@@ -30,6 +30,7 @@ INSTRUMENTS: dict[str, dict] = {
     "microsoft": {"ticker": "MSFT", "name": "Microsoft", "group": "Akcje"},
     "amazon": {"ticker": "AMZN", "name": "Amazon", "group": "Akcje"},
     "nvidia": {"ticker": "NVDA", "name": "Nvidia", "group": "Akcje"},
+    "anthropic": {"ticker": "ANT", "name": "Anthropic", "group": "Akcje"},
     "dolar": {"ticker": "DX-Y.NYB", "name": "Indeks dolara (DXY)", "group": "Waluty"},
     "euro": {"ticker": "EURUSD=X", "name": "EUR/USD", "group": "Waluty"},
     "us 10years bonds": {"ticker": "ZN=F", "name": "US 10Y (futures, cena)", "group": "Obligacje"},
