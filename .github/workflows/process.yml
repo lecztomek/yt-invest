@@ -12,6 +12,13 @@ on:
   schedule:
     - cron: "23 7,15,23 * * *" # odswiezenie cen 3x dziennie, nawet bez nowych filmow
   workflow_dispatch:
+    inputs:
+      max_transcripts:
+        description: "Maks. transkrypcji przez Gemini w tym przebiegu (pusto = z configu)"
+        default: ""
+      max_analyses:
+        description: "Maks. analiz w tym przebiegu (pusto = z configu)"
+        default: ""
 
 permissions:
   contents: write
@@ -41,11 +48,11 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Transkrypcje przez Gemini (zapas, gdy YouTube blokuje)
-        run: python pipeline.py transcripts-gemini
+        run: python pipeline.py transcripts-gemini ${{ github.event.inputs.max_transcripts && format('--max {0}', github.event.inputs.max_transcripts) || '' }}
         continue-on-error: true
 
       - name: Analiza Gemini
-        run: python pipeline.py analyze
+        run: python pipeline.py analyze ${{ github.event.inputs.max_analyses && format('--max {0}', github.event.inputs.max_analyses) || '' }}
         continue-on-error: true # nawet przy bledach Gemini odswiezamy strone
 
       - name: Eksport danych strony
