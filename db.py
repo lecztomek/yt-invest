@@ -72,7 +72,21 @@ SCHEMA = [
     )""",
 ]
 
-TABLES = ["transcripts", "llm_runs", "llm_recommendations", "pipeline_failures"]
+SCHEMA.append(
+    """CREATE TABLE IF NOT EXISTS pipeline_log (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        stage TEXT NOT NULL,
+        finished_at TEXT NOT NULL,
+        ok INTEGER NOT NULL DEFAULT 0,
+        failed INTEGER NOT NULL DEFAULT 0,
+        pending INTEGER,
+        cost_usd REAL,
+        note TEXT,
+        run_url TEXT
+    )"""
+)
+
+TABLES = ["transcripts", "llm_runs", "llm_recommendations", "pipeline_failures", "pipeline_log"]
 
 
 class BaseDB:

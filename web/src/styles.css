@@ -144,3 +144,7 @@ td.miss { color: var(--neg); }
 .short-up { color: var(--pos) !important; } .short-down { color: var(--neg) !important; }
 .level-target { color: #2563eb !important; } .level-support { color: var(--pos) !important; }
 .level-resistance { color: var(--neg) !important; } .level-stop { color: #9333ea !important; }
+.link { color: #2563eb; }
+.pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 16px; }
+.step { display: flex; gap: 10px; align-items: flex-start; }
+.step-n { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }

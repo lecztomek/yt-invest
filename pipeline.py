@@ -221,6 +221,23 @@ def is_youtube_block(e: Exception) -> bool:
 
 # ======================================================================= failures
 
+def run_url() -> str | None:
+    if os.environ.get("GITHUB_RUN_ID"):
+        return f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ.get('GITHUB_REPOSITORY')}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+    return None
+
+
+def log_stage(db: dbmod.BaseDB, stage: str, ok: int, failed: int = 0, pending: int | None = None,
+              cost: float | None = None, note: str | None = None) -> None:
+    """Wpis do historii przebiegow (pokazywanej na stronie "Stan danych"). Bledy zapisu nie przerywaja etapu."""
+    try:
+        db.insert_many("pipeline_log", ["stage", "finished_at", "ok", "failed", "pending", "cost_usd", "note", "run_url"],
+                       [[stage, now_iso(), ok, failed, pending, round(cost, 4) if cost is not None else None, note, run_url()]],
+                       on_conflict="ABORT")
+    except Exception as e:  # noqa: BLE001
+        log(f"[WARN] nie zapisano historii przebiegu: {e}")
+
+
 def record_failure(db: dbmod.BaseDB, video_id: str, stage: str, error: str) -> None:
     db.execute(
         """INSERT INTO pipeline_failures (youtube_video_id, stage, error, attempts, last_attempt_at)
@@ -299,6 +316,8 @@ def cmd_transcripts(args, cfg: dict, db: dbmod.BaseDB) -> int:
             log(f"  [SAVED] {v['id']} ({tr['language_code']}, {len(tr['text'])} znakow, {v['published_at']})")
 
     log(f"[DONE] transkrypcje: zapisano={saved}, bledy={failed}, blokada={blocked}")
+    log_stage(db, "transcripts-youtube", saved, failed,
+              note="YouTube blokuje IP komputera" if blocked else None)
     return 3 if blocked and not saved else 0
 
 
@@ -369,6 +388,8 @@ def cmd_transcripts_gemini(args, cfg: dict, db: dbmod.BaseDB) -> int:
         log(f"  [SAVED] {v['id']} {v['published_at'][:10]} {len(text)} znakow, ~${c:.3f} | {v['title']}")
 
     log(f"[DONE] transkrypcje Gemini: zapisano={done}, koszt ~${cost:.2f}")
+    if todo[:max_new]:
+        log_stage(db, "transcripts-gemini", done, len(todo[:max_new]) - done, pending=len(todo) - done, cost=cost)
     return 0
 
 
@@ -413,6 +434,7 @@ def cmd_analyze(args, cfg: dict, db: dbmod.BaseDB) -> int:
     todo = pending[:max_runs]
     log(f"[ANALYZE] {len(pending)} filmow czeka na analize, w tym przebiegu {len(todo)} ({model}, {prompt_version})")
     done = failed = 0
+    total_cost = 0.0
 
     for t in todo:
         vid = t["youtube_video_id"]
@@ -423,6 +445,7 @@ def cmd_analyze(args, cfg: dict, db: dbmod.BaseDB) -> int:
             batch = llm.call_gemini(api_keys=keys, model=model, system_prompt=system_prompt, user_prompt=prompt,
                                     thinking_budget=cfg.get("analysis_thinking_budget"))
             cost = getattr(batch, "_cost", 0.0)
+            total_cost += cost
             items = llm.normalize(batch, inst_keys)
             save_analysis(db, vid, t["channel_name"], t["published_at"], provider, model, prompt_version, items)
             clear_failure(db, vid)
@@ -441,6 +464,8 @@ def cmd_analyze(args, cfg: dict, db: dbmod.BaseDB) -> int:
             failed += 1
 
     log(f"[DONE] analiza: ok={done}, bledy={failed}, zostalo={len(pending) - done}")
+    if todo or failed:
+        log_stage(db, "analyze", done, failed, pending=len(pending) - done, cost=total_cost)
     return 1 if failed and not done else 0
 
 

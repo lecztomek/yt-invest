@@ -4,6 +4,7 @@ import { Dashboard } from "./pages/Dashboard";
 import { InstrumentPage } from "./pages/InstrumentPage";
 import { VideoPage } from "./pages/VideoPage";
 import { StatsPage } from "./pages/StatsPage";
+import { StatusPage } from "./pages/StatusPage";
 import { STRATEGIES, type StrategyRules } from "./strategy";
 
 interface Ctx {
@@ -79,6 +80,7 @@ export function App() {
   if (section === "i" && param) page = <InstrumentPage slug={decodeURIComponent(param)} />;
   else if (section === "v" && param) page = <VideoPage id={decodeURIComponent(param)} />;
   else if (section === "stats") page = <StatsPage />;
+  else if (section === "status") page = <StatusPage />;
   else page = <Dashboard />;
 
   return (
@@ -91,6 +93,7 @@ export function App() {
           <nav>
             <a href="#/" className={!section ? "active" : ""}>Przegląd</a>
             <a href="#/stats" className={section === "stats" ? "active" : ""}>Skuteczność</a>
+            <a href="#/status" className={section === "status" ? "active" : ""}>Stan danych</a>
           </nav>
           <div className="controls">
             <label>

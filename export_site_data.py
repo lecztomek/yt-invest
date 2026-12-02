@@ -95,6 +95,42 @@ def write_json(path: Path, data, pretty: bool = False) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def build_status(db, cfg: dict, runs: list[dict]) -> dict:
+    """Stan danych dla strony: zrodla transkrypcji, kolejka analiz, historia przebiegow, bledy."""
+    pv = cfg.get("prompt_version")
+    since = (datetime.now(timezone.utc) - timedelta(days=cfg.get("backfill_days", 30))).isoformat()
+    src = db.query(
+        """SELECT CASE WHEN language_name LIKE 'gemini:%' THEN 'gemini' ELSE 'youtube' END AS source,
+                  COUNT(*) AS n, MIN(published_at) AS oldest, MAX(published_at) AS newest, MAX(created_at) AS last_added
+           FROM transcripts GROUP BY 1""")
+    pending = db.query(
+        """SELECT COUNT(*) AS n FROM transcripts t WHERE t.published_at >= ? AND NOT EXISTS (
+               SELECT 1 FROM llm_runs r WHERE r.youtube_video_id = t.youtube_video_id AND r.provider = 'gemini'
+               AND r.prompt_version = ?)""", [since, pv])[0]["n"]
+    try:
+        history = db.query("SELECT * FROM pipeline_log ORDER BY id DESC LIMIT 40")
+    except Exception:  # noqa: BLE001
+        history = []
+    failures = db.query(
+        "SELECT youtube_video_id, stage, error, attempts, last_attempt_at FROM pipeline_failures ORDER BY last_attempt_at DESC LIMIT 20")
+    spent = sum(h["cost_usd"] or 0 for h in history)
+    return {
+        "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "promptVersion": pv,
+        "backfillDays": cfg.get("backfill_days"),
+        "limits": {k: cfg.get(k) for k in ("daily_limit_gemini_transcripts", "daily_limit_analyses",
+                                           "max_gemini_transcripts_per_run", "max_analyses_per_run")},
+        "models": {"transcribe": cfg.get("gemini_transcribe_model"), "analyze": cfg.get("gemini_model")},
+        "sources": src,
+        "pendingAnalyses": pending,
+        "runs": runs,
+        "history": history,
+        "failures": failures,
+        "recentCostUsd": round(spent, 3),
+        "actionsUrl": "https://github.com/lecztomek/yt-invest/actions",
+    }
+
+
 def export(db, cfg: dict, out: Path = OUT_DIR) -> int:
     videos = {
         r["youtube_video_id"]: {
@@ -197,6 +233,7 @@ def export(db, cfg: dict, out: Path = OUT_DIR) -> int:
         "videos": sorted(videos.values(), key=lambda v: v["publishedAt"] or "", reverse=True),
     }, pretty=True)
     write_json(out / "signals.json", all_signals)
+    write_json(out / "status.json", build_status(db, cfg, runs), pretty=True)
     print(f"[DONE] eksport: {len(all_signals)} sygnalow, {len(videos)} filmow, {len(runs)} wariantow -> {out}")
     return 0
 
