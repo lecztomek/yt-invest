@@ -151,7 +151,8 @@ TRANSCRIBE_PROMPT = """Transcribe the spoken content of this video verbatim, in 
 - Skip music and filler sounds. Do not summarize or shorten."""
 
 # orientacyjne ceny za 1M tokenow (USD) do logowania kosztu
-PRICES = {"gemini-2.5-flash": (0.30, 2.50), "gemini-2.5-flash-lite": (0.10, 0.40), "gemini-3-flash-preview": (0.50, 3.00)}
+PRICES = {"gemini-2.5-flash": (0.30, 2.50), "gemini-2.5-flash-lite": (0.10, 0.40), "gemini-3-flash-preview": (0.50, 3.00),
+          "gemini-3.5-flash-lite": (0.30, 2.50)}
 
 
 def usage_cost(model: str, usage) -> tuple[int, int, float]:
@@ -171,6 +172,7 @@ def transcribe_youtube(*, api_keys: list[str], model: str, video_url: str, fps: 
     keys = [k for k in api_keys if k]
     random.shuffle(keys)
     last = None
+    use_thinking_cfg = True
     for rnd in range(3):
         for key in keys:
             client = genai.Client(api_key=key)
@@ -186,9 +188,12 @@ def transcribe_youtube(*, api_keys: list[str], model: str, video_url: str, fps: 
                         temperature=0,
                         media_resolution=types.MediaResolution.MEDIA_RESOLUTION_LOW,
                         max_output_tokens=65536,
-                        thinking_config=types.ThinkingConfig(thinking_budget=0),
+                        # bez "myslenia" - do przepisywania mowy niepotrzebne, a platne jak odpowiedz
+                        thinking_config=types.ThinkingConfig(thinking_budget=0) if use_thinking_cfg else None,
                     ),
                 )
+                inp, out, cost = usage_cost(model, resp.usage_metadata)
+                print(f"    [USAGE] wejscie={inp} tok, wyjscie={out} tok, ~${cost:.4f} (cennik tekstowy; audio moze byc drozsze)", flush=True)
                 text = (resp.text or "").strip()
                 if len(text) < 200:
                     raise RuntimeError(f"Za krotka transkrypcja ({len(text)} znakow)")
@@ -196,6 +201,9 @@ def transcribe_youtube(*, api_keys: list[str], model: str, video_url: str, fps: 
             except Exception as e:  # noqa: BLE001
                 last = e
                 msg = str(e)
+                if use_thinking_cfg and "thinking" in msg.lower() and "400" in msg:
+                    use_thinking_cfg = False  # model nie przyjmuje thinking_budget=0 - ponow bez tego ustawienia
+                    continue
                 if _is_daily_quota(msg):
                     continue
                 if not _is_retryable(msg):
