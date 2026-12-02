@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T15:00:17.005080+00:00",
+ "generatedAt": "2026-12-02T15:11:48.537139+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,7 +13,7 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 33
+   "videos": 47
   },
   {
    "id": "gemini:recommendations_v2",
@@ -21,6 +21,13 @@
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v2",
    "videos": 32
+  },
+  {
+   "id": "gemini:recommendations_v10",
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "promptVersion": "recommendations_v10",
+   "videos": 15
   },
   {
    "id": "gemini:recommendations_v1",
@@ -35,13 +42,6 @@
    "model": "openai/gpt-oss-20b",
    "promptVersion": "recommendations_v8",
    "videos": 2
-  },
-  {
-   "id": "gemini:recommendations_v10",
-   "provider": "gemini",
-   "model": "gemini-2.5-flash",
-   "promptVersion": "recommendations_v10",
-   "videos": 1
   },
   {
    "id": "groq:recommendations_v2",
@@ -100,8 +100,8 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 76,
-   "lastClose": 7414.89990234375,
+   "signalCount": 104,
+   "lastClose": 7414.02978515625,
    "lastDate": "2026-12-02"
   },
   {
@@ -110,8 +110,8 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 2,
-   "lastClose": 27396.1796875,
+   "signalCount": 30,
+   "lastClose": 27388.12109375,
    "lastDate": "2026-12-02"
   },
   {
@@ -120,8 +120,8 @@
    "name": "DAX",
    "ticker": "^GDAXI",
    "group": "Indeksy",
-   "signalCount": 19,
-   "lastClose": 25773.69921875,
+   "signalCount": 21,
+   "lastClose": 25827.369140625,
    "lastDate": "2026-12-02"
   },
   {
@@ -130,8 +130,8 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 76,
-   "lastClose": 3686.60009765625,
+   "signalCount": 98,
+   "lastClose": 3677.699951171875,
    "lastDate": "2026-12-02"
   },
   {
@@ -140,8 +140,8 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 72,
-   "lastClose": 44.915000915527344,
+   "signalCount": 84,
+   "lastClose": 44.724998474121094,
    "lastDate": "2026-12-02"
   },
   {
@@ -150,8 +150,8 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 76,
-   "lastClose": 87.77999877929688,
+   "signalCount": 102,
+   "lastClose": 87.83000183105469,
    "lastDate": "2026-12-02"
   },
   {
@@ -160,8 +160,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 76,
-   "lastClose": 59525.12890625,
+   "signalCount": 100,
+   "lastClose": 59387.98046875,
    "lastDate": "2026-12-02"
   },
   {
@@ -170,8 +170,8 @@
    "name": "Ethereum",
    "ticker": "ETH-USD",
    "group": "Krypto",
-   "signalCount": 48,
-   "lastClose": 1667.280029296875,
+   "signalCount": 50,
+   "lastClose": 1663.489990234375,
    "lastDate": "2026-12-02"
   },
   {
@@ -180,8 +180,8 @@
    "name": "Microsoft",
    "ticker": "MSFT",
    "group": "Akcje",
-   "signalCount": 44,
-   "lastClose": 473.2049865722656,
+   "signalCount": 48,
+   "lastClose": 474.20001220703125,
    "lastDate": "2026-12-02"
   },
   {
@@ -190,8 +190,8 @@
    "name": "Amazon",
    "ticker": "AMZN",
    "group": "Akcje",
-   "signalCount": 20,
-   "lastClose": 264.20001220703125,
+   "signalCount": 24,
+   "lastClose": 262.6199951171875,
    "lastDate": "2026-12-02"
   },
   {
@@ -200,8 +200,8 @@
    "name": "Nvidia",
    "ticker": "NVDA",
    "group": "Akcje",
-   "signalCount": 68,
-   "lastClose": 150.77499389648438,
+   "signalCount": 96,
+   "lastClose": 151.8000030517578,
    "lastDate": "2026-12-02"
   },
   {
@@ -210,8 +210,8 @@
    "name": "Anthropic",
    "ticker": "ANT",
    "group": "Akcje",
-   "signalCount": 0,
-   "lastClose": 111.06999969482422,
+   "signalCount": 22,
+   "lastClose": 113.58059692382812,
    "lastDate": "2026-12-02"
   },
   {
@@ -220,8 +220,8 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 76,
-   "lastClose": 104.72000122070312,
+   "signalCount": 102,
+   "lastClose": 104.7249984741211,
    "lastDate": "2026-12-02"
   },
   {
@@ -231,7 +231,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 2,
-   "lastClose": 1.0860122442245483,
+   "lastClose": 1.0857763290405273,
    "lastDate": "2026-12-02"
   },
   {
@@ -240,8 +240,8 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 26,
-   "lastClose": 105.53125,
+   "signalCount": 48,
+   "lastClose": 105.515625,
    "lastDate": "2026-12-02"
   },
   {
@@ -250,8 +250,8 @@
    "name": "US 2Y (futures, cena)",
    "ticker": "ZT=F",
    "group": "Obligacje",
-   "signalCount": 28,
-   "lastClose": 101.6953125,
+   "signalCount": 40,
+   "lastClose": 101.69921875,
    "lastDate": "2026-12-02"
   }
  ],
@@ -263,6 +263,118 @@
    "url": "https://www.youtube.com/watch?v=mwk_5BRSZd8",
    "lang": "en",
    "title": "A Sad Day! SP500, Nasdaq, NVDA, Warren Buffett"
+  },
+  {
+   "id": "I5-Q8aHYvd4",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-01T04:08:20+00:00",
+   "url": "https://www.youtube.com/watch?v=I5-Q8aHYvd4",
+   "lang": "en",
+   "title": "Wall Street Insiders Are Doing Something Strange… SP500, NVDA, Nasdaq, GOLD"
+  },
+  {
+   "id": "1JGyaeD7_ok",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-30T11:32:38+00:00",
+   "url": "https://www.youtube.com/watch?v=1JGyaeD7_ok",
+   "lang": "en",
+   "title": "Monday 30th US Open Stream: Is This Market Rally Real Or Something Else? SP500, Nasdaq, NVDA, ANT."
+  },
+  {
+   "id": "x2-du3iC5z4",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-26T01:21:53+00:00",
+   "url": "https://www.youtube.com/watch?v=x2-du3iC5z4",
+   "lang": "en",
+   "title": "The Worlds Biggest Bear Goes BULLISH??? SP500, NVDA, Nasdaq"
+  },
+  {
+   "id": "45OVJhoxxA4",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-25T02:47:25+00:00",
+   "url": "https://www.youtube.com/watch?v=45OVJhoxxA4",
+   "lang": "en",
+   "title": "This Has Only Happened 3 Other Times... (SP500, NVDA, ANT, Nasdaq)"
+  },
+  {
+   "id": "TcIC2lEA3Ss",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-24T04:29:30+00:00",
+   "url": "https://www.youtube.com/watch?v=TcIC2lEA3Ss",
+   "lang": "en",
+   "title": "That Was Absolutely Crazy… (NVDA, SPY, NASDAQ, JENSEN)"
+  },
+  {
+   "id": "UnqUWSByULk",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-23T11:42:05+00:00",
+   "url": "https://www.youtube.com/watch?v=UnqUWSByULk",
+   "lang": "en",
+   "title": "Monday US Open Stream: Markets Flash Crash But Will They Bounce This Week? SP500, Nasdaq, NVDA, ANT"
+  },
+  {
+   "id": "cbh0ZJ5SWRQ",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-21T06:12:47+00:00",
+   "url": "https://www.youtube.com/watch?v=cbh0ZJ5SWRQ",
+   "lang": "en",
+   "title": "This Stock Market Crash Is Different… (SP500, Nasdaq, ANT, NVDA)"
+  },
+  {
+   "id": "LFVAd-aLxKI",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-20T03:31:57+00:00",
+   "url": "https://www.youtube.com/watch?v=LFVAd-aLxKI",
+   "lang": "en",
+   "title": "Has Wall Street Just Trapped “DUMB MONEY”? (SP500, Nasdaq, ANT, NVDA)"
+  },
+  {
+   "id": "NHTQVyClQgE",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-19T04:52:10+00:00",
+   "url": "https://www.youtube.com/watch?v=NHTQVyClQgE",
+   "lang": "en",
+   "title": "Nothing Good Happens Here... (SP500, QQQ, NVDA, ANT)"
+  },
+  {
+   "id": "oJDnHMQJVyw",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-18T04:58:45+00:00",
+   "url": "https://www.youtube.com/watch?v=oJDnHMQJVyw",
+   "lang": "en",
+   "title": "The Most Important Time For Markets Is Here... (SP500, QQQ, NVDA)"
+  },
+  {
+   "id": "eOMsEUN3Ljc",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-17T05:03:57+00:00",
+   "url": "https://www.youtube.com/watch?v=eOMsEUN3Ljc",
+   "lang": "en",
+   "title": "Huge Wall Street Positions Get Liquidated… (SP500, NVDA, ANT, QQQ, SMH)"
+  },
+  {
+   "id": "acvme17FM90",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-14T03:38:39+00:00",
+   "url": "https://www.youtube.com/watch?v=acvme17FM90",
+   "lang": "en",
+   "title": "The Worlds Biggest Bear Just Did This… (SP500, NVDA, SOXX, QQQ)"
+  },
+  {
+   "id": "rzrFRZPikNk",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-13T05:33:13+00:00",
+   "url": "https://www.youtube.com/watch?v=rzrFRZPikNk",
+   "lang": "en",
+   "title": "This Is Shocking... (NVDA, SPY, QQQ, SOXX)"
+  },
+  {
+   "id": "vBojT7plNkY",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-11T03:38:17+00:00",
+   "url": "https://www.youtube.com/watch?v=vBojT7plNkY",
+   "lang": "en",
+   "title": "The 2nd Largest Retail Trader Ever... (SP500, NVDA, SOXX, QQQ)"
   },
   {
    "id": "q8pyyW-yteg",
