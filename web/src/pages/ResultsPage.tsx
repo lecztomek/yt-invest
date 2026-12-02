@@ -68,17 +68,16 @@ export function ResultsPage() {
           <div className="stat-value">{hit.rate != null ? Math.round(hit.rate * 100) + "%" : "–"}</div>
           <div className="stat-sub">{hit.hits} z {hit.n} zmian kup↔sprzedaj trafionych po {HORIZON} sesjach</div>
         </div>
-        <div className="stat">
-          <div className="stat-label">Strategia, średnio na instrument</div>
-          <div className={`stat-value ${avgStrat != null && avgHold != null ? (avgStrat >= avgHold ? "pos" : "neg") : ""}`}>{fmtPct(avgStrat)}</div>
-          <div className="stat-sub">kup i trzymaj: {fmtPct(avgHold)} · lepiej na {beat} z {rows.length}</div>
-        </div>
+
 
       </section>
 
       <div className="card chart-card">
         <div className="card-head">
-          <h2>Strategia vs kup i trzymaj</h2>
+          <h2>
+            Granie pod jego sygnały: <span className={avgStrat != null && avgHold != null && avgStrat >= avgHold ? "pos" : "neg"}>{fmtPct(avgStrat)}</span>{" "}
+            <span className="muted small">średnio na instrument · kup i trzymaj {fmtPct(avgHold)} · lepiej na {beat} z {rows.length}</span>
+          </h2>
           <StrategySelect />
         </div>
         <div className="bars">

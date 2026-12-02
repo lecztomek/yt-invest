@@ -56,6 +56,26 @@ export function stanceChanges(signals: Signal[]): Signal[] {
   return out;
 }
 
+/** Stanowisko autora na kazda sesje: +1 od sygnalu "kup" do zmiany zdania, -1 dla "sprzedaj", 0 gdy brak.
+ *  Stanowisko wygasa, jesli autor go nie potwierdzil przez `expireDays` dni (np. przerwa w danych). */
+export function stanceByDay(signals: Signal[], candles: { time: string }[], expireDays = 21): number[] {
+  const calls = signals.filter((s) => isCall(s) && s.entryDate).sort((a, b) => a.entryDate!.localeCompare(b.entryDate!));
+  const out: number[] = [];
+  let i = 0;
+  let cur = 0;
+  let lastConfirm = "";
+  for (const c of candles) {
+    while (i < calls.length && calls[i].entryDate! <= c.time) {
+      cur = Math.sign(calls[i].score);
+      lastConfirm = calls[i].entryDate!;
+      i++;
+    }
+    const age = lastConfirm ? (Date.parse(c.time) - Date.parse(lastConfirm)) / 86400000 : Infinity;
+    out.push(age <= expireDays ? cur : 0);
+  }
+  return out;
+}
+
 /** Trafnosc oczekiwan krotkoterminowych ("w tym tygodniu w gore/dol") po N sesjach. */
 export function shortTermStats(signals: Signal[], horizon = 5): HitStats {
   let n = 0, hits = 0, sum = 0;

@@ -1,12 +1,13 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useData } from "../App";
-import { directionalStats, fmtDate, fmtPct, fmtPrice, isCall, moveSince, plural, shortTermStats, stanceChanges, type Signal } from "../data";
-import { sparkPoints, useAllPrices } from "../hooks";
+import { directionalStats, fmtDate, fmtPct, isCall, moveSince, plural, shortTermStats, stanceChanges, type Signal } from "../data";
+import { sparkBands, sparkPoints, useAllPrices } from "../hooks";
 
 /** Strona glowna: "co autor mowi teraz" - jedno zdanie na gorze, karty instrumentow nizej. */
 export function NowPage() {
   const { meta, signals } = useData();
   const prices = useAllPrices(meta);
+  const [showAll, setShowAll] = useState(false);
 
   const cards = useMemo(() => {
     return meta.instruments
@@ -14,10 +15,9 @@ export function NowPage() {
         const sigs = signals.filter((s) => s.instrument === inst.key).sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
         const lastDir = [...sigs].reverse().find((s) => isCall(s) && s.entryPrice);
         const c = prices[inst.key];
-        const now = c?.[c.length - 1]?.close ?? inst.lastClose;
         const move = lastDir ? moveSince(lastDir.entryDate, lastDir.entryPrice, c) : null;
         const right = move == null || !lastDir ? null : (move > 0) === (lastDir.score > 0);
-        return { inst, sigs, lastDir, now, move, right, spark: sparkPoints(c) };
+        return { inst, sigs, lastDir, move, right, spark: sparkPoints(c), bands: sparkBands(c, sigs) };
       })
       .filter((x) => x.sigs.length)
       .sort((a, b) => b.sigs.length - a.sigs.length);
@@ -57,40 +57,36 @@ export function NowPage() {
         </div>
       </section>
 
-      <h2 className="section-title">
-        Instrumenty <span className="muted small">ostatni wyraźny sygnał i ruch kursu od tamtego dnia</span>
-      </h2>
+      <div className="muted small" style={{ margin: "4px 0 10px" }}>
+        Tło wykresu: <span className="pos strong">zielone</span> gdy autor mówi „kup”, <span className="neg strong">czerwone</span> gdy „sprzedaj” – ostatnie 60 sesji.
+      </div>
       <div className="card-grid">
-        {cards.map(({ inst, lastDir, now, move, right, spark }) => (
+        {cards.filter((c) => showAll || fresh(c.lastDir)).map(({ inst, lastDir, move, right, spark, bands }) => (
           <a key={inst.key} href={`#/i/${inst.slug}`} className="icard">
             <div className="icard-head">
               <b>{inst.name}</b>
-              <span className="muted small">{fmtPrice(now)}</span>
+              {lastDir && (
+                <span className={`pill ${lastDir.score > 0 ? "pill-up" : "pill-down"}`}>{lastDir.score > 0 ? "▲ kup" : "▼ sprzedaj"}</span>
+              )}
             </div>
             <svg viewBox="0 0 200 40" preserveAspectRatio="none" className="spark" aria-hidden="true">
+              {bands.map((b, i) => (
+                <rect key={i} x={b.x} y={0} width={b.width} height={40} className={b.up ? "band-up" : "band-down"} />
+              ))}
               <polyline points={spark} />
             </svg>
-            {lastDir ? (
-              <>
-                <div className="icard-call">
-                  <span className={`pill ${lastDir.score > 0 ? "pill-up" : "pill-down"}`}>
-                    {lastDir.score > 0 ? "▲" : "▼"} {lastDir.score > 0 ? (lastDir.score > 1 ? "Mocne kup" : "Kup") : lastDir.score < -1 ? "Mocne sprzedaj" : "Sprzedaj"}
-                  </span>
-                  <span className="muted small">od {fmtDate(lastDir.publishedAt)}</span>
-                </div>
-                <div className="icard-foot">
-                  <span className="muted small">kurs od sygnału</span>
-                  <span className={right == null ? "muted" : right ? "pos strong" : "neg strong"}>
-                    {move == null ? "za wcześnie" : fmtPct(move)} {right == null ? "" : right ? "✓" : "✗"}
-                  </span>
-                </div>
-              </>
-            ) : (
-              <div className="muted small">tylko neutralne wzmianki</div>
-            )}
+            <div className="icard-foot">
+              <span className="muted small">{lastDir ? `od ${fmtDate(lastDir.publishedAt)}` : "brak sygnału"}</span>
+              <span className={right == null ? "muted small" : right ? "pos strong" : "neg strong"}>
+                {lastDir ? (move == null ? "za wcześnie" : `${fmtPct(move)} ${right ? "✓" : "✗"}`) : ""}
+              </span>
+            </div>
           </a>
         ))}
       </div>
+      <button type="button" className="btn link-btn" onClick={() => setShowAll(!showAll)}>
+        {showAll ? "Tylko z ostatnich 30 dni" : `Pokaż wszystkie instrumenty (${cards.length})`}
+      </button>
     </>
   );
 }

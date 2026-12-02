@@ -239,3 +239,24 @@ td.miss { color: var(--neg); }
 }
 .stype { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
 .stype-forecast, .stype-action { color: #1d4ed8; border-color: #93c5fd; }
+.lead { font-size: 16px; line-height: 1.7; margin: 8px 0 16px; }
+.link-btn { margin-top: 12px; }
+.sig-row { display: grid; grid-template-columns: 90px 100px 1fr 90px; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.sig-row:hover { text-decoration: none; background: var(--hl); }
+.sig-row.selected { background: var(--hl); }
+.sig-reason { color: var(--text-muted); }
+.sig-move { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.table tr.dim td { opacity: .55; }
+.more { margin-top: 12px; }
+.more summary { cursor: pointer; color: var(--text-muted); font-size: 13px; padding: 6px 0; }
+.icard .spark { height: 36px; }
+@media (max-width: 720px) { .sig-row { grid-template-columns: 70px 1fr 70px; } .sig-reason { grid-column: 1 / -1; } }
+.band-up { fill: rgba(34,197,94,.18); }
+.band-down { fill: rgba(239,68,68,.18); }
+.spark polyline { stroke: var(--text); stroke-opacity: .7; }
+.chart-wrap { position: relative; }
+.chart-wrap .chart { position: relative; z-index: 1; }
+.chart-bands { position: absolute; inset: 0 0 26px 0; z-index: 0; pointer-events: none; }
+.cband { position: absolute; top: 0; bottom: 0; }
+.cband.up { background: rgba(34,197,94,.16); }
+.cband.down { background: rgba(239,68,68,.16); }

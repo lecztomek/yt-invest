@@ -60,8 +60,12 @@ export function VideosPage({ id }: { id: string | null }) {
           </div>
 
           <div className="card pad">
-            <h2>Co powiedział</h2>
+            <h2>Sygnały z tego filmu</h2>
+            {(byVideo.get(selected.id) ?? []).filter(isCall).length === 0 && (
+              <div className="muted small">Brak wyraźnych sygnałów kup/sprzedaj – autor głównie opisywał rynek.</div>
+            )}
             {[...(byVideo.get(selected.id) ?? [])]
+              .filter(isCall)
               .sort((a, b) => Math.abs(b.score) - Math.abs(a.score))
               .map((s) => {
                 const c = prices[s.instrument];
@@ -94,6 +98,17 @@ export function VideosPage({ id }: { id: string | null }) {
                   </div>
                 );
               })}
+            {(byVideo.get(selected.id) ?? []).some((s) => !isCall(s)) && (
+              <details className="more">
+                <summary>Pozostałe wzmianki ({(byVideo.get(selected.id) ?? []).filter((s) => !isCall(s)).length})</summary>
+                {(byVideo.get(selected.id) ?? []).filter((s) => !isCall(s)).map((s) => (
+                  <div key={s.instrument} className="said-row">
+                    <b>{name(s.instrument)}</b> <span className="muted small">{s.statementType ? STATEMENT_LABEL[s.statementType] : "neutralnie"}</span>
+                    <div className="said-reason">{s.reason}</div>
+                  </div>
+                ))}
+              </details>
+            )}
           </div>
         </div>
       )}
