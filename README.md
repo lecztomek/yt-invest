@@ -20,7 +20,7 @@ RSS kanału ─► transkrypcja (youtube-transcript-api) ─► Gemini ─► tr
 | `export_site_data.py` | Pobiera ceny (cache w tabeli `prices`), liczy wynik sygnałów po 1/5/20 sesjach, zapisuje JSON-y dla strony |
 | `config.json` | Kanały, instrumenty, wersja promptu, model (bez sekretów) |
 | `web/` | Strona (Vite + React + lightweight-charts) |
-| `.github/workflows/pipeline.yml` | 3× dziennie: pipeline → eksport → commit danych → deploy strony |
+| `.github/workflows/pipeline.yml` | 3× dziennie na self-hosted runnerze: pipeline → eksport → commit danych → deploy strony |
 | `.github/workflows/deploy-site.yml` | Build i publikacja strony na GitHub Pages |
 | `analyze_video_*.py`, `save_transcript.py`, `run_channel_pipeline.py` | Starsze skrypty (używane przez `pipeline.py` jako biblioteka / do eksperymentów) |
 
@@ -29,13 +29,20 @@ RSS kanału ─► transkrypcja (youtube-transcript-api) ─► Gemini ─► tr
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions**
 2. **Settings → Secrets and variables → Actions → New repository secret**
    - `GEMINI_API_KEYS` – klucz(e) Gemini, kilka oddzielonych przecinkami (rotowane przy limitach)
-   - `YT_PROXY_URL` *(opcjonalnie, ale w praktyce potrzebne)* – `http://user:pass@host:port`.
-     YouTube blokuje pobieranie transkrypcji z IP serwerowni (w tym GitHub Actions). Potrzebny jest
-     proxy rezydencjalny (np. Webshare „Residential”).
-3. **Actions → Pipeline → Run workflow** żeby uruchomić od razu.
+3. **Self-hosted runner** (pipeline pobiera transkrypcje z Twojego komputera, bo YouTube blokuje IP serwerów GitHuba):
+   - **Settings → Actions → Runners → New self-hosted runner**, wybierz system i wykonaj pokazane komendy
+     (`config.sh` / `config.cmd` z tokenem). Na Windows przy konfiguracji wybierz „run as service”,
+     na Linuxie: `sudo ./svc.sh install && sudo ./svc.sh start`.
+   - Na komputerze potrzebny jest git (na Windows z Git Bash) — Pythona workflow zainstaluje sam.
+   - **Settings → Actions → General → Fork pull request workflows**: zaznacz
+     „Require approval for all outside collaborators” (repo jest publiczne).
+4. **Actions → Pipeline → Run workflow** żeby uruchomić od razu.
 
-Alternatywa bez proxy: uruchamiaj `pipeline.py` lokalnie (z domowego IP) i pushuj `transcripts.db`,
-albo podepnij swój komputer jako *self-hosted runner* i zmień `runs-on` w `pipeline.yml`.
+Można podpiąć kilka komputerów (każdy rejestruje swój runner tak samo) — GitHub bierze pierwszy wolny,
+a `concurrency` w workflow gwarantuje, że naraz idzie tylko jeden przebieg. Gdy wszystkie są wyłączone,
+zadanie czeka w kolejce (do 24 h) i wykona się po włączeniu któregoś z nich.
+Alternatywa bez runnera: w `pipeline.yml` ustaw `runs-on: ubuntu-latest` i dodaj sekret
+`YT_PROXY_URL` (`http://user:pass@host:port`, proxy rezydencjalny).
 
 ## Lokalnie
 

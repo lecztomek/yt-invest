@@ -19,17 +19,25 @@ concurrency:
   group: pipeline
   cancel-in-progress: false
 
+# Uwaga: ten workflow celowo NIE reaguje na pull requesty - kod z PR-ow nie moze
+# wykonac sie na self-hosted runnerze (Twoim komputerze).
+
 jobs:
   update-data:
-    runs-on: ubuntu-latest
+    # Domowy komputer z zainstalowanym runnerem (Settings -> Actions -> Runners).
+    # YouTube blokuje transkrypcje z IP serwerow GitHuba, z domowego IP nie.
+    # Bez runnera: zmien na ubuntu-latest i ustaw sekret YT_PROXY_URL.
+    runs-on: self-hosted
     timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements.txt
+      - run: python -m pip install -r requirements.txt
 
       - name: Pobierz nowe filmy i przeanalizuj
         env:
@@ -51,7 +59,8 @@ jobs:
             echo "Brak zmian"
           else
             git commit -m "data: aktualizacja $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
 
   deploy:
