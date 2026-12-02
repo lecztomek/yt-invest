@@ -8,51 +8,60 @@ i statystykami skuteczności.
 
 ## Jak to działa
 
+Trzy niezależne etapy — każdy zapisuje wynik do bazy od razu, więc przerwany przebieg niczego nie traci:
+
 ```
-RSS kanału ─► transkrypcja (youtube-transcript-api) ─► Gemini ─► transcripts.db
-                                                                    │
-                       ceny z Yahoo Finance ─► export_site_data.py ─┴─► web/public/data/*.json ─► GitHub Pages
+1. Transkrypcje (Twój komputer)     RSS kanału ─► YouTube ─► D1: transcripts
+2. Analiza (GitHub)                 D1: transcripts bez analizy ─► Gemini ─► D1: llm_runs + llm_recommendations
+3. Strona (GitHub)                  D1 + ceny Yahoo ─► web/public/data/*.json ─► GitHub Pages
 ```
+
+Baza: **Cloudflare D1** (SQLite w chmurze, 5 GB za darmo, Time Travel 7 dni) + codzienny backup do artefaktu GitHuba.
 
 | Plik | Co robi |
 | --- | --- |
-| `pipeline.py` | Cały proces: nowe filmy z kanałów z `config.json` → transkrypcje → analiza Gemini |
-| `export_site_data.py` | Pobiera ceny (cache w tabeli `prices`), liczy wynik sygnałów po 1/5/20 sesjach, zapisuje JSON-y dla strony |
-| `config.json` | Kanały, instrumenty, wersja promptu, model (bez sekretów) |
+| `pipeline.py` | Etapy: `transcripts`, `analyze`, `export` oraz `backup` / `restore` / `migrate-sqlite` |
+| `db.py` | Dostęp do bazy: Cloudflare D1 przez HTTP API albo lokalny SQLite (`DB_PATH`) |
+| `export_site_data.py` | Ceny z Yahoo, wynik sygnałów po 1/5/20 sesjach, JSON-y dla strony |
+| `config.json` | Kanały, instrumenty, prompt, model, limity pobierania (bez sekretów) |
+| `ci_run.py` | Uruchamia etap na self-hosted runnerze (Windows bez PowerShella/basha) |
 | `web/` | Strona (Vite + React + lightweight-charts) |
-| `.github/workflows/pipeline.yml` | 3× dziennie na self-hosted runnerze: pipeline → eksport → commit danych → deploy strony |
-| `.github/workflows/deploy-site.yml` | Build i publikacja strony na GitHub Pages |
-| `analyze_video_*.py`, `save_transcript.py`, `run_channel_pipeline.py` | Starsze skrypty (używane przez `pipeline.py` jako biblioteka / do eksperymentów) |
+| `.github/workflows/transcripts.yml` | Etap 1 co 3 h na Twoim komputerze |
+| `.github/workflows/process.yml` | Etapy 2–3 po każdych transkrypcjach + 3× dziennie, potem deploy |
+| `.github/workflows/backup.yml` | Codzienny zrzut bazy (90 dni) |
+| `analyze_video_*.py`, `prompts/` | Wywołanie Gemini i prompty (używane przez `pipeline.py`); reszta to stare eksperymenty |
 
-## Konfiguracja GitHub (jednorazowo)
+## Konfiguracja (jednorazowo)
 
-1. **Settings → Pages → Build and deployment → Source: GitHub Actions**
-2. **Settings → Secrets and variables → Actions → New repository secret**
-   - `GEMINI_API_KEYS` – klucz(e) Gemini, kilka oddzielonych przecinkami (rotowane przy limitach)
-3. **Self-hosted runner** (pipeline pobiera transkrypcje z Twojego komputera, bo YouTube blokuje IP serwerów GitHuba):
-   - **Settings → Actions → Runners → New self-hosted runner**, wybierz system i wykonaj pokazane komendy
-     (`config.sh` / `config.cmd` z tokenem). Na Windows przy konfiguracji wybierz „run as service”,
-     na Linuxie: `sudo ./svc.sh install && sudo ./svc.sh start`.
-   - Na komputerze potrzebny jest git (na Windows z Git Bash) — Pythona workflow zainstaluje sam.
-   - **Settings → Actions → General → Fork pull request workflows**: zaznacz
-     „Require approval for all outside collaborators” (repo jest publiczne).
-4. **Actions → Pipeline → Run workflow** żeby uruchomić od razu.
+**Cloudflare D1**
+1. dash.cloudflare.com → **Storage & Databases → D1 → Create database** (np. `yt-invest`). Skopiuj *Database ID*.
+2. **Account ID** jest na stronie głównej konta (prawa kolumna) albo w adresie URL panelu.
+3. **My Profile → API Tokens → Create Token → Custom token**, uprawnienie *Account → D1 → Edit*.
 
-Można podpiąć kilka komputerów (każdy rejestruje swój runner tak samo) — GitHub bierze pierwszy wolny,
-a `concurrency` w workflow gwarantuje, że naraz idzie tylko jeden przebieg. Gdy wszystkie są wyłączone,
-zadanie czeka w kolejce (do 24 h) i wykona się po włączeniu któregoś z nich.
-Alternatywa bez runnera: w `pipeline.yml` ustaw `runs-on: ubuntu-latest` i dodaj sekret
-`YT_PROXY_URL` (`http://user:pass@host:port`, proxy rezydencjalny).
+**GitHub → Settings → Secrets and variables → Actions**
+- `CF_API_TOKEN`, `CF_ACCOUNT_ID`, `CF_D1_DATABASE_ID`
+- `GEMINI_API_KEYS` – klucz(e) Gemini, kilka oddzielonych przecinkami
+
+**GitHub → Settings → Pages → Source: GitHub Actions**
+
+**Self-hosted runner** (YouTube blokuje transkrypcje z IP serwerów GitHuba):
+- **Settings → Actions → Runners → New self-hosted runner**, wykonaj pokazane komendy, zainstaluj jako usługę.
+- Na komputerze: Python ≥ 3.10 i git. Można podpiąć kilka komputerów — GitHub bierze pierwszy wolny.
+- **Settings → Actions → General → Fork pull request workflows**: „Require approval for all outside collaborators”.
+
+**Backfill historii:** Actions → *1. Transkrypcje* → Run workflow z `limit` np. 100. Pobierze do `max_new`
+filmów na przebieg (z przerwami), kolejne przebiegi co 3 h dokończą resztę.
 
 ## Lokalnie
 
 ```bash
 pip install -r requirements.txt
+export CF_API_TOKEN=... CF_ACCOUNT_ID=... CF_D1_DATABASE_ID=...   # albo: export DB_PATH=lokalna.db
 export GEMINI_API_KEYS=klucz1,klucz2
-python pipeline.py --export          # nowe filmy + analiza + dane strony
-python export_site_data.py           # tylko odśwież ceny i dane strony
-
-cd web && npm install && npm run dev # podgląd strony
+python pipeline.py transcripts --max-new 3
+python pipeline.py analyze
+python pipeline.py export
+cd web && npm install && npm run dev
 ```
 
 ## Jak liczona jest skuteczność

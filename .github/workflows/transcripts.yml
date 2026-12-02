@@ -1,0 +1,52 @@
+name: "1. Transkrypcje (self-hosted)"
+
+# Pobiera nowe transkrypcje z YouTube i zapisuje je od razu do Cloudflare D1.
+# Dziala na Twoim komputerze (self-hosted runner) - YouTube blokuje IP serwerow GitHuba.
+# Celowo NIE reaguje na pull requesty: obcy kod nie moze wykonac sie na Twoim komputerze.
+
+on:
+  schedule:
+    - cron: "41 */3 * * *" # co 3 godziny
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Ile najnowszych filmow na kanal sprawdzic, od najnowszego wstecz (np. 100 = backfill)"
+        default: "15"
+      max_new:
+        description: "Maks. nowych transkrypcji w tym przebiegu (YouTube blokuje przy zbyt szybkim pobieraniu)"
+        default: "8"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: transcripts
+  cancel-in-progress: false
+
+jobs:
+  transcripts:
+    runs-on: self-hosted
+    timeout-minutes: 120
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_D1_DATABASE_ID: ${{ secrets.CF_D1_DATABASE_ID }}
+      YT_PROXY_URL: ${{ secrets.YT_PROXY_URL }}
+      LIMIT: ${{ github.event.inputs.limit || 15 }}
+      MAX_NEW: ${{ github.event.inputs.max_new || 8 }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Pobierz transkrypcje (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          where py >nul 2>nul
+          if %ERRORLEVEL% EQU 0 (py -3 ci_run.py transcripts --limit %LIMIT% --max-new %MAX_NEW%) else (python ci_run.py transcripts --limit %LIMIT% --max-new %MAX_NEW%)
+
+      - name: Pobierz transkrypcje (Linux/macOS)
+        if: runner.os != 'Windows'
+        shell: sh
+        run: |
+          if command -v python3 >/dev/null; then P=python3; else P=python; fi
+          $P ci_run.py transcripts --limit "$LIMIT" --max-new "$MAX_NEW"

@@ -5,8 +5,16 @@
       "channel_id": "UCvJZEG5x-DVYZKTz--pS39w"
     }
   ],
-  "videos_per_channel": 10,
-  "transcript_languages": ["pl", "en"],
+  "videos_per_channel": 15,
+  "max_transcripts_per_run": 8,
+  "pause_between_transcripts_sec": [
+    40,
+    90
+  ],
+  "transcript_languages": [
+    "pl",
+    "en"
+  ],
   "prompt_version": "recommendations_v2",
   "system_prompt_path": "prompts/recommendations_v2.txt",
   "gemini_model": "gemini-2.5-flash",
