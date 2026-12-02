@@ -6,11 +6,12 @@
     }
   ],
   "videos_per_channel": 15,
-  "max_transcripts_per_run": 8,
+  "max_transcripts_per_run": 6,
   "pause_between_transcripts_sec": [
     40,
     90
   ],
+  "max_analyses_per_run": 4,
   "transcript_languages": [
     "pl",
     "en"

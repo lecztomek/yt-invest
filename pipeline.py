@@ -262,7 +262,8 @@ def cmd_analyze(args, cfg: dict, db: dbmod.BaseDB) -> int:
            ORDER BY t.published_at DESC""",
         [provider, prompt_version],
     )
-    todo = [t for t in todo if fails.get(t["youtube_video_id"], 0) < args.max_attempts][: args.max]
+    max_runs = args.max if args.max is not None else cfg.get("max_analyses_per_run", 4)
+    todo = [t for t in todo if fails.get(t["youtube_video_id"], 0) < args.max_attempts][:max_runs]
     log(f"[ANALYZE] {len(todo)} filmow do analizy ({provider}/{model}, {prompt_version})")
     done = failed = 0
 
@@ -273,7 +274,7 @@ def cmd_analyze(args, cfg: dict, db: dbmod.BaseDB) -> int:
             prompt = gem.build_user_prompt(video_id=vid, channel_name=t["channel_name"], published_at=t["published_at"],
                                            instruments=instruments, transcript=text)
             batch, _ = gem.call_gemini_with_random_keys(api_keys=keys, model=model, system_prompt=system_prompt,
-                                                        user_prompt=prompt, max_retries=8)
+                                                        user_prompt=prompt, max_retries=3, max_delay=30)
             batch = gem.normalize_results(batch, instruments)
             save_analysis(db, vid, t["channel_name"], t["published_at"], provider, model, prompt_version,
                           [i.model_dump() for i in batch.items])
@@ -282,12 +283,20 @@ def cmd_analyze(args, cfg: dict, db: dbmod.BaseDB) -> int:
             mentioned = [i for i in batch.items if i.coverage_status == "mentioned"]
             log(f"  [OK] {vid}: {len(mentioned)} instrumentow z rekomendacja")
         except Exception as e:  # noqa: BLE001
+            if is_quota_exhausted(e):
+                log("  [QUOTA] Limit Gemini wyczerpany - koncze, reszta w nastepnym przebiegu.")
+                break
             log(f"  [ERROR] {vid}: {str(e)[:300]}")
             record_failure(db, vid, "analysis", str(e))
             failed += 1
 
     log(f"[DONE] analiza: ok={done}, bledy={failed}")
     return 1 if failed and not done else 0
+
+
+def is_quota_exhausted(e: Exception) -> bool:
+    msg = str(e).lower()
+    return "resource_exhausted" in msg or "quota" in msg or "429" in msg
 
 
 def save_analysis(db, vid, channel, published_at, provider, model, prompt_version, items: list[dict], created_at=None):
@@ -382,7 +391,7 @@ def main() -> int:
     p.add_argument("--max-attempts", type=int, default=5)
 
     p = sub.add_parser("analyze", help="Etap 2: przeanalizuj transkrypcje bez analizy")
-    p.add_argument("--max", type=int, default=100, help="Maks. filmow w tym przebiegu")
+    p.add_argument("--max", type=int, help="Maks. filmow w tym przebiegu (domyslnie max_analyses_per_run z configu)")
     p.add_argument("--max-attempts", type=int, default=5)
 
     sub.add_parser("export", help="Etap 3: wygeneruj dane strony")

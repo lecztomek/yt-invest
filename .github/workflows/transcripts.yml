@@ -14,7 +14,7 @@ on:
         default: "15"
       max_new:
         description: "Maks. nowych transkrypcji w tym przebiegu (YouTube blokuje przy zbyt szybkim pobieraniu)"
-        default: "8"
+        default: "6"
 
 permissions:
   contents: read
@@ -33,7 +33,7 @@ jobs:
       CF_D1_DATABASE_ID: ${{ secrets.CF_D1_DATABASE_ID }}
       YT_PROXY_URL: ${{ secrets.YT_PROXY_URL }}
       LIMIT: ${{ github.event.inputs.limit || 15 }}
-      MAX_NEW: ${{ github.event.inputs.max_new || 8 }}
+      MAX_NEW: ${{ github.event.inputs.max_new || 6 }}
     steps:
       - uses: actions/checkout@v5
 
