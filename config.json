@@ -14,6 +14,7 @@
   "max_analyses_per_run": 2,
   "daily_limit_analyses": 6,
   "backfill_days": 30,
+  "reanalyze_old": false,
   "gemini_transcript_after_hours": 6,
   "max_gemini_transcripts_per_run": 1,
   "daily_limit_gemini_transcripts": 4,
@@ -24,7 +25,8 @@
   "prompt_version": "recommendations_v10",
   "system_prompt_path": "prompts/recommendations_v10.txt",
   "gemini_model": "gemini-2.5-flash",
-  "gemini_transcribe_model": "gemini-2.5-flash",
+  "analysis_thinking_budget": 1024,
+  "gemini_transcribe_model": "gemini-2.5-flash-lite",
   "instruments": [
     {
       "key": "sp500",

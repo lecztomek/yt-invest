@@ -406,6 +406,10 @@ def cmd_analyze(args, cfg: dict, db: dbmod.BaseDB) -> int:
         max_runs = min(max_runs, max(0, daily - used))
     log(f"[BUDGET] analizy dzis: {used}/{daily}")
     pending = [t for t in todo if fails.get(t["youtube_video_id"], 0) < args.max_attempts]
+    if not cfg.get("reanalyze_old", False):
+        # oszczednie: nowym promptem tylko filmy z okna backfill_days; starsze zostaja z poprzednia analiza
+        since = (datetime.now(timezone.utc) - timedelta(days=cfg.get("backfill_days", 30))).isoformat()
+        pending = [t for t in pending if (t["published_at"] or "") >= since]
     todo = pending[:max_runs]
     log(f"[ANALYZE] {len(pending)} filmow czeka na analize, w tym przebiegu {len(todo)} ({model}, {prompt_version})")
     done = failed = 0
@@ -416,7 +420,8 @@ def cmd_analyze(args, cfg: dict, db: dbmod.BaseDB) -> int:
             text = db.query("SELECT transcript_text FROM transcripts WHERE youtube_video_id = ?", [vid])[0]["transcript_text"]
             prompt = llm.build_user_prompt(video_id=vid, channel=t["channel_name"], published_at=t["published_at"],
                                            title=t.get("title"), instruments=instruments, transcript=text)
-            batch = llm.call_gemini(api_keys=keys, model=model, system_prompt=system_prompt, user_prompt=prompt)
+            batch = llm.call_gemini(api_keys=keys, model=model, system_prompt=system_prompt, user_prompt=prompt,
+                                    thinking_budget=cfg.get("analysis_thinking_budget"))
             cost = getattr(batch, "_cost", 0.0)
             items = llm.normalize(batch, inst_keys)
             save_analysis(db, vid, t["channel_name"], t["published_at"], provider, model, prompt_version, items)

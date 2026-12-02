@@ -121,11 +121,25 @@ def export(db, cfg: dict, out: Path = OUT_DIR) -> int:
         print("[WARN] Brak rekomendacji w bazie - nic do eksportu")
         return 1
 
-    # domyslnie aktualny prompt z configu - ale dopiero gdy pokrywa wiekszosc filmow (w trakcie ponownej analizy
-    # pokazujemy wariant z najwieksza liczba filmow, zeby strona nie zubozala)
-    current_run = f"gemini:{cfg.get('prompt_version')}"
-    cur = next((r for r in runs if r["id"] == current_run), None)
-    default_run = current_run if cur and cur["videos"] >= 0.8 * runs[0]["videos"] else runs[0]["id"]
+    # Wariant "najnowsza analiza": dla kazdego filmu najnowszy prompt Gemini (np. v10, a dla starszych filmow v2).
+    # Dzieki temu nie trzeba ponownie (i platnie) analizowac starych filmow, a strona ma ciagla historie.
+    def pv_num(pv: str) -> int:
+        digits = "".join(ch for ch in pv if ch.isdigit())
+        return int(digits) if digits else 0
+
+    best: dict[str, str] = {}
+    for r in recs:
+        if r["provider"] != "gemini":
+            continue
+        cur_best = best.get(r["youtube_video_id"])
+        if cur_best is None or pv_num(r["prompt_version"]) > pv_num(cur_best):
+            best[r["youtube_video_id"]] = r["prompt_version"]
+    latest_recs = [dict(r, provider="gemini", prompt_version="latest") for r in recs
+                   if r["provider"] == "gemini" and best.get(r["youtube_video_id"]) == r["prompt_version"]]
+    runs.insert(0, {"id": "gemini:latest", "provider": "gemini", "model": "najnowsza analiza dla każdego filmu",
+                    "promptVersion": "najnowsza", "videos": len(best)})
+    recs = recs + latest_recs
+    default_run = "gemini:latest"
 
     first_pub = min(r["published_at"] for r in recs if r["published_at"])
     start = datetime.fromisoformat(first_pub) - timedelta(days=PRICE_HISTORY_DAYS_BEFORE)

@@ -71,7 +71,7 @@ def _is_retryable(msg: str) -> bool:
 
 
 def call_gemini(*, api_keys: list[str], model: str, system_prompt: str, user_prompt: str,
-                max_rounds: int = 3) -> CallBatch:
+                max_rounds: int = 3, thinking_budget: int | None = None) -> CallBatch:
     from google import genai
     from google.genai import types
 
@@ -93,6 +93,8 @@ def call_gemini(*, api_keys: list[str], model: str, system_prompt: str, user_pro
                         response_mime_type="application/json",
                         response_schema=CallBatch,
                         temperature=0,
+                        thinking_config=(types.ThinkingConfig(thinking_budget=thinking_budget)
+                                         if thinking_budget is not None else None),
                     ),
                 )
                 batch = resp.parsed if getattr(resp, "parsed", None) is not None else None
