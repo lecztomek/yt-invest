@@ -69,7 +69,10 @@ def resolve_channel_id(channel: dict) -> str:
     return info["channel_id"]
 
 
-def list_channel_videos(channel: dict, limit: int) -> list[dict]:
+RSS_MAX = 15
+
+
+def list_rss_videos(channel: dict, limit: int) -> list[dict]:
     """Najnowsze filmy z RSS kanalu (max 15) - bez blokad anty-botowych i z dokladna data publikacji."""
     channel_id = resolve_channel_id(channel)
     r = requests.get(RSS_URL.format(channel_id), timeout=30, headers={"User-Agent": "Mozilla/5.0"})
@@ -88,6 +91,50 @@ def list_channel_videos(channel: dict, limit: int) -> list[dict]:
             "is_short": link is not None and "/shorts/" in link.get("href", ""),
         })
     return videos
+
+
+def list_channel_videos(channel: dict, limit: int) -> list[dict]:
+    """Najnowsze `limit` filmow, od najnowszego wstecz. Do 15 - RSS; glebiej - lista kanalu z yt-dlp
+    (daty publikacji starszych filmow dociagane przy zapisie transkrypcji)."""
+    rss = list_rss_videos(channel, min(limit, RSS_MAX))
+    if limit <= RSS_MAX:
+        return rss
+    by_id = {v["id"]: v for v in rss}
+    url = channel.get("url") or f"https://www.youtube.com/channel/{resolve_channel_id(channel)}"
+    with yt_dlp.YoutubeDL(ydl_opts({"extract_flat": True, "playlistend": limit})) as ydl:
+        info = ydl.extract_info(url.rstrip("/") + "/videos", download=False)
+    videos = []
+    for e in (info.get("entries") or [])[:limit]:
+        vid = e.get("id")
+        if not vid:
+            continue
+        if vid in by_id:
+            videos.append(by_id[vid])
+            continue
+        ts = e.get("timestamp") or e.get("release_timestamp")
+        videos.append({
+            "id": vid,
+            "title": e.get("title"),
+            "channel_name": info.get("channel") or info.get("uploader") or "unknown",
+            "published_at": datetime.fromtimestamp(ts, tz=timezone.utc).isoformat() if ts else None,
+            "is_short": False,  # zakladka /videos nie zawiera shortsow
+        })
+    return videos
+
+
+def fill_published_at(video: dict) -> None:
+    """Data publikacji dla starszych filmow (spoza RSS) - z metadanych yt-dlp."""
+    if video.get("published_at"):
+        return
+    with yt_dlp.YoutubeDL(ydl_opts()) as ydl:
+        info = ydl.extract_info(f"https://www.youtube.com/watch?v={video['id']}", download=False)
+    ts = info.get("release_timestamp") or info.get("timestamp")
+    if ts:
+        video["published_at"] = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+    elif info.get("upload_date"):
+        video["published_at"] = datetime.strptime(info["upload_date"], "%Y%m%d").replace(tzinfo=timezone.utc).isoformat()
+    if info.get("channel"):
+        video["channel_name"] = info["channel"]
 
 
 def fetch_transcript(video_id: str, languages: list[str]) -> dict:
@@ -164,6 +211,7 @@ def save_new_transcript(conn: sqlite3.Connection, video: dict, languages: list[s
     video_id = video["id"]
     if conn.execute("SELECT 1 FROM transcripts WHERE youtube_video_id = ?", (video_id,)).fetchone():
         return True
+    fill_published_at(video)
     tr = fetch_transcript(video_id, languages)
     if not tr["transcript_text"]:
         raise RuntimeError("pusta transkrypcja")
@@ -207,7 +255,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=str(ROOT / "config.json"))
     ap.add_argument("--db", default=str(ROOT / "transcripts.db"))
-    ap.add_argument("--limit", type=int, help="Ile najnowszych filmow na kanal (nadpisuje config)")
+    ap.add_argument("--limit", type=int, help="Ile najnowszych filmow na kanal, od najnowszego wstecz (nadpisuje config; >15 = lista kanalu przez yt-dlp)")
     ap.add_argument("--max-attempts", type=int, default=5, help="Po tylu nieudanych probach film jest pomijany")
     ap.add_argument("--skip-analysis", action="store_true")
     ap.add_argument("--export", action="store_true", help="Na koncu uruchom export_site_data.py")

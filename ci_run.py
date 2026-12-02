@@ -54,21 +54,24 @@ def main() -> int:
     if rc != 0:
         print(f"::warning::pipeline.py zakonczyl sie kodem {rc} (3 = YouTube blokuje IP). Kontynuuje eksport.")
 
-    run([py, "export_site_data.py"])
+    # eksport moze pasc (np. chwilowy problem z cenami) - baze z nowymi analizami i tak zapisujemy
+    export_rc = run([py, "export_site_data.py"], check=False)
+    if export_rc != 0:
+        print(f"::error::export_site_data.py zakonczyl sie kodem {export_rc}")
 
     if args.no_push:
-        return 0
+        return export_rc
     run(["git", "config", "user.name", "github-actions[bot]"])
     run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"])
     run(["git", "add", "transcripts.db", "web/public/data"])
     if run(["git", "diff", "--cached", "--quiet"], check=False) == 0:
         print("Brak zmian w danych")
-        return 0
+        return export_rc
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     run(["git", "commit", "-q", "-m", f"data: aktualizacja {stamp}"])
     run(["git", "pull", "--rebase", "-q", "origin", "main"])
     run(["git", "push", "-q", "origin", "HEAD:main"])
-    return 0
+    return export_rc
 
 
 if __name__ == "__main__":

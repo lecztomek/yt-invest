@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: "Ile najnowszych filmow na kanal sprawdzic"
+        description: "Ile najnowszych filmow na kanal przetworzyc, od najnowszego wstecz (np. 100 = backfill historii)"
         required: false
         default: "10"
 
@@ -28,7 +28,7 @@ jobs:
     # YouTube blokuje transkrypcje z IP serwerow GitHuba, z domowego IP nie.
     # Bez runnera: zmien na ubuntu-latest i ustaw sekret YT_PROXY_URL.
     runs-on: self-hosted
-    timeout-minutes: 60
+    timeout-minutes: 240
     env:
       GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
       YT_PROXY_URL: ${{ secrets.YT_PROXY_URL }}

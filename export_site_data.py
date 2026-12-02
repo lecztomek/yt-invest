@@ -249,7 +249,7 @@ def main() -> int:
 
         (out / "prices").mkdir(exist_ok=True)
         fname = key.replace(" ", "_")
-        (out / "prices" / f"{fname}.json").write_text(json.dumps(prices, separators=(",", ":")))
+        (out / "prices" / f"{fname}.json").write_text(json.dumps(prices, separators=(",", ":")), encoding="utf-8")
         instruments_meta.append(
             {
                 "key": key,
@@ -272,8 +272,8 @@ def main() -> int:
         "instruments": instruments_meta,
         "videos": sorted(videos.values(), key=lambda v: v["publishedAt"] or "", reverse=True),
     }
-    (out / "meta.json").write_text(json.dumps(meta_out, ensure_ascii=False, indent=1))
-    (out / "signals.json").write_text(json.dumps(all_signals, ensure_ascii=False, separators=(",", ":")))
+    (out / "meta.json").write_text(json.dumps(meta_out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "signals.json").write_text(json.dumps(all_signals, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[OK] Zapisano {len(all_signals)} sygnalow, {len(instruments_meta)} instrumentow -> {out}")
     return 0
 
