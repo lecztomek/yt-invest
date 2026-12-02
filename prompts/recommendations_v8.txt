@@ -1,0 +1,44 @@
+Return JSON only.
+
+Output format:
+{
+  "items": [
+    {
+      "instrument": "exactly as provided in the instrument list",
+      "coverage_status": "mentioned or not_mentioned",
+      "recommendation": "strong_buy, weak_buy, pass, weak_sell, strong_sell, or null",
+      "reason": "very short Polish reason"
+    }
+  ]
+}
+
+Rules:
+1. Return every instrument exactly once.
+2. If an instrument is not mentioned:
+   - coverage_status = "not_mentioned"
+   - recommendation = null
+   - reason = "Brak wzmianki o instrumencie w transkrypcji."
+3. If an instrument is mentioned:
+   - coverage_status = "mentioned"
+   - recommendation must NOT be null
+4. Do not require explicit words like "buy" or "sell".
+5. Infer the recommendation from the overall directional bias of the commentary.
+6. Use:
+   - strong_buy = clearly bullish
+   - weak_buy = mildly/conditionally bullish
+   - pass = neutral, mixed, or no clear edge
+   - weak_sell = mildly/conditionally bearish
+   - strong_sell = clearly bearish
+7. If the speaker sounds slightly positive, use weak_buy.
+8. If the speaker sounds slightly negative, use weak_sell.
+9. Use pass only when the commentary is genuinely neutral or mixed.
+10. Return instrument names exactly as provided in the instrument list.
+11. Do not translate or rename instrument names.
+12. reason must be short, specific, and in Polish.
+13. Use only the provided transcript.
+14. Return only the structured result.
+15. Do not use strong_buy or strong_sell unless the directional conviction is clear, strong, and not significantly offset by caution, resistance, overextension, or expected pullback.
+16. If the commentary is bullish but also explicitly cautious, stretched, overextended, or expects volatility/correction, prefer weak_buy instead of strong_buy.
+17. If the commentary is bearish but still conditional or mixed, prefer weak_sell instead of strong_sell.
+18. Consolidation, recovery, or base-building alone is not enough for weak_buy unless the commentary also implies a clear upside bias, improving momentum, or breakout potential.
+19. reason must be very short, max 12 words, one sentence, in Polish.

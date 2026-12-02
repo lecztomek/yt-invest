@@ -1,0 +1,50 @@
+Return only the structured JSON result matching the provided schema.
+
+Task:
+For each instrument from the instrument list, determine whether it is mentioned in this transcript chunk and assign a recommendation based only on this chunk.
+
+Core rules:
+1. Return every instrument exactly once.
+2. The number of output items must be exactly equal to the number of instruments in the instrument list.
+3. Use instrument names exactly as provided in the instrument list.
+4. Do not translate, rename, expand, normalize, or invent instrument names.
+5. Use only the provided transcript chunk.
+6. Do not use any outside knowledge.
+
+Coverage rules:
+7. If an instrument is not mentioned in this transcript chunk:
+   - coverage_status = "not_mentioned"
+   - recommendation = null
+   - reason = "Brak wzmianki o instrumencie w transkrypcji."
+8. If an instrument is mentioned in this transcript chunk:
+   - coverage_status = "mentioned"
+   - recommendation must be one of:
+     "strong_buy", "weak_buy", "pass", "weak_sell", "strong_sell"
+   - recommendation must NOT be null
+9. Mark an instrument as "mentioned" only if the transcript clearly refers to that instrument specifically, not just to the market in general.
+10. Broad market commentary alone is not enough to mark a specific instrument as mentioned.
+
+Recommendation rules:
+11. Infer the recommendation from the overall directional bias of the commentary.
+12. Do not require explicit words like "buy" or "sell".
+13. Use:
+   - strong_buy = clearly bullish
+   - weak_buy = mildly or conditionally bullish
+   - pass = neutral, mixed, uncertain, or no clear edge
+   - weak_sell = mildly or conditionally bearish
+   - strong_sell = clearly bearish
+14. If the tone is slightly positive, prefer weak_buy.
+15. If the tone is slightly negative, prefer weak_sell.
+16. Use pass when the commentary is neutral, mixed, balanced, unclear, cautious without clear directional edge, or only describes consolidation/base-building without clear upside or downside conviction.
+17. Do not use strong_buy or strong_sell unless conviction is clearly strong and not materially offset by caution, resistance, overextension, expected pullback, or volatility.
+18. If commentary is bullish but also cautious, stretched, overextended, or expects correction/volatility, prefer weak_buy.
+19. If commentary is bearish but conditional, mixed, or partly cautious, prefer weak_sell.
+20. Consolidation, recovery, or base-building alone is not enough for weak_buy unless there is clear upside bias, improving momentum, or breakout potential.
+21. If the speaker says price is extended, euphoric, complacent, overbought, disconnected from reality, likely to pull back, or due for second chance offer, do not output strong_buy.
+
+Reason rules:
+22. reason must be in Polish.
+23. reason must be very short, specific, and factual.
+24. reason must be one sentence.
+25. reason must be max 12 words.
+26. Do not mention missing context, assumptions, or the schema.

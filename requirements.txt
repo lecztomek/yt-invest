@@ -1,0 +1,6 @@
+youtube-transcript-api
+yt-dlp
+requests
+pydantic
+google-genai
+groq 
