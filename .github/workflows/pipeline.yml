@@ -29,58 +29,28 @@ jobs:
     # Bez runnera: zmien na ubuntu-latest i ustaw sekret YT_PROXY_URL.
     runs-on: self-hosted
     timeout-minutes: 60
-    defaults:
-      run:
-        shell: bash
+    env:
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      YT_PROXY_URL: ${{ secrets.YT_PROXY_URL }}
+      YT_COOKIES: ${{ secrets.YT_COOKIES }}
+      LIMIT: ${{ github.event.inputs.limit || 10 }}
     steps:
       - uses: actions/checkout@v5
 
-      # Python z komputera runnera (bez actions/setup-python - na Windows wymaga skryptow PowerShell).
-      # Wirtualne srodowisko trzymamy poza repo, zeby przetrwalo miedzy przebiegami.
-      - name: Python + zaleznosci
+      # Cala logika w ci_run.py (venv, pipeline, eksport, commit) - dziala na Windows bez
+      # PowerShella/basha. Wymaga Pythona >= 3.10 i gita na komputerze runnera.
+      - name: Pipeline, eksport, commit (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
         run: |
-          PY=""
-          for c in python3 python py; do
-            if command -v "$c" >/dev/null 2>&1 && "$c" -c "import sys; assert sys.version_info >= (3, 10)" 2>/dev/null; then PY="$c"; break; fi
-          done
-          if [ -z "$PY" ]; then
-            echo "::error::Brak Pythona >= 3.10 na runnerze $RUNNER_NAME. Zainstaluj z python.org (zaznacz 'Add to PATH' / 'for all users') i zrestartuj usluge runnera."
-            exit 1
-          fi
-          VENV="$RUNNER_TOOL_CACHE/yt-invest-venv"
-          [ -n "$RUNNER_TOOL_CACHE" ] || VENV="$HOME/.yt-invest-venv"
-          command -v cygpath >/dev/null 2>&1 && VENV="$(cygpath -u "$VENV")"
-          [ -d "$VENV" ] || "$PY" -m venv "$VENV"
-          if [ -f "$VENV/Scripts/python.exe" ]; then VPY="$VENV/Scripts/python.exe"; else VPY="$VENV/bin/python"; fi
-          "$VPY" -m pip install -q --upgrade pip
-          "$VPY" -m pip install -q -r requirements.txt
-          echo "PY=$VPY" >> "$GITHUB_ENV"
-          echo "PYTHONIOENCODING=utf-8" >> "$GITHUB_ENV"
-          "$VPY" --version
+          where py >nul 2>nul
+          if %ERRORLEVEL% EQU 0 (py -3 ci_run.py --limit %LIMIT%) else (python ci_run.py --limit %LIMIT%)
 
-      - name: Pobierz nowe filmy i przeanalizuj
-        env:
-          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
-          YT_PROXY_URL: ${{ secrets.YT_PROXY_URL }}
-          YT_COOKIES: ${{ secrets.YT_COOKIES }}
-        run: '"$PY" pipeline.py --limit "${{ github.event.inputs.limit || 10 }}"'
-        continue-on-error: true # nawet jak YouTube zablokuje, odswiezamy ceny i strone
-
-      - name: Eksport danych strony (ceny + sygnaly)
-        run: '"$PY" export_site_data.py'
-
-      - name: Commit zmian
+      - name: Pipeline, eksport, commit (Linux/macOS)
+        if: runner.os != 'Windows'
+        shell: sh
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add transcripts.db web/public/data
-          if git diff --cached --quiet; then
-            echo "Brak zmian"
-          else
-            git commit -m "data: aktualizacja $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          if command -v python3 >/dev/null; then python3 ci_run.py --limit "$LIMIT"; else python ci_run.py --limit "$LIMIT"; fi
 
   deploy:
     needs: update-data
