@@ -13,7 +13,7 @@
   ],
   "max_analyses_per_run": 2,
   "daily_limit_analyses": 6,
-  "backfill_days": 30,
+  "backfill_days": 60,
   "reanalyze_old": false,
   "gemini_transcript_after_hours": 6,
   "max_gemini_transcripts_per_run": 1,
