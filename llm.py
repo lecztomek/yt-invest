@@ -188,8 +188,10 @@ def transcribe_youtube(*, api_keys: list[str], model: str, video_url: str, fps: 
                         temperature=0,
                         media_resolution=types.MediaResolution.MEDIA_RESOLUTION_LOW,
                         max_output_tokens=65536,
-                        # bez "myslenia" - do przepisywania mowy niepotrzebne, a platne jak odpowiedz
-                        thinking_config=types.ThinkingConfig(thinking_budget=0) if use_thinking_cfg else None,
+                        # thinking_budget=0 odrzucany przez gemini-3.5-flash-lite (ktory i tak nie mysli przy tym zadaniu);
+                        # wysylamy tylko dla modeli 2.5, gdzie wylacza platne "myslenie"
+                        thinking_config=(types.ThinkingConfig(thinking_budget=0)
+                                         if use_thinking_cfg and model.startswith("gemini-2.5") else None),
                     ),
                 )
                 inp, out, cost = usage_cost(model, resp.usage_metadata)
