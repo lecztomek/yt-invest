@@ -23,7 +23,7 @@ import sqlite3
 import sys
 import time
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -122,6 +122,67 @@ def list_channel_videos(channel: dict, limit: int) -> list[dict]:
             "is_short": False,
         })
     return out
+
+
+YT_API = "https://www.googleapis.com/youtube/v3"
+
+
+def iso_duration_seconds(d: str) -> int:
+    import re
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or "")
+    if not m:
+        return 0
+    days, h, mi, s = (int(x or 0) for x in m.groups())
+    return days * 86400 + h * 3600 + mi * 60 + s
+
+
+def list_videos_data_api(channel: dict, since: datetime, api_key: str, max_pages: int = 10) -> list[dict]:
+    """Oficjalne YouTube Data API: filmy kanalu od `since`, z dokladna data i dlugoscia (bez blokad)."""
+    uploads = "UU" + resolve_channel_id(channel)[2:]
+    ids, token = [], None
+    for _ in range(max_pages):
+        params = {"part": "contentDetails", "playlistId": uploads, "maxResults": 50, "key": api_key}
+        if token:
+            params["pageToken"] = token
+        r = requests.get(f"{YT_API}/playlistItems", params=params, timeout=30)
+        r.raise_for_status()
+        data = r.json()
+        page = data.get("items", [])
+        ids += [it["contentDetails"]["videoId"] for it in page]
+        oldest = min((it["contentDetails"].get("videoPublishedAt") or "9999" for it in page), default="9999")
+        token = data.get("nextPageToken")
+        if not token or oldest < since.isoformat():
+            break
+    out = []
+    for i in range(0, len(ids), 50):
+        r = requests.get(f"{YT_API}/videos", timeout=30, params={
+            "part": "snippet,contentDetails", "id": ",".join(ids[i:i + 50]), "key": api_key})
+        r.raise_for_status()
+        for v in r.json().get("items", []):
+            sn = v["snippet"]
+            published = datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00"))
+            if published < since:
+                continue
+            out.append({
+                "id": v["id"],
+                "title": sn.get("title"),
+                "channel_name": sn.get("channelTitle"),
+                "published_at": published.isoformat(),
+                "is_short": iso_duration_seconds(v["contentDetails"].get("duration", "")) <= 180,
+                "is_live": sn.get("liveBroadcastContent", "none") != "none",
+            })
+    return sorted(out, key=lambda v: v["published_at"], reverse=True)
+
+
+def list_recent_videos(channel: dict, days: int) -> list[dict]:
+    """Filmy z ostatnich `days` dni: YouTube Data API (YT_DATA_API_KEY) albo RSS (max 15 najnowszych)."""
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    key = os.environ.get("YT_DATA_API_KEY")
+    if key:
+        return list_videos_data_api(channel, since, key)
+    log("  [INFO] Brak YT_DATA_API_KEY - lista z RSS (tylko 15 najnowszych filmow)")
+    return [v for v in list_rss_videos(channel, RSS_MAX)
+            if v["published_at"] and datetime.fromisoformat(v["published_at"]) >= since]
 
 
 def fill_published_at(video: dict) -> None:
@@ -241,6 +302,65 @@ def cmd_transcripts(args, cfg: dict, db: dbmod.BaseDB) -> int:
     return 3 if blocked and not saved else 0
 
 
+# ======================================================================= etap 1b: transkrypcja przez Gemini
+
+def cmd_transcripts_gemini(args, cfg: dict, db: dbmod.BaseDB) -> int:
+    """Transkrypcje przez Gemini z linku YouTube - bez pobierania czegokolwiek z naszego IP.
+    Bierze filmy z ostatnich `backfill_days` dni, ktore nie maja transkrypcji co najmniej
+    `gemini_transcript_after_hours` godzin po publikacji (wczesniej dajemy szanse darmowym napisom)."""
+    import llm
+
+    keys = [k.strip() for k in os.environ.get("GEMINI_API_KEYS", "").split(",") if k.strip()]
+    if not keys:
+        log("[ERROR] Brak GEMINI_API_KEYS")
+        return 2
+    days = args.days or cfg.get("backfill_days", 30)
+    after_h = cfg.get("gemini_transcript_after_hours", 6)
+    max_new = args.max if args.max is not None else cfg.get("max_gemini_transcripts_per_run", 10)
+    model = cfg.get("gemini_transcribe_model", cfg["gemini_model"])
+    have = {r["youtube_video_id"] for r in db.query("SELECT youtube_video_id FROM transcripts")}
+    fails = failure_counts(db, "transcript-gemini")
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=after_h)).isoformat()
+
+    todo = []
+    for channel in cfg["channels"]:
+        try:
+            vids = list_recent_videos(channel, days)
+        except Exception as e:  # noqa: BLE001
+            log(f"  [ERROR] lista filmow: {str(e)[:300]}")
+            continue
+        todo += [v for v in vids if v["id"] not in have and not v["is_short"] and not v.get("is_live")
+                 and v["published_at"] and v["published_at"] <= cutoff and fails.get(v["id"], 0) < 3]
+    todo.sort(key=lambda v: v["published_at"], reverse=True)
+    log(f"[TRANSCRIBE] {len(todo)} filmow z ostatnich {days} dni bez transkrypcji; w tym przebiegu {min(len(todo), max_new)} ({model})")
+
+    done, cost = 0, 0.0
+    for v in todo[:max_new]:
+        url = f"https://www.youtube.com/watch?v={v['id']}"
+        try:
+            text, c = llm.transcribe_youtube(api_keys=keys, model=model, video_url=url)
+        except (llm.QuotaExhausted, llm.GeminiUnavailable) as e:
+            log(f"  [STOP] {type(e).__name__}: {str(e)[:200]}")
+            break
+        except Exception as e:  # noqa: BLE001
+            log(f"  [ERROR] {v['id']}: {str(e)[:300]}")
+            record_failure(db, v["id"], "transcript-gemini", str(e))
+            continue
+        db.insert_many(
+            "transcripts",
+            ["youtube_video_id", "channel_name", "title", "published_at", "transcript_text", "language_code",
+             "language_name", "is_generated", "video_url", "created_at"],
+            [[v["id"], v["channel_name"], v["title"], v["published_at"], text, "en", f"gemini:{model}", 1, url, now_iso()]],
+        )
+        clear_failure(db, v["id"])
+        done += 1
+        cost += c
+        log(f"  [SAVED] {v['id']} {v['published_at'][:10]} {len(text)} znakow, ~${c:.3f} | {v['title']}")
+
+    log(f"[DONE] transkrypcje Gemini: zapisano={done}, koszt ~${cost:.2f}")
+    return 0
+
+
 # ======================================================================= etap 2: analiza
 
 def instruments_from_config(cfg: dict) -> list[dict]:
@@ -280,12 +400,13 @@ def cmd_analyze(args, cfg: dict, db: dbmod.BaseDB) -> int:
             prompt = llm.build_user_prompt(video_id=vid, channel=t["channel_name"], published_at=t["published_at"],
                                            title=t.get("title"), instruments=instruments, transcript=text)
             batch = llm.call_gemini(api_keys=keys, model=model, system_prompt=system_prompt, user_prompt=prompt)
+            cost = getattr(batch, "_cost", 0.0)
             items = llm.normalize(batch, inst_keys)
             save_analysis(db, vid, t["channel_name"], t["published_at"], provider, model, prompt_version, items)
             clear_failure(db, vid)
             done += 1
             calls = [f"{i['instrument']}={i['recommendation']}" for i in items if i["coverage_status"] == "mentioned"]
-            log(f"  [OK] {vid} {t['published_at'] or ''}: {', '.join(calls) or 'brak instrumentow'}")
+            log(f"  [OK] {vid} {(t['published_at'] or '')[:10]} ~${cost:.3f}: {', '.join(calls) or 'brak instrumentow'}")
         except llm.QuotaExhausted as e:
             log(f"  [QUOTA] Limit Gemini wyczerpany - koncze, reszta w nastepnym przebiegu. ({str(e)[:200]})")
             break
@@ -397,6 +518,10 @@ def main() -> int:
     p.add_argument("--max", type=int, help="Maks. filmow w tym przebiegu (domyslnie max_analyses_per_run z configu)")
     p.add_argument("--max-attempts", type=int, default=5)
 
+    p = sub.add_parser("transcripts-gemini", help="Etap 1b: transkrypcje przez Gemini z linku YouTube")
+    p.add_argument("--days", type=int, help="Okno wstecz w dniach (domyslnie backfill_days z configu)")
+    p.add_argument("--max", type=int, help="Maks. transkrypcji w tym przebiegu")
+
     sub.add_parser("export", help="Etap 3: wygeneruj dane strony")
 
     p = sub.add_parser("backup", help="Zrzut bazy do pliku .json.gz")
@@ -417,6 +542,7 @@ def main() -> int:
         return export_site_data.export(db, cfg)
     return {
         "transcripts": cmd_transcripts,
+        "transcripts-gemini": cmd_transcripts_gemini,
         "analyze": cmd_analyze,
         "backup": cmd_backup,
         "restore": cmd_restore,

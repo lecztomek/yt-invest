@@ -11,7 +11,10 @@
     40,
     90
   ],
-  "max_analyses_per_run": 4,
+  "max_analyses_per_run": 30,
+  "backfill_days": 30,
+  "gemini_transcript_after_hours": 6,
+  "max_gemini_transcripts_per_run": 10,
   "transcript_languages": [
     "en",
     "pl"
@@ -19,6 +22,7 @@
   "prompt_version": "recommendations_v10",
   "system_prompt_path": "prompts/recommendations_v10.txt",
   "gemini_model": "gemini-2.5-flash",
+  "gemini_transcribe_model": "gemini-2.5-flash",
   "instruments": [
     {
       "key": "sp500",

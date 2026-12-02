@@ -95,10 +95,11 @@ def call_gemini(*, api_keys: list[str], model: str, system_prompt: str, user_pro
                         temperature=0,
                     ),
                 )
-                if getattr(resp, "parsed", None) is not None:
-                    p = resp.parsed
-                    return p if isinstance(p, CallBatch) else CallBatch.model_validate(p)
-                return CallBatch.model_validate_json(resp.text)
+                batch = resp.parsed if getattr(resp, "parsed", None) is not None else None
+                batch = batch if isinstance(batch, CallBatch) else (
+                    CallBatch.model_validate(batch) if batch is not None else CallBatch.model_validate_json(resp.text))
+                batch._cost = usage_cost(model, resp.usage_metadata)[2]  # type: ignore[attr-defined]
+                return batch
             except Exception as e:  # noqa: BLE001
                 last = e
                 msg = str(e)
@@ -138,3 +139,66 @@ def normalize(batch: CallBatch, keys: list[str]) -> list[dict]:
             "reason": it.reason.strip() or "Instrument wspomniany bez jednoznacznej rekomendacji.",
         })
     return out
+
+
+# ======================================================================= transkrypcja z linku YouTube
+
+TRANSCRIBE_PROMPT = """Transcribe the spoken content of this video verbatim, in the original language (usually English).
+- Output only the transcript text: no timestamps, no speaker labels, no headings, no commentary.
+- Keep tickers, numbers and price levels exactly as spoken (e.g. "6850", "76.2k", "NVDA").
+- Skip music and filler sounds. Do not summarize or shorten."""
+
+# orientacyjne ceny za 1M tokenow (USD) do logowania kosztu
+PRICES = {"gemini-2.5-flash": (0.30, 2.50), "gemini-2.5-flash-lite": (0.10, 0.40), "gemini-3-flash-preview": (0.50, 3.00)}
+
+
+def usage_cost(model: str, usage) -> tuple[int, int, float]:
+    if usage is None:
+        return 0, 0, 0.0
+    inp = getattr(usage, "prompt_token_count", 0) or 0
+    out = (getattr(usage, "candidates_token_count", 0) or 0) + (getattr(usage, "thoughts_token_count", 0) or 0)
+    pin, pout = PRICES.get(model, (0.30, 2.50))
+    return inp, out, inp / 1e6 * pin + out / 1e6 * pout
+
+
+def transcribe_youtube(*, api_keys: list[str], model: str, video_url: str, fps: float = 0.05) -> tuple[str, float]:
+    """Gemini sam pobiera publiczny film z YouTube (nasze IP nie ma znaczenia). Zwraca (tekst, koszt USD)."""
+    from google import genai
+    from google.genai import types
+
+    keys = [k for k in api_keys if k]
+    random.shuffle(keys)
+    last = None
+    for rnd in range(3):
+        for key in keys:
+            client = genai.Client(api_key=key)
+            try:
+                resp = client.models.generate_content(
+                    model=model,
+                    contents=types.Content(parts=[
+                        types.Part(file_data=types.FileData(file_uri=video_url),
+                                   video_metadata=types.VideoMetadata(fps=fps)),
+                        types.Part(text=TRANSCRIBE_PROMPT),
+                    ]),
+                    config=types.GenerateContentConfig(
+                        temperature=0,
+                        media_resolution=types.MediaResolution.MEDIA_RESOLUTION_LOW,
+                        max_output_tokens=65536,
+                        thinking_config=types.ThinkingConfig(thinking_budget=0),
+                    ),
+                )
+                text = (resp.text or "").strip()
+                if len(text) < 200:
+                    raise RuntimeError(f"Za krotka transkrypcja ({len(text)} znakow)")
+                return text, usage_cost(model, resp.usage_metadata)[2]
+            except Exception as e:  # noqa: BLE001
+                last = e
+                msg = str(e)
+                if _is_daily_quota(msg):
+                    continue
+                if not _is_retryable(msg):
+                    raise
+        time.sleep(min(10 * 2 ** rnd, 60))
+    if last is not None and ("429" in str(last) or "resource_exhausted" in str(last).lower()):
+        raise QuotaExhausted(f"Limit Gemini: {last}")
+    raise GeminiUnavailable(f"Gemini nie odpowiedzial: {last}")
