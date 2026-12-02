@@ -72,6 +72,7 @@ def call_gemini(*, api_keys: list[str], model: str, system_prompt: str, user_pro
     from google.genai import types
 
     keys = [k for k in api_keys if k]
+    clients = {k: genai.Client(api_key=k) for k in keys}  # referencja musi zyc - inaczej klient zamyka polaczenie
     exhausted: set[str] = set()
     last = None
     for rnd in range(max_rounds):
@@ -80,7 +81,7 @@ def call_gemini(*, api_keys: list[str], model: str, system_prompt: str, user_pro
             if key in exhausted:
                 continue
             try:
-                resp = genai.Client(api_key=key).models.generate_content(
+                resp = clients[key].models.generate_content(
                     model=model,
                     contents=user_prompt,
                     config=types.GenerateContentConfig(
