@@ -289,6 +289,9 @@ def cmd_analyze(args, cfg: dict, db: dbmod.BaseDB) -> int:
         except llm.QuotaExhausted as e:
             log(f"  [QUOTA] Limit Gemini wyczerpany - koncze, reszta w nastepnym przebiegu. ({str(e)[:200]})")
             break
+        except llm.GeminiUnavailable as e:
+            log(f"  [UNAVAILABLE] Gemini chwilowo niedostepny - koncze, sprobuje w nastepnym przebiegu. ({str(e)[:200]})")
+            break
         except Exception as e:  # noqa: BLE001
             log(f"  [ERROR] {vid}: {str(e)[:300]}")
             record_failure(db, vid, "analysis", str(e))

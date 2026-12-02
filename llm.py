@@ -35,6 +35,10 @@ class QuotaExhausted(RuntimeError):
     """Dzienny limit Gemini wyczerpany na wszystkich kluczach - nie ma sensu ponawiac."""
 
 
+class GeminiUnavailable(RuntimeError):
+    """Chwilowa niedostepnosc / przeciazenie Gemini - to nie wina filmu, sprobuj w nastepnym przebiegu."""
+
+
 def instrument_list_text(instruments: list[dict]) -> str:
     return "\n".join(f"- {i['key']}: {i.get('description', i['key'])}" for i in instruments)
 
@@ -108,7 +112,7 @@ def call_gemini(*, api_keys: list[str], model: str, system_prompt: str, user_pro
         time.sleep(min(10 * 2 ** rnd, 60) + random.uniform(0, 5))
     if last is not None and ("429" in str(last) or "resource_exhausted" in str(last).lower()):
         raise QuotaExhausted(f"Limit Gemini: {last}")
-    raise RuntimeError(f"Gemini nie odpowiedzial po {max_rounds} rundach: {last}")
+    raise GeminiUnavailable(f"Gemini nie odpowiedzial po {max_rounds} rundach: {last}")
 
 
 def normalize(batch: CallBatch, keys: list[str]) -> list[dict]:
