@@ -6,3 +6,4 @@ cookies.txt
 .env
 web/node_modules
 web/dist
+*.db
