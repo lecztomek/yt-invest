@@ -1,0 +1,151 @@
+{
+ "generatedAt": "2026-12-02T15:32:23.955534+00:00",
+ "promptVersion": "recommendations_v10",
+ "backfillDays": 60,
+ "limits": {
+  "daily_limit_gemini_transcripts": 4,
+  "daily_limit_analyses": 6,
+  "max_gemini_transcripts_per_run": 1,
+  "max_analyses_per_run": 2
+ },
+ "models": {
+  "transcribe": "gemini-3.5-flash-lite",
+  "analyze": "gemini-2.5-flash"
+ },
+ "sources": [
+  {
+   "source": "gemini",
+   "n": 43,
+   "oldest": "2026-10-05T05:32:02+00:00",
+   "newest": "2026-12-02T03:48:17+00:00",
+   "last_added": "2026-12-02T15:28:23.127817+00:00"
+  },
+  {
+   "source": "youtube",
+   "n": 32,
+   "oldest": "2026-03-20T03:17:41+00:00",
+   "newest": "2026-08-26T03:26:24+00:00",
+   "last_added": "2026-08-26T11:53:41.791073+00:00"
+  }
+ ],
+ "pendingAnalyses": 0,
+ "runs": [
+  {
+   "id": "gemini:latest",
+   "provider": "gemini",
+   "model": "najnowsza analiza dla każdego filmu",
+   "promptVersion": "najnowsza",
+   "videos": 75
+  },
+  {
+   "id": "gemini:recommendations_v10",
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "promptVersion": "recommendations_v10",
+   "videos": 43
+  },
+  {
+   "id": "gemini:recommendations_v2",
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "promptVersion": "recommendations_v2",
+   "videos": 32
+  },
+  {
+   "id": "gemini:recommendations_v1",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite-preview",
+   "promptVersion": "recommendations_v1",
+   "videos": 2
+  },
+  {
+   "id": "groq:recommendations_v8",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v8",
+   "videos": 2
+  },
+  {
+   "id": "groq:recommendations_v2",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v2",
+   "videos": 1
+  },
+  {
+   "id": "groq:recommendations_v3",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v3",
+   "videos": 1
+  },
+  {
+   "id": "groq:recommendations_v4",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v4",
+   "videos": 1
+  },
+  {
+   "id": "groq:recommendations_v5",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v5",
+   "videos": 1
+  },
+  {
+   "id": "groq:recommendations_v6",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v6",
+   "videos": 1
+  },
+  {
+   "id": "groq:recommendations_v7",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v7",
+   "videos": 1
+  },
+  {
+   "id": "groq:recommendations_v9",
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "promptVersion": "recommendations_v9",
+   "videos": 1
+  }
+ ],
+ "history": [],
+ "failures": [
+  {
+   "youtube_video_id": "hdLCjzkip_k",
+   "stage": "analysis",
+   "error": "Gemini nie odpowiedzial po 3 rundach: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+   "attempts": 2,
+   "last_attempt_at": "2026-12-02T14:30:31.913819+00:00"
+  },
+  {
+   "youtube_video_id": "ozxv--dgLmw",
+   "stage": "analysis",
+   "error": "Gemini nie odpowiedzial po 3 rundach: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+   "attempts": 2,
+   "last_attempt_at": "2026-12-02T14:28:38.861701+00:00"
+  },
+  {
+   "youtube_video_id": "ijBQp104DkE",
+   "stage": "analysis",
+   "error": "Gemini nie odpowiedzial po 3 rundach: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+   "attempts": 2,
+   "last_attempt_at": "2026-12-02T14:27:12.076441+00:00"
+  },
+  {
+   "youtube_video_id": "q8pyyW-yteg",
+   "stage": "analysis",
+   "error": "Gemini nie odpowiedzial po 3 rundach: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+   "attempts": 2,
+   "last_attempt_at": "2026-12-02T14:25:51.320487+00:00"
+  }
+ ],
+ "recentCostUsd": 0,
+ "actionsUrl": "https://github.com/lecztomek/yt-invest/actions"
+}

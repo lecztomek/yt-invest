@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T15:11:48.537139+00:00",
+ "generatedAt": "2026-12-02T15:32:23.114663+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,7 +13,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 47
+   "videos": 75
+  },
+  {
+   "id": "gemini:recommendations_v10",
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "promptVersion": "recommendations_v10",
+   "videos": 43
   },
   {
    "id": "gemini:recommendations_v2",
@@ -21,13 +28,6 @@
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v2",
    "videos": 32
-  },
-  {
-   "id": "gemini:recommendations_v10",
-   "provider": "gemini",
-   "model": "gemini-2.5-flash",
-   "promptVersion": "recommendations_v10",
-   "videos": 15
   },
   {
    "id": "gemini:recommendations_v1",
@@ -100,8 +100,8 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 104,
-   "lastClose": 7414.02978515625,
+   "signalCount": 160,
+   "lastClose": 7392.97998046875,
    "lastDate": "2026-12-02"
   },
   {
@@ -110,8 +110,8 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 30,
-   "lastClose": 27388.12109375,
+   "signalCount": 86,
+   "lastClose": 27284.4921875,
    "lastDate": "2026-12-02"
   },
   {
@@ -121,7 +121,7 @@
    "ticker": "^GDAXI",
    "group": "Indeksy",
    "signalCount": 21,
-   "lastClose": 25827.369140625,
+   "lastClose": 25779.669921875,
    "lastDate": "2026-12-02"
   },
   {
@@ -130,8 +130,8 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 98,
-   "lastClose": 3677.699951171875,
+   "signalCount": 152,
+   "lastClose": 3673.0,
    "lastDate": "2026-12-02"
   },
   {
@@ -140,8 +140,8 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 84,
-   "lastClose": 44.724998474121094,
+   "signalCount": 132,
+   "lastClose": 44.529998779296875,
    "lastDate": "2026-12-02"
   },
   {
@@ -150,8 +150,8 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 102,
-   "lastClose": 87.83000183105469,
+   "signalCount": 158,
+   "lastClose": 87.77999877929688,
    "lastDate": "2026-12-02"
   },
   {
@@ -160,8 +160,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 100,
-   "lastClose": 59387.98046875,
+   "signalCount": 156,
+   "lastClose": 59507.91015625,
    "lastDate": "2026-12-02"
   },
   {
@@ -170,8 +170,8 @@
    "name": "Ethereum",
    "ticker": "ETH-USD",
    "group": "Krypto",
-   "signalCount": 50,
-   "lastClose": 1663.489990234375,
+   "signalCount": 62,
+   "lastClose": 1666.0899658203125,
    "lastDate": "2026-12-02"
   },
   {
@@ -180,8 +180,8 @@
    "name": "Microsoft",
    "ticker": "MSFT",
    "group": "Akcje",
-   "signalCount": 48,
-   "lastClose": 474.20001220703125,
+   "signalCount": 74,
+   "lastClose": 472.2900085449219,
    "lastDate": "2026-12-02"
   },
   {
@@ -190,8 +190,8 @@
    "name": "Amazon",
    "ticker": "AMZN",
    "group": "Akcje",
-   "signalCount": 24,
-   "lastClose": 262.6199951171875,
+   "signalCount": 46,
+   "lastClose": 262.2099914550781,
    "lastDate": "2026-12-02"
   },
   {
@@ -200,8 +200,8 @@
    "name": "Nvidia",
    "ticker": "NVDA",
    "group": "Akcje",
-   "signalCount": 96,
-   "lastClose": 151.8000030517578,
+   "signalCount": 138,
+   "lastClose": 150.35409545898438,
    "lastDate": "2026-12-02"
   },
   {
@@ -210,8 +210,8 @@
    "name": "Anthropic",
    "ticker": "ANT",
    "group": "Akcje",
-   "signalCount": 22,
-   "lastClose": 113.58059692382812,
+   "signalCount": 46,
+   "lastClose": 112.94380187988281,
    "lastDate": "2026-12-02"
   },
   {
@@ -220,8 +220,8 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 102,
-   "lastClose": 104.7249984741211,
+   "signalCount": 154,
+   "lastClose": 104.72000122070312,
    "lastDate": "2026-12-02"
   },
   {
@@ -230,8 +230,8 @@
    "name": "EUR/USD",
    "ticker": "EURUSD=X",
    "group": "Waluty",
-   "signalCount": 2,
-   "lastClose": 1.0857763290405273,
+   "signalCount": 12,
+   "lastClose": 1.0855406522750854,
    "lastDate": "2026-12-02"
   },
   {
@@ -240,8 +240,8 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 48,
-   "lastClose": 105.515625,
+   "signalCount": 94,
+   "lastClose": 105.578125,
    "lastDate": "2026-12-02"
   },
   {
@@ -250,8 +250,8 @@
    "name": "US 2Y (futures, cena)",
    "ticker": "ZT=F",
    "group": "Obligacje",
-   "signalCount": 40,
-   "lastClose": 101.69921875,
+   "signalCount": 70,
+   "lastClose": 101.7109375,
    "lastDate": "2026-12-02"
   }
  ],
@@ -375,6 +375,230 @@
    "url": "https://www.youtube.com/watch?v=vBojT7plNkY",
    "lang": "en",
    "title": "The 2nd Largest Retail Trader Ever... (SP500, NVDA, SOXX, QQQ)"
+  },
+  {
+   "id": "Kf1S2Zz7dz4",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-07T23:46:31+00:00",
+   "url": "https://www.youtube.com/watch?v=Kf1S2Zz7dz4",
+   "lang": "en",
+   "title": "This Has Happened 3 Times Since 2022..."
+  },
+  {
+   "id": "P9Rp0qBXSe8",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-06T00:59:27+00:00",
+   "url": "https://www.youtube.com/watch?v=P9Rp0qBXSe8",
+   "lang": "en",
+   "title": "Wall Street Just Popped The AI Bubble?"
+  },
+  {
+   "id": "5rlUEfXdzdM",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-11-04T01:16:46+00:00",
+   "url": "https://www.youtube.com/watch?v=5rlUEfXdzdM",
+   "lang": "en",
+   "title": "Are Wall Street Trapping Retail Traders? (SP500, SOXX, Nasdaq)"
+  },
+  {
+   "id": "vYAAtuF8_Cs",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-31T09:59:29+00:00",
+   "url": "https://www.youtube.com/watch?v=vYAAtuF8_Cs",
+   "lang": "en",
+   "title": "The Last Time This Happened Markets Crashed..."
+  },
+  {
+   "id": "Cucjd3oCZkw",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-30T03:20:40+00:00",
+   "url": "https://www.youtube.com/watch?v=Cucjd3oCZkw",
+   "lang": "en",
+   "title": "This Has Happened After Every Mid-Term To Markets..."
+  },
+  {
+   "id": "vcz9p80HFEA",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-29T02:00:34+00:00",
+   "url": "https://www.youtube.com/watch?v=vcz9p80HFEA",
+   "lang": "en",
+   "title": "Wall Street Has An AI Problem..."
+  },
+  {
+   "id": "J3yFApg8qlw",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-28T03:09:55+00:00",
+   "url": "https://www.youtube.com/watch?v=J3yFApg8qlw",
+   "lang": "en",
+   "title": "Tomorrow Is Going To Be Crazy? (SP500, Nasdaq, SOXX)"
+  },
+  {
+   "id": "NBB7D3p243g",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-27T03:16:55+00:00",
+   "url": "https://www.youtube.com/watch?v=NBB7D3p243g",
+   "lang": "en",
+   "title": "We Have Never Seen This Before...  (SP500, Nasdaq, SOXX)"
+  },
+  {
+   "id": "th92VqJo2yc",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-26T11:56:12+00:00",
+   "url": "https://www.youtube.com/watch?v=th92VqJo2yc",
+   "lang": "en",
+   "title": "Monday Stock Market Live: Are Markets Going To Find Support Soon? SP500, Nasdaq, Semiconductors."
+  },
+  {
+   "id": "QOsuKK8dsic",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-24T01:30:07+00:00",
+   "url": "https://www.youtube.com/watch?v=QOsuKK8dsic",
+   "lang": "en",
+   "title": "This Is Pretty Wild... A New Number 1 Appears! (SP500, Nasdaq, SMH)"
+  },
+  {
+   "id": "o40RsaRvGGg",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-23T02:58:38+00:00",
+   "url": "https://www.youtube.com/watch?v=o40RsaRvGGg",
+   "lang": "en",
+   "title": "Wall Streets Favourite Market Is Crashing… (SP500, Nasdaq, SMH, SOXX)"
+  },
+  {
+   "id": "kROdYQn2jzQ",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-22T05:01:38+00:00",
+   "url": "https://www.youtube.com/watch?v=kROdYQn2jzQ",
+   "lang": "en",
+   "title": "The Worst Week Since The 1950’s… (SP500, Nasdaq, French Bonds)"
+  },
+  {
+   "id": "Wm1MBRskQPQ",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-21T03:23:45+00:00",
+   "url": "https://www.youtube.com/watch?v=Wm1MBRskQPQ",
+   "lang": "en",
+   "title": "All Of October's Outflows Wiped Out In ONE DAY.... (SP500, Nasdaq, Bitcoin)"
+  },
+  {
+   "id": "_vQmSqWRkyU",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-20T04:23:42+00:00",
+   "url": "https://www.youtube.com/watch?v=_vQmSqWRkyU",
+   "lang": "en",
+   "title": "You Have Never Seen This Before... (SP500, Nasdaq, CSI 300)"
+  },
+  {
+   "id": "Ypv4N063L8Q",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-19T11:38:08+00:00",
+   "url": "https://www.youtube.com/watch?v=Ypv4N063L8Q",
+   "lang": "en",
+   "title": "Monday Live Stream US Market Open: Are Wall Street Dumping Ai Stocks? (SP500, Nasdaq, BTC Analysis)"
+  },
+  {
+   "id": "xIpMpHUQE-k",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-19T05:15:07+00:00",
+   "url": "https://www.youtube.com/watch?v=xIpMpHUQE-k",
+   "lang": "en",
+   "title": "The World's Biggest Debt Markets Awaken..."
+  },
+  {
+   "id": "KPC_5X04KAs",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-16T03:48:43+00:00",
+   "url": "https://www.youtube.com/watch?v=KPC_5X04KAs",
+   "lang": "en",
+   "title": "This Hasn't Happened In 16 Years..."
+  },
+  {
+   "id": "DDmuBE79gv4",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-15T04:17:40+00:00",
+   "url": "https://www.youtube.com/watch?v=DDmuBE79gv4",
+   "lang": "en",
+   "title": "Will This Market Ever Be The Same Again?"
+  },
+  {
+   "id": "jlcdyjMnYTI",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-14T04:16:07+00:00",
+   "url": "https://www.youtube.com/watch?v=jlcdyjMnYTI",
+   "lang": "en",
+   "title": "Wall Street Is Struggling With This… (SP500, Nasdaq, KOSPI)"
+  },
+  {
+   "id": "sS120cNPFoM",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-13T05:03:00+00:00",
+   "url": "https://www.youtube.com/watch?v=sS120cNPFoM",
+   "lang": "en",
+   "title": "This Market Is Crashing..."
+  },
+  {
+   "id": "hvq3CYPM660",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-12T11:42:59+00:00",
+   "url": "https://www.youtube.com/watch?v=hvq3CYPM660",
+   "lang": "en",
+   "title": "Monday Live Stream US Market Open: All Time Highs, But What About Bonds? (SP500, Nasdaq, Gold, BTC)"
+  },
+  {
+   "id": "4f-6oLdfxlM",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-11T05:12:07+00:00",
+   "url": "https://www.youtube.com/watch?v=4f-6oLdfxlM",
+   "lang": "en",
+   "title": "A New Wall Street Record.. (SP500, Nasdaq, TLT)"
+  },
+  {
+   "id": "cqUkoXLbqNU",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-09T03:34:48+00:00",
+   "url": "https://www.youtube.com/watch?v=cqUkoXLbqNU",
+   "lang": "en",
+   "title": "WALL STREET Just DUMPED TECH…"
+  },
+  {
+   "id": "3JD18Qv8u4s",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-08T03:09:03+00:00",
+   "url": "https://www.youtube.com/watch?v=3JD18Qv8u4s",
+   "lang": "en",
+   "title": "A New Number 1 From Wall Street... (Sp500, Nasdaq)"
+  },
+  {
+   "id": "Xj7Eg7gEHL8",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-07T03:16:24+00:00",
+   "url": "https://www.youtube.com/watch?v=Xj7Eg7gEHL8",
+   "lang": "en",
+   "title": "This Rarely Happens... (SP500, Nasdaq, Stock Market)"
+  },
+  {
+   "id": "ov2ePaJQ7DM",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-06T03:15:13+00:00",
+   "url": "https://www.youtube.com/watch?v=ov2ePaJQ7DM",
+   "lang": "en",
+   "title": "Something Has Changed In This Market... (SP500, Nasdaq)"
+  },
+  {
+   "id": "rBRZx4ZlgOs",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-05T11:43:37+00:00",
+   "url": "https://www.youtube.com/watch?v=rBRZx4ZlgOs",
+   "lang": "en",
+   "title": "Monday Live Stream US Market Open: Will Tech Be Able To Hold This Market Up? Sp500, BTC, Nasdaq!"
+  },
+  {
+   "id": "SBWKr5ryg_c",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-10-05T05:32:02+00:00",
+   "url": "https://www.youtube.com/watch?v=SBWKr5ryg_c",
+   "lang": "en",
+   "title": "We've Seen This Before... (Sp500, Nasdaq)"
   },
   {
    "id": "q8pyyW-yteg",
