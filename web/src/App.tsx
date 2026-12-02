@@ -4,6 +4,7 @@ import { Dashboard } from "./pages/Dashboard";
 import { InstrumentPage } from "./pages/InstrumentPage";
 import { VideoPage } from "./pages/VideoPage";
 import { StatsPage } from "./pages/StatsPage";
+import { STRATEGIES, type StrategyRules } from "./strategy";
 
 interface Ctx {
   meta: Meta;
@@ -11,6 +12,7 @@ interface Ctx {
   signals: Signal[]; // przefiltrowane do wybranego wariantu analizy
   runId: string;
   horizon: number;
+  strategy: StrategyRules;
 }
 const DataCtx = createContext<Ctx | null>(null);
 export const useData = () => useContext(DataCtx)!;
@@ -48,6 +50,7 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [runId, setRunId] = useState<string | null>(readPref("runId"));
   const [horizon, setHorizon] = useState<number>(Number(readPref("horizon")) || 5);
+  const [strategyId, setStrategyId] = useState<string>(readPref("strategy") || STRATEGIES[0].id);
   const route = useHashRoute();
 
   useEffect(() => {
@@ -64,8 +67,9 @@ export function App() {
       signals: data.signals.filter((s) => s.runId === rid),
       runId: rid,
       horizon,
+      strategy: STRATEGIES.find((s) => s.id === strategyId) ?? STRATEGIES[0],
     };
-  }, [data, runId, horizon]);
+  }, [data, runId, horizon, strategyId]);
 
   if (error) return <div className="page"><p className="error">Nie udało się wczytać danych: {error}</p></div>;
   if (!ctx) return <div className="page"><p className="muted">Ładowanie…</p></div>;
@@ -102,6 +106,20 @@ export function App() {
                   <option key={r.id} value={r.id}>
                     {r.provider} · {r.promptVersion.replace("recommendations_", "")} ({r.videos} film.)
                   </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Strategia
+              <select
+                value={ctx.strategy.id}
+                onChange={(e) => {
+                  setStrategyId(e.target.value);
+                  writePref("strategy", e.target.value);
+                }}
+              >
+                {STRATEGIES.map((s) => (
+                  <option key={s.id} value={s.id}>{s.label}</option>
                 ))}
               </select>
             </label>

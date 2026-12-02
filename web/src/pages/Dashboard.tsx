@@ -1,10 +1,18 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useData } from "../App";
-import { directionalStats, fmtDate, fmtPct, fmtPrice, fmtRate, type Signal } from "../data";
-import { HitBar, RecBadge, SignalStrip, Stat } from "../components/ui";
+import { fmtDate, fmtPct, fmtPrice, fmtRate, loadPrices, type Candle, type Signal } from "../data";
+import { simulate } from "../strategy";
+import { RecBadge, SignalStrip, Stat } from "../components/ui";
 
 export function Dashboard() {
-  const { meta, signals, horizon } = useData();
+  const { meta, signals, strategy } = useData();
+  const [prices, setPrices] = useState<Record<string, Candle[]>>({});
+
+  useEffect(() => {
+    Promise.all(meta.instruments.map((i) => loadPrices(i.slug).then((c) => [i.key, c] as const))).then((all) =>
+      setPrices(Object.fromEntries(all)),
+    );
+  }, [meta]);
 
   const byInstrument = useMemo(() => {
     const m = new Map<string, Signal[]>();
@@ -16,7 +24,6 @@ export function Dashboard() {
     return m;
   }, [signals]);
 
-  const overall = directionalStats(signals, horizon);
   const videoIds = new Set(signals.map((s) => s.videoId));
   const videos = meta.videos.filter((v) => videoIds.has(v.id));
   const lastVideo = videos[0];
@@ -25,17 +32,31 @@ export function Dashboard() {
     .map((inst) => {
       const sigs = byInstrument.get(inst.key) ?? [];
       const last = sigs[sigs.length - 1];
-      return { inst, sigs, last, stats: directionalStats(sigs, horizon) };
+      const c = prices[inst.key];
+      return { inst, sigs, last, strat: c ? simulate(sigs, c, strategy) : null };
     })
     .sort((a, b) => (b.last?.publishedAt ?? "").localeCompare(a.last?.publishedAt ?? ""));
+
+  const withTrades = rows.filter((r) => r.strat && r.strat.trades.length);
+  const beat = withTrades.filter((r) => r.strat!.totalRet! > r.strat!.holdRet!).length;
+  const closed = withTrades.flatMap((r) => r.strat!.trades.filter((t) => t.exitDate));
+  const openPos = withTrades.filter((r) => r.strat!.position).length;
 
   return (
     <>
       <section className="stats-row">
         <Stat label="Przeanalizowane filmy" value={String(videos.length)} sub={lastVideo ? `ostatni ${fmtDate(lastVideo.publishedAt)}` : undefined} />
         <Stat label="Sygnały kup/sprzedaj" value={String(signals.filter((s) => s.score !== 0).length)} sub={`+ ${signals.filter((s) => s.score === 0).length} neutralnych`} />
-        <Stat label={`Trafność po ${horizon} sesjach`} value={fmtRate(overall.rate)} sub={`${overall.hits}/${overall.n} sygnałów kierunkowych`} />
-        <Stat label="Śr. wynik sygnału" value={fmtPct(overall.avgRet, 2)} sub="zwrot w kierunku rekomendacji" />
+        <Stat
+          label="Strategia vs kup i trzymaj"
+          value={`${beat}/${withTrades.length}`}
+          sub={`instrumentów, gdzie strategia wygrywa · ${strategy.label}`}
+        />
+        <Stat
+          label="Zyskowne transakcje"
+          value={fmtRate(closed.length ? closed.filter((t) => t.ret > 0).length / closed.length : null)}
+          sub={`${closed.length} zamkniętych, ${openPos} otwartych pozycji`}
+        />
       </section>
 
       <h2>Instrumenty</h2>
@@ -47,12 +68,13 @@ export function Dashboard() {
               <th>Ostatnia rekomendacja</th>
               <th className="hide-sm">Historia sygnałów</th>
               <th className="num hide-sm">Kurs</th>
-              <th>Trafność ({horizon}d)</th>
-              <th className="num hide-sm">Śr. wynik</th>
+              <th>Pozycja</th>
+              <th className="num">Strategia</th>
+              <th className="num hide-sm">Kup i trzymaj</th>
             </tr>
           </thead>
           <tbody>
-            {rows.map(({ inst, sigs, last, stats }) => (
+            {rows.map(({ inst, sigs, last, strat }) => (
               <tr key={inst.key} className="clickable" onClick={() => (location.hash = `#/i/${inst.slug}`)}>
                 <td>
                   <a href={`#/i/${inst.slug}`} className="strong">{inst.name}</a>
@@ -67,12 +89,19 @@ export function Dashboard() {
                 </td>
                 <td className="num hide-sm">{fmtPrice(inst.lastClose)}</td>
                 <td>
-                  <HitBar rate={stats.rate} />
-                  <div className="muted small">{stats.n} sygn.</div>
+                  {strat?.position ? (
+                    <span className={`badge ${strat.position === "long" ? "badge-strong_buy" : "badge-strong_sell"}`}>
+                      {strat.position === "long" ? "LONG" : "SHORT"}
+                    </span>
+                  ) : (
+                    <span className="muted small">brak</span>
+                  )}
                 </td>
-                <td className={`num hide-sm ${stats.avgRet == null ? "" : stats.avgRet >= 0 ? "pos" : "neg"}`}>
-                  {fmtPct(stats.avgRet, 2)}
+                <td className={`num ${strat?.trades.length ? (strat.totalRet! >= 0 ? "pos" : "neg") : "muted"}`}>
+                  {strat?.trades.length ? fmtPct(strat.totalRet) : "–"}
+                  <div className="muted small">{strat ? `${strat.trades.length} trans.` : ""}</div>
                 </td>
+                <td className="num hide-sm muted">{strat ? fmtPct(strat.holdRet) : "–"}</td>
               </tr>
             ))}
           </tbody>

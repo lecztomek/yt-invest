@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useData } from "../App";
 import { PriceChart } from "../components/PriceChart";
+import { EquityChart } from "../components/EquityChart";
+import { simulate } from "../strategy";
 import { HitBar, OutcomeCell, RecBadge, Stat } from "../components/ui";
 import { directionalStats, fmtDate, fmtPct, fmtPrice, fmtRate, loadPrices, REC_LABEL, REC_ORDER, type Candle, type Signal } from "../data";
 
 export function InstrumentPage({ slug }: { slug: string }) {
-  const { meta, signals: all, horizon } = useData();
+  const { meta, signals: all, horizon, strategy } = useData();
   const inst = meta.instruments.find((i) => i.slug === slug);
   const [candles, setCandles] = useState<Candle[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -24,14 +26,14 @@ export function InstrumentPage({ slug }: { slug: string }) {
     document.getElementById(`sig-${s.videoId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, []);
 
+  const strat = useMemo(() => (candles ? simulate(signals, candles, strategy) : null), [signals, candles, strategy]);
+
   if (!inst) return <p>Nie znaleziono instrumentu.</p>;
 
   const stats = directionalStats(signals, horizon);
   const buys = signals.filter((s) => s.score > 0);
   const sells = signals.filter((s) => s.score < 0);
   const last = signals[0];
-  const first = candles?.find((c) => last && c.time >= (signals[signals.length - 1]?.entryDate ?? ""));
-  const holdRet = candles && first ? (candles[candles.length - 1].close - first.close) / first.close : null;
 
   return (
     <>
@@ -44,9 +46,13 @@ export function InstrumentPage({ slug }: { slug: string }) {
 
       <section className="stats-row">
         <Stat label="Aktualna rekomendacja" value={last ? REC_LABEL[last.rec] : "–"} sub={last ? fmtDate(last.publishedAt) : undefined} />
-        <Stat label={`Trafność (${horizon} sesji)`} value={fmtRate(stats.rate)} sub={`${stats.hits}/${stats.n} sygnałów kup/sprzedaj`} />
-        <Stat label="Śr. wynik sygnału" value={fmtPct(stats.avgRet, 2)} sub={`kup: ${fmtRate(directionalStats(buys, horizon).rate)} · sprzedaj: ${fmtRate(directionalStats(sells, horizon).rate)}`} />
-        <Stat label="Kup i trzymaj" value={fmtPct(holdRet)} sub="od pierwszego sygnału" />
+        <Stat label="Wynik strategii" value={fmtPct(strat?.totalRet)} sub={strategy.label} />
+        <Stat label="Kup i trzymaj" value={fmtPct(strat?.holdRet)} sub="ten sam okres" />
+        <Stat
+          label="Transakcje"
+          value={strat ? String(strat.trades.length) : "–"}
+          sub={strat ? `zyskowne ${fmtRate(strat.winRate)} z ${strat.closed} zamkniętych · ${strat.position ? `teraz ${strat.position === "long" ? "LONG" : "SHORT"}` : "teraz bez pozycji"}` : undefined}
+        />
       </section>
 
       <div className="card chart-card">
@@ -62,6 +68,58 @@ export function InstrumentPage({ slug }: { slug: string }) {
           <span className="muted">· strzałki = sygnały z filmów, słupki na dole = sentyment</span>
         </div>
       </div>
+
+      <h2>Strategia: {strategy.label}</h2>
+      <p className="muted small">
+        Wejście po zamknięciu sesji w dniu filmu z sygnałem, pozycja trzymana do sygnału wyjścia. Zmień reguły w menu „Strategia”.
+        {strat?.exposure != null && ` W pozycji ${fmtRate(strat.exposure)} czasu.`}
+      </p>
+      {strat && strat.trades.length > 0 ? (
+        <>
+          <div className="card chart-card">
+            <EquityChart result={strat} />
+            <div className="legend">
+              <span><span className="line line-eq" /> Strategia</span>
+              <span><span className="line line-hold" /> Kup i trzymaj</span>
+              <span className="muted">· start = 100</span>
+            </div>
+          </div>
+          <div className="table-wrap" style={{ marginTop: 12 }}>
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Pozycja</th>
+                  <th>Wejście</th>
+                  <th>Wyjście</th>
+                  <th className="num">Dni</th>
+                  <th className="num">Wynik</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...strat.trades].reverse().map((t) => (
+                  <tr key={t.entryDate + t.side}>
+                    <td><span className={`badge ${t.side === "long" ? "badge-strong_buy" : "badge-strong_sell"}`}>{t.side === "long" ? "LONG" : "SHORT"}</span></td>
+                    <td>
+                      <a href={`#/v/${t.entryVideo}`}>{fmtDate(t.entryDate)}</a> <span className="muted">@ {fmtPrice(t.entryPrice)}</span>
+                    </td>
+                    <td>
+                      {t.exitDate ? (
+                        <><a href={`#/v/${t.exitVideo}`}>{fmtDate(t.exitDate)}</a> <span className="muted">@ {fmtPrice(t.exitPrice)}</span></>
+                      ) : (
+                        <span className="muted">otwarta · teraz {fmtPrice(t.exitPrice)}</span>
+                      )}
+                    </td>
+                    <td className="num">{t.days}</td>
+                    <td className={`num ${t.ret >= 0 ? "pos" : "neg"}`}>{fmtPct(t.ret)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : (
+        <div className="card empty">Brak sygnałów otwierających pozycję dla tej strategii. Spróbuj łagodniejszej reguły, np. „Każde kup → każde sprzedaj”.</div>
+      )}
 
       <h2>Historia rekomendacji</h2>
       <div className="table-wrap">
@@ -103,7 +161,11 @@ export function InstrumentPage({ slug }: { slug: string }) {
         </table>
       </div>
 
-      <h2>Skuteczność wg typu rekomendacji</h2>
+      <h2>Krótkoterminowo: zmiana kursu po sygnale</h2>
+      <p className="muted small">
+        Pomocniczo – trafność kierunku po {horizon} sesjach: {fmtRate(stats.rate)} ({stats.hits}/{stats.n}),
+        kup {fmtRate(directionalStats(buys, horizon).rate)}, sprzedaj {fmtRate(directionalStats(sells, horizon).rate)}.
+      </p>
       <div className="table-wrap">
         <table className="table">
           <thead>
