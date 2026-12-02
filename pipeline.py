@@ -316,8 +316,19 @@ def cmd_transcripts_gemini(args, cfg: dict, db: dbmod.BaseDB) -> int:
         return 2
     days = args.days or cfg.get("backfill_days", 30)
     after_h = cfg.get("gemini_transcript_after_hours", 6)
-    max_new = args.max if args.max is not None else cfg.get("max_gemini_transcripts_per_run", 10)
+    max_new = args.max if args.max is not None else cfg.get("max_gemini_transcripts_per_run", 1)
     model = cfg.get("gemini_transcribe_model", cfg["gemini_model"])
+    # limit dzienny (UTC) - zeby automat nie przepalil kredytu
+    today = datetime.now(timezone.utc).date().isoformat()
+    used = db.query("SELECT COUNT(*) AS n FROM transcripts WHERE language_name LIKE 'gemini:%' AND created_at >= ?",
+                    [today])[0]["n"]
+    daily = cfg.get("daily_limit_gemini_transcripts", 4)
+    if args.max is None:
+        max_new = min(max_new, max(0, daily - used))
+    log(f"[BUDGET] transkrypcje Gemini dzis: {used}/{daily}")
+    if max_new <= 0:
+        log("[DONE] dzienny limit transkrypcji Gemini wykorzystany")
+        return 0
     have = {r["youtube_video_id"] for r in db.query("SELECT youtube_video_id FROM transcripts")}
     fails = failure_counts(db, "transcript-gemini")
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=after_h)).isoformat()
@@ -387,7 +398,13 @@ def cmd_analyze(args, cfg: dict, db: dbmod.BaseDB) -> int:
            ORDER BY t.published_at DESC""",
         [provider, prompt_version],
     )
-    max_runs = args.max if args.max is not None else cfg.get("max_analyses_per_run", 4)
+    max_runs = args.max if args.max is not None else cfg.get("max_analyses_per_run", 2)
+    today = datetime.now(timezone.utc).date().isoformat()
+    used = db.query("SELECT COUNT(*) AS n FROM llm_runs WHERE provider = ? AND created_at >= ?", [provider, today])[0]["n"]
+    daily = cfg.get("daily_limit_analyses", 6)
+    if args.max is None:
+        max_runs = min(max_runs, max(0, daily - used))
+    log(f"[BUDGET] analizy dzis: {used}/{daily}")
     pending = [t for t in todo if fails.get(t["youtube_video_id"], 0) < args.max_attempts]
     todo = pending[:max_runs]
     log(f"[ANALYZE] {len(pending)} filmow czeka na analize, w tym przebiegu {len(todo)} ({model}, {prompt_version})")

@@ -11,10 +11,12 @@
     40,
     90
   ],
-  "max_analyses_per_run": 30,
+  "max_analyses_per_run": 2,
+  "daily_limit_analyses": 6,
   "backfill_days": 30,
   "gemini_transcript_after_hours": 6,
-  "max_gemini_transcripts_per_run": 10,
+  "max_gemini_transcripts_per_run": 1,
+  "daily_limit_gemini_transcripts": 4,
   "transcript_languages": [
     "en",
     "pl"
