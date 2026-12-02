@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T14:55:27.220011+00:00",
+ "generatedAt": "2026-12-02T15:00:17.005080+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,7 +13,7 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 32
+   "videos": 33
   },
   {
    "id": "gemini:recommendations_v2",
@@ -35,6 +35,13 @@
    "model": "openai/gpt-oss-20b",
    "promptVersion": "recommendations_v8",
    "videos": 2
+  },
+  {
+   "id": "gemini:recommendations_v10",
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "promptVersion": "recommendations_v10",
+   "videos": 1
   },
   {
    "id": "groq:recommendations_v2",
@@ -93,8 +100,8 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 74,
-   "lastClose": 7422.7900390625,
+   "signalCount": 76,
+   "lastClose": 7414.89990234375,
    "lastDate": "2026-12-02"
   },
   {
@@ -103,8 +110,8 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 0,
-   "lastClose": 27475.001953125,
+   "signalCount": 2,
+   "lastClose": 27396.1796875,
    "lastDate": "2026-12-02"
   },
   {
@@ -114,7 +121,7 @@
    "ticker": "^GDAXI",
    "group": "Indeksy",
    "signalCount": 19,
-   "lastClose": 25724.55078125,
+   "lastClose": 25773.69921875,
    "lastDate": "2026-12-02"
   },
   {
@@ -123,8 +130,8 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 74,
-   "lastClose": 3678.800048828125,
+   "signalCount": 76,
+   "lastClose": 3686.60009765625,
    "lastDate": "2026-12-02"
   },
   {
@@ -133,8 +140,8 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 70,
-   "lastClose": 44.63999938964844,
+   "signalCount": 72,
+   "lastClose": 44.915000915527344,
    "lastDate": "2026-12-02"
   },
   {
@@ -143,8 +150,8 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 74,
-   "lastClose": 87.9000015258789,
+   "signalCount": 76,
+   "lastClose": 87.77999877929688,
    "lastDate": "2026-12-02"
   },
   {
@@ -153,8 +160,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 74,
-   "lastClose": 59709.69140625,
+   "signalCount": 76,
+   "lastClose": 59525.12890625,
    "lastDate": "2026-12-02"
   },
   {
@@ -164,7 +171,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 48,
-   "lastClose": 1674.1700439453125,
+   "lastClose": 1667.280029296875,
    "lastDate": "2026-12-02"
   },
   {
@@ -174,7 +181,7 @@
    "ticker": "MSFT",
    "group": "Akcje",
    "signalCount": 44,
-   "lastClose": 473.8284912109375,
+   "lastClose": 473.2049865722656,
    "lastDate": "2026-12-02"
   },
   {
@@ -184,7 +191,7 @@
    "ticker": "AMZN",
    "group": "Akcje",
    "signalCount": 20,
-   "lastClose": 264.7420959472656,
+   "lastClose": 264.20001220703125,
    "lastDate": "2026-12-02"
   },
   {
@@ -193,8 +200,8 @@
    "name": "Nvidia",
    "ticker": "NVDA",
    "group": "Akcje",
-   "signalCount": 66,
-   "lastClose": 151.83599853515625,
+   "signalCount": 68,
+   "lastClose": 150.77499389648438,
    "lastDate": "2026-12-02"
   },
   {
@@ -204,7 +211,7 @@
    "ticker": "ANT",
    "group": "Akcje",
    "signalCount": 0,
-   "lastClose": 111.73999786376953,
+   "lastClose": 111.06999969482422,
    "lastDate": "2026-12-02"
   },
   {
@@ -213,8 +220,8 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 74,
-   "lastClose": 104.73699951171875,
+   "signalCount": 76,
+   "lastClose": 104.72000122070312,
    "lastDate": "2026-12-02"
   },
   {
@@ -224,7 +231,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 2,
-   "lastClose": 1.0856584310531616,
+   "lastClose": 1.0860122442245483,
    "lastDate": "2026-12-02"
   },
   {
@@ -233,8 +240,8 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 24,
-   "lastClose": 105.515625,
+   "signalCount": 26,
+   "lastClose": 105.53125,
    "lastDate": "2026-12-02"
   },
   {
@@ -249,6 +256,14 @@
   }
  ],
  "videos": [
+  {
+   "id": "mwk_5BRSZd8",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-02T03:48:17+00:00",
+   "url": "https://www.youtube.com/watch?v=mwk_5BRSZd8",
+   "lang": "en",
+   "title": "A Sad Day! SP500, Nasdaq, NVDA, Warren Buffett"
+  },
   {
    "id": "q8pyyW-yteg",
    "channel": "FX Evolution - Trading Academy",
