@@ -60,6 +60,7 @@ SCHEMA = [
         created_at TEXT NOT NULL,
         short_term_view TEXT,
         levels_json TEXT,
+        statement_type TEXT,
         PRIMARY KEY (youtube_video_id, provider, prompt_version, instrument)
     )""",
     "CREATE INDEX IF NOT EXISTS idx_llm_rec_instrument ON llm_recommendations(instrument, prompt_version)",
@@ -106,7 +107,7 @@ class BaseDB:
             cols = {r["name"] for r in self.query("PRAGMA table_info(llm_recommendations)")}
         except Exception:  # noqa: BLE001 - gdyby PRAGMA bylo niedostepne, probujemy ALTER na slepo
             cols = set()
-        for col in ("short_term_view", "levels_json"):
+        for col in ("short_term_view", "levels_json", "statement_type"):
             if col not in cols:
                 try:
                     self.execute(f"ALTER TABLE llm_recommendations ADD COLUMN {col} TEXT")

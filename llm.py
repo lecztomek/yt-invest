@@ -18,6 +18,7 @@ class Level(BaseModel):
 class InstrumentCall(BaseModel):
     instrument: str = Field(min_length=1, max_length=100)
     coverage_status: Literal["mentioned", "not_mentioned"]
+    statement_type: Optional[Literal["forecast", "action", "conditional", "description"]] = None
     recommendation: Optional[Rec] = None
     short_term_view: Optional[Literal["up", "down", "sideways"]] = None
     levels: list[Level] = Field(default_factory=list)
@@ -129,12 +130,13 @@ def normalize(batch: CallBatch, keys: list[str]) -> list[dict]:
     for k in keys:
         it = got.get(k)
         if it is None or it.coverage_status == "not_mentioned":
-            out.append({"instrument": k, "coverage_status": "not_mentioned", "recommendation": None,
+            out.append({"instrument": k, "coverage_status": "not_mentioned", "statement_type": None, "recommendation": None,
                         "short_term_view": None, "levels": [], "reason": NOT_MENTIONED})
             continue
         out.append({
             "instrument": k,
             "coverage_status": "mentioned",
+            "statement_type": it.statement_type,
             "recommendation": it.recommendation or "pass",
             "short_term_view": it.short_term_view,
             "levels": [lv.model_dump() for lv in it.levels[:6] if lv.price and lv.price > 0],

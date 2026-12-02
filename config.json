@@ -22,8 +22,8 @@
     "en",
     "pl"
   ],
-  "prompt_version": "recommendations_v10",
-  "system_prompt_path": "prompts/recommendations_v10.txt",
+  "prompt_version": "recommendations_v11",
+  "system_prompt_path": "prompts/recommendations_v11.txt",
   "gemini_model": "gemini-2.5-flash",
   "analysis_thinking_budget": 1024,
   "gemini_transcribe_model": "gemini-3.5-flash-lite",

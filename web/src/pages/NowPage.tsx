@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useData } from "../App";
-import { directionalStats, fmtDate, fmtPct, fmtPrice, moveSince, plural, type Signal } from "../data";
+import { directionalStats, fmtDate, fmtPct, fmtPrice, isCall, moveSince, plural, shortTermStats, stanceChanges, type Signal } from "../data";
 import { sparkPoints, useAllPrices } from "../hooks";
 
 /** Strona glowna: "co autor mowi teraz" - jedno zdanie na gorze, karty instrumentow nizej. */
@@ -12,7 +12,7 @@ export function NowPage() {
     return meta.instruments
       .map((inst) => {
         const sigs = signals.filter((s) => s.instrument === inst.key).sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
-        const lastDir = [...sigs].reverse().find((s) => s.score !== 0 && s.entryPrice);
+        const lastDir = [...sigs].reverse().find((s) => isCall(s) && s.entryPrice);
         const c = prices[inst.key];
         const now = c?.[c.length - 1]?.close ?? inst.lastClose;
         const move = lastDir ? moveSince(lastDir.entryDate, lastDir.entryPrice, c) : null;
@@ -30,8 +30,9 @@ export function NowPage() {
 
   const lastVideo = meta.videos[0];
   const lastSigs = signals.filter((s) => s.videoId === lastVideo?.id);
-  const lastDirCalls = lastSigs.filter((s) => s.score !== 0);
-  const hit = directionalStats(signals, 20);
+  const lastDirCalls = lastSigs.filter(isCall);
+  const hit = directionalStats(stanceChanges(signals), 20);
+  const st = shortTermStats(signals, 5);
 
   return (
     <>
@@ -50,7 +51,8 @@ export function NowPage() {
             </a>
           )}
           <a href="#/wyniki" className="hero-score">
-            Trafia kierunek w <b>{hit.rate != null ? Math.round(hit.rate * 100) : "–"}%</b> przypadków · wyniki →
+            Trafność: krótko <b>{st.rate != null ? Math.round(st.rate * 100) : "–"}%</b>, pozycyjnie{" "}
+            <b>{hit.rate != null ? Math.round(hit.rate * 100) : "–"}%</b> · wyniki →
           </a>
         </div>
       </section>

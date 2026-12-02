@@ -237,3 +237,5 @@ td.miss { color: var(--neg); }
   .hero-tag { min-width: 0; }
   .topbar-meta { display: none; }
 }
+.stype { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+.stype-forecast, .stype-action { color: #1d4ed8; border-color: #93c5fd; }

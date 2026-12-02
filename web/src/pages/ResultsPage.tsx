@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { HorizonSelect, RunSelect, StrategySelect, useData } from "../App";
-import { directionalStats, fmtPct, REC_LABEL, REC_ORDER, type Signal } from "../data";
+import { directionalStats, fmtPct, isCall, REC_LABEL, REC_ORDER, shortTermStats, stanceChanges, type HitStats, type Signal } from "../data";
 import { useAllPrices } from "../hooks";
 import { levelStatus } from "../levels";
 import { simulate } from "../strategy";
@@ -27,17 +27,18 @@ export function ResultsPage() {
     [meta, signals, prices, strategy],
   );
 
-  const hit = directionalStats(signals, HORIZON);
+  const changes = stanceChanges(signals);
+  const hit = directionalStats(changes, HORIZON);
+  const st = shortTermStats(signals, 5);
   const avg = (f: (x: (typeof rows)[number]) => number) => (rows.length ? rows.reduce((a, x) => a + f(x), 0) / rows.length : null);
   const avgStrat = avg((x) => x.r!.totalRet!);
   const avgHold = avg((x) => x.r!.holdRet!);
   const beat = rows.filter((x) => x.r!.totalRet! > x.r!.holdRet!).length;
 
-  const rate = hit.rate ?? 0;
-  const verdict =
-    hit.n < 30 ? "Za mało danych, żeby ocenić." :
-    rate < 0.55 ? "Na razie nie lepiej niż rzut monetą." :
-    rate < 0.6 ? "Trochę lepiej niż rzut monetą." : "Wyraźnie lepiej niż przypadek.";
+  const word = (h: HitStats) =>
+    h.n < 20 || h.rate == null ? "za mało danych" :
+    h.rate < 0.53 ? "jak rzut monetą" : h.rate < 0.6 ? "trochę lepiej niż przypadek" : "wyraźnie lepiej niż przypadek";
+  const verdict = `Krótkoterminowo: ${word(st)}. Pozycyjnie: ${word(hit)}.`;
   const verdictSub =
     avgStrat != null && avgHold != null
       ? avgStrat > avgHold
@@ -58,20 +59,21 @@ export function ResultsPage() {
 
       <section className="stats-row">
         <div className="stat">
-          <div className="stat-label">Trafia kierunek (po {HORIZON} sesjach)</div>
+          <div className="stat-label">Krótko: „w tym tygodniu w górę/dół”</div>
+          <div className="stat-value">{st.rate != null ? Math.round(st.rate * 100) + "%" : "–"}</div>
+          <div className="stat-sub">{st.hits} z {st.n} trafionych po 5 sesjach · 50% = rzut monetą</div>
+        </div>
+        <div className="stat">
+          <div className="stat-label">Pozycyjnie: zmiany stanowiska</div>
           <div className="stat-value">{hit.rate != null ? Math.round(hit.rate * 100) + "%" : "–"}</div>
-          <div className="stat-sub">{hit.hits} z {hit.n} sygnałów kup/sprzedaj · 50% = rzut monetą</div>
+          <div className="stat-sub">{hit.hits} z {hit.n} zmian kup↔sprzedaj trafionych po {HORIZON} sesjach</div>
         </div>
         <div className="stat">
           <div className="stat-label">Strategia, średnio na instrument</div>
           <div className={`stat-value ${avgStrat != null && avgHold != null ? (avgStrat >= avgHold ? "pos" : "neg") : ""}`}>{fmtPct(avgStrat)}</div>
-          <div className="stat-sub">kup i trzymaj w tym czasie: {fmtPct(avgHold)}</div>
+          <div className="stat-sub">kup i trzymaj: {fmtPct(avgHold)} · lepiej na {beat} z {rows.length}</div>
         </div>
-        <div className="stat">
-          <div className="stat-label">Lepiej niż kup i trzymaj</div>
-          <div className="stat-value">{beat} / {rows.length}</div>
-          <div className="stat-sub">instrumentów</div>
-        </div>
+
       </section>
 
       <div className="card chart-card">
@@ -139,7 +141,7 @@ function Details({ signals, prices }: { signals: Signal[]; prices: ReturnType<ty
 
   const calls = useMemo(() => {
     return signals
-      .filter((s) => s.score !== 0 && s.entryPrice)
+      .filter((s) => isCall(s) && s.entryPrice)
       .map((s) => {
         const c = prices[s.instrument];
         const now = c?.[c.length - 1]?.close;
@@ -155,9 +157,9 @@ function Details({ signals, prices }: { signals: Signal[]; prices: ReturnType<ty
     <>
       <div className="two-col">
         <div className="card pad">
-          <h2>Trafność wg siły sygnału (20 sesji)</h2>
+          <h2>Trafność wg siły sygnału (zmiany stanowiska, 20 sesji)</h2>
           {REC_ORDER.filter((r) => r !== "pass").map((r) => {
-            const st = directionalStats(signals.filter((s) => s.rec === r), HORIZON);
+            const st = directionalStats(stanceChanges(signals).filter((s) => s.rec === r), HORIZON);
             return (
               <div key={r} className="kv">
                 <span>{REC_LABEL[r]}</span>

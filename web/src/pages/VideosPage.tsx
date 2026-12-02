@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useData } from "../App";
-import { fmtDate, fmtPct, fmtPrice, LEVEL_LABEL, moveSince, REC_LABEL, SHORT_LABEL, type Signal } from "../data";
+import { fmtDate, fmtPct, fmtPrice, isCall, LEVEL_LABEL, moveSince, REC_LABEL, SHORT_LABEL, STATEMENT_LABEL, type Signal } from "../data";
 import { useAllPrices } from "../hooks";
 import { levelStatus } from "../levels";
 
@@ -25,7 +25,7 @@ export function VideosPage({ id }: { id: string | null }) {
       <div className="card video-feed">
         {videos.map((v) => {
           const sigs = byVideo.get(v.id) ?? [];
-          const dir = sigs.filter((s) => s.score !== 0);
+          const dir = sigs.filter(isCall);
           const neutral = sigs.length - dir.length;
           const d = new Date(v.publishedAt);
           return (
@@ -43,7 +43,7 @@ export function VideosPage({ id }: { id: string | null }) {
                     </span>
                   ))}
                   {dir.length > 5 && <span className="muted small">+{dir.length - 5}</span>}
-                  {neutral > 0 && <span className="pill">{neutral}× neutralnie</span>}
+                  {neutral > 0 && <span className="pill">{neutral}× bez sygnału</span>}
                 </span>
               </span>
             </a>
@@ -66,12 +66,13 @@ export function VideosPage({ id }: { id: string | null }) {
               .map((s) => {
                 const c = prices[s.instrument];
                 const move = moveSince(s.entryDate, s.entryPrice, c);
-                const right = s.score === 0 || move == null ? null : (move > 0) === (s.score > 0);
+                const right = !isCall(s) || move == null ? null : (move > 0) === (s.score > 0);
                 return (
                   <div key={s.instrument} className="said-row">
                     <div className="said-head">
                       <a href={`#/i/${meta.instruments.find((i) => i.key === s.instrument)?.slug}`} className="strong">{name(s.instrument)}</a>
-                      <span className={`pill ${s.score > 0 ? "pill-up" : s.score < 0 ? "pill-down" : ""}`}>{REC_LABEL[s.rec]}</span>
+                      <span className={`pill ${!isCall(s) ? "" : s.score > 0 ? "pill-up" : "pill-down"}`}>{REC_LABEL[s.rec]}</span>
+                      {s.statementType && <span className={`stype stype-${s.statementType}`}>{STATEMENT_LABEL[s.statementType]}</span>}
                       {s.shortTerm && <span className="muted small">{SHORT_LABEL[s.shortTerm]}</span>}
                       <span className={`said-move ${right == null ? "muted" : right ? "pos" : "neg"}`}>
                         {move == null ? "za wcześnie na ocenę" : <>od filmu {fmtPct(move)} {right == null ? "" : right ? "✓" : "✗"}</>}
@@ -84,7 +85,7 @@ export function VideosPage({ id }: { id: string | null }) {
                           const st = levelStatus(l, s, c);
                           return (
                             <span key={i} className={`lvl lvl-${st?.outcome ?? "untouched"}`} title={st?.date ? `od ${fmtDate(st.date)}` : undefined}>
-                              {LEVEL_LABEL[l.type]} {fmtPrice(l.price)} → {st?.label ?? "–"}
+                              {LEVEL_LABEL[l.type]} {fmtPrice(l.price)}{l.corrected ? "*" : ""} → {st?.label ?? "–"}
                             </span>
                           );
                         })}

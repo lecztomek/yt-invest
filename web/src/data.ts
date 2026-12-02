@@ -22,11 +22,59 @@ export interface Signal {
   outcomes: Record<string, Outcome>;
   shortTerm?: "up" | "down" | "sideways" | null;
   levels?: Level[];
+  statementType?: "forecast" | "action" | "conditional" | "description" | null;
+  evaluable?: boolean; // false = opis rynku albo warunek - nie liczymy jako sygnalu
+}
+
+export const STATEMENT_LABEL = {
+  forecast: "prognoza",
+  action: "działanie",
+  conditional: "warunek",
+  description: "opis rynku",
+} as const;
+
+/** Sygnal kierunkowy do oceny: kup/sprzedaj bedace prognoza lub dzialaniem (nie opisem). */
+export const isCall = (s: Signal) => s.score !== 0 && s.evaluable !== false;
+
+/** Tylko zmiany stanowiska: pierwszy sygnal z serii tych samych (np. 12x "kup" pod rzad = 1 decyzja). */
+export function stanceChanges(signals: Signal[]): Signal[] {
+  const by = new Map<string, Signal[]>();
+  for (const s of signals.filter(isCall)) {
+    if (!by.has(s.instrument)) by.set(s.instrument, []);
+    by.get(s.instrument)!.push(s);
+  }
+  const out: Signal[] = [];
+  for (const arr of by.values()) {
+    arr.sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
+    let prev = 0;
+    for (const s of arr) {
+      const sg = Math.sign(s.score);
+      if (sg !== prev) out.push(s);
+      prev = sg;
+    }
+  }
+  return out;
+}
+
+/** Trafnosc oczekiwan krotkoterminowych ("w tym tygodniu w gore/dol") po N sesjach. */
+export function shortTermStats(signals: Signal[], horizon = 5): HitStats {
+  let n = 0, hits = 0, sum = 0;
+  for (const s of signals) {
+    if (s.shortTerm !== "up" && s.shortTerm !== "down") continue;
+    const r = s.outcomes[String(horizon)]?.ret;
+    if (r == null) continue;
+    n++;
+    const dir = s.shortTerm === "up" ? 1 : -1;
+    if (r * dir > 0) hits++;
+    sum += r * dir;
+  }
+  return { n, hits, rate: n ? hits / n : null, avgRet: n ? sum / n : null };
 }
 
 export interface Level {
   type: "target" | "support" | "resistance" | "stop" | "entry";
   price: number;
+  corrected?: boolean; // poprawiona ucieta cyfra (np. 760 -> 7600)
 }
 
 export const LEVEL_LABEL: Record<Level["type"], string> = {
@@ -127,7 +175,7 @@ export function directionalStats(signals: Signal[], horizon: number): HitStats {
   let hits = 0;
   let sum = 0;
   for (const s of signals) {
-    if (s.score === 0) continue;
+    if (!isCall(s)) continue;
     const o = s.outcomes[String(horizon)];
     if (!o || o.ret == null || o.hit == null) continue;
     n++;

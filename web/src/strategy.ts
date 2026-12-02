@@ -50,7 +50,8 @@ export function simulate(signals: Signal[], candles: Candle[], rules: StrategyRu
   const empty: StrategyResult = {
     trades: [], totalRet: null, holdRet: null, winRate: null, closed: 0, position: null, equity: [], hold: [], exposure: null,
   };
-  const sigs = signals.filter((s) => s.entryDate).sort((a, b) =>
+  // opisy rynku i warunki nie otwieraja ani nie zamykaja pozycji
+  const sigs = signals.filter((s) => s.entryDate && s.evaluable !== false).sort((a, b) =>
     a.entryDate === b.entryDate ? a.publishedAt.localeCompare(b.publishedAt) : a.entryDate!.localeCompare(b.entryDate!),
   );
   if (!sigs.length || !candles.length) return empty;

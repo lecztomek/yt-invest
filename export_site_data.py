@@ -71,6 +71,22 @@ def fetch_yahoo(ticker: str, start: datetime, end: datetime) -> list[dict]:
     raise RuntimeError(f"Nie udalo sie pobrac {ticker}: {last_err}")
 
 
+def fix_levels(levels: list[dict], entry: float | None) -> list[dict]:
+    """Poprawka ucietych cyfr z mowy: '760' przy kursie 7600 -> 7600 (x10 / x100 / x1000, jesli wtedy pasuje)."""
+    if not entry:
+        return levels
+    out = []
+    for lv in levels:
+        p = lv["price"]
+        if abs(p / entry - 1) > 0.2:
+            for mult in (10, 100, 1000):
+                if abs(p * mult / entry - 1) <= 0.15:
+                    lv = {**lv, "price": p * mult, "corrected": True}
+                    break
+        out.append(lv)
+    return out
+
+
 def entry_index(prices: list[dict], published_at: str) -> int | None:
     """Pierwsza sesja zamykajaca sie po publikacji filmu (wejscie po close dnia publikacji)."""
     pub_date = published_at[:10]
@@ -149,7 +165,7 @@ def export(db, cfg: dict, out: Path = OUT_DIR) -> int:
     ]
     recs = db.query(
         """SELECT youtube_video_id, provider, provider_model, prompt_version, instrument, recommendation, reason,
-                  channel_name, published_at, short_term_view, levels_json
+                  channel_name, published_at, short_term_view, levels_json, statement_type
            FROM llm_recommendations
            WHERE coverage_status = 'mentioned' AND recommendation IS NOT NULL
            ORDER BY published_at""")
@@ -213,7 +229,10 @@ def export(db, cfg: dict, out: Path = OUT_DIR) -> int:
                 "publishedAt": pub, "entryDate": prices[idx]["time"] if idx is not None else None,
                 "entryPrice": entry, "outcomes": outcomes,
                 "shortTerm": r.get("short_term_view"),
-                "levels": json.loads(r["levels_json"]) if r.get("levels_json") else [],
+                "levels": fix_levels(json.loads(r["levels_json"]) if r.get("levels_json") else [], entry),
+                "statementType": r.get("statement_type"),
+                # sygnal do oceny: prognoza/dzialanie (v11+) albo starsze prompty bez rozroznienia
+                "evaluable": r.get("statement_type") in (None, "forecast", "action"),
             })
         all_signals.extend(signals)
         write_json(out / "prices" / f"{slug}.json", prices)

@@ -477,10 +477,11 @@ def save_analysis(db, vid, channel, published_at, provider, model, prompt_versio
     db.insert_many(
         "llm_recommendations",
         ["youtube_video_id", "provider", "provider_model", "prompt_version", "instrument", "coverage_status",
-         "recommendation", "reason", "channel_name", "published_at", "created_at", "short_term_view", "levels_json"],
+         "recommendation", "reason", "channel_name", "published_at", "created_at", "short_term_view", "levels_json",
+         "statement_type"],
         [[vid, provider, model, prompt_version, i["instrument"], i["coverage_status"], i.get("recommendation"),
           i["reason"], channel, published_at, created_at, i.get("short_term_view"),
-          json.dumps(i["levels"]) if i.get("levels") else None] for i in items],
+          json.dumps(i["levels"]) if i.get("levels") else None, i.get("statement_type")] for i in items],
     )
     db.insert_many(
         "llm_runs",
