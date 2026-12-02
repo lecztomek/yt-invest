@@ -1,5 +1,5 @@
 import { useData } from "../App";
-import { OutcomeCell, RecBadge } from "../components/ui";
+import { OutcomeCell, RecBadge, SignalExtras } from "../components/ui";
 import { fmtDate, fmtPrice } from "../data";
 
 export function VideoPage({ id }: { id: string }) {
@@ -49,7 +49,7 @@ export function VideoPage({ id }: { id: string }) {
                 <tr key={s.instrument}>
                   <td><a href={`#/i/${inst?.slug}`} className="strong">{inst?.name ?? s.instrument}</a></td>
                   <td><RecBadge rec={s.rec} /></td>
-                  <td className="reason">{s.reason}</td>
+                  <td className="reason">{s.reason}<SignalExtras s={s} /></td>
                   <td className="num hide-sm">{fmtPrice(s.entryPrice)}</td>
                   {meta.horizons.map((h) => <OutcomeCell key={h} o={s.outcomes[String(h)]} />)}
                 </tr>

@@ -6,8 +6,8 @@ import {
   type SeriesMarker,
   type Time,
 } from "lightweight-charts";
-import type { Candle, Signal } from "../data";
-import { REC_LABEL } from "../data";
+import type { Candle, Level, Signal } from "../data";
+import { LEVEL_LABEL, REC_LABEL } from "../data";
 
 const COLORS: Record<string, string> = {
   strong_buy: "#15803d",
@@ -26,10 +26,15 @@ interface Props {
   signals: Signal[];
   selectedVideo?: string | null;
   onSelect?: (s: Signal) => void;
+  levels?: Level[]; // poziomy z wybranego (lub ostatniego) filmu - rysowane jako linie
 }
 
+const LEVEL_COLOR: Record<Level["type"], string> = {
+  target: "#2563eb", support: "#16a34a", resistance: "#dc2626", stop: "#9333ea", entry: "#f59e0b",
+};
+
 /** Wykres swiecowy z naniesionymi sygnalami + pod spodem histogram "sentymentu" (score). */
-export function PriceChart({ candles, signals, selectedVideo, onSelect }: Props) {
+export function PriceChart({ candles, signals, selectedVideo, onSelect, levels }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
 
@@ -86,6 +91,12 @@ export function PriceChart({ candles, signals, selectedVideo, onSelect }: Props)
         };
       });
     series.setMarkers(markers);
+    for (const l of levels ?? []) {
+      series.createPriceLine({
+        price: l.price, color: LEVEL_COLOR[l.type], lineWidth: 1, lineStyle: 2, axisLabelVisible: true,
+        title: LEVEL_LABEL[l.type],
+      });
+    }
 
     // Histogram sentymentu pod wykresem
     const hist = chart.addHistogramSeries({
@@ -126,7 +137,7 @@ export function PriceChart({ candles, signals, selectedVideo, onSelect }: Props)
       chart.remove();
       chartRef.current = null;
     };
-  }, [candles, signals, selectedVideo, onSelect]);
+  }, [candles, signals, selectedVideo, onSelect, levels]);
 
   return <div ref={ref} className="chart" />;
 }

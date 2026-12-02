@@ -139,3 +139,8 @@ td.miss { color: var(--neg); }
 .line-eq { border-color: #2563eb; }
 .line-hold { border-color: var(--ps); border-top-style: dashed; }
 .table tr.total td { background: var(--hl); }
+.extras { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.extras .chip { font-weight: 500; background: var(--hl); color: var(--text-muted); }
+.short-up { color: var(--pos) !important; } .short-down { color: var(--neg) !important; }
+.level-target { color: #2563eb !important; } .level-support { color: var(--pos) !important; }
+.level-resistance { color: var(--neg) !important; } .level-stop { color: #9333ea !important; }

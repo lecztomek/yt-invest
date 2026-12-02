@@ -1,0 +1,135 @@
+"""Analiza transkrypcji w Gemini (prompt v10+): pozycja autora, oczekiwanie krotkoterminowe, poziomy cenowe."""
+from __future__ import annotations
+
+import random
+import time
+from typing import Literal, Optional
+
+from pydantic import BaseModel, Field
+
+Rec = Literal["strong_buy", "weak_buy", "pass", "weak_sell", "strong_sell"]
+
+
+class Level(BaseModel):
+    type: Literal["target", "support", "resistance", "stop", "entry"]
+    price: float
+
+
+class InstrumentCall(BaseModel):
+    instrument: str = Field(min_length=1, max_length=100)
+    coverage_status: Literal["mentioned", "not_mentioned"]
+    recommendation: Optional[Rec] = None
+    short_term_view: Optional[Literal["up", "down", "sideways"]] = None
+    levels: list[Level] = Field(default_factory=list)
+    reason: str = Field(min_length=1, max_length=500)
+
+
+class CallBatch(BaseModel):
+    items: list[InstrumentCall]
+
+
+NOT_MENTIONED = "Brak wzmianki o instrumencie w transkrypcji."
+
+
+class QuotaExhausted(RuntimeError):
+    """Dzienny limit Gemini wyczerpany na wszystkich kluczach - nie ma sensu ponawiac."""
+
+
+def instrument_list_text(instruments: list[dict]) -> str:
+    return "\n".join(f"- {i['key']}: {i.get('description', i['key'])}" for i in instruments)
+
+
+def build_user_prompt(*, video_id: str, channel: str, published_at: str | None, title: str | None,
+                      instruments: list[dict], transcript: str) -> str:
+    return f"""Metadata:
+- youtube_video_id: {video_id}
+- channel: {channel}
+- title: {title or "unknown"}
+- published_at: {published_at or "unknown"}
+
+Instruments (key: description):
+{instrument_list_text(instruments)}
+
+Transcript:
+{transcript}
+"""
+
+
+def _is_daily_quota(msg: str) -> bool:
+    m = msg.lower()
+    return ("resource_exhausted" in m or "quota" in m) and ("per day" in m or "perday" in m or "daily" in m)
+
+
+def _is_retryable(msg: str) -> bool:
+    m = msg.lower()
+    return any(x in m for x in ("429", "500", "502", "503", "504", "resource_exhausted", "unavailable",
+                                "deadline", "timeout", "timed out", "internal", "overloaded"))
+
+
+def call_gemini(*, api_keys: list[str], model: str, system_prompt: str, user_prompt: str,
+                max_rounds: int = 3) -> CallBatch:
+    from google import genai
+    from google.genai import types
+
+    keys = [k for k in api_keys if k]
+    exhausted: set[str] = set()
+    last = None
+    for rnd in range(max_rounds):
+        random.shuffle(keys)
+        for key in keys:
+            if key in exhausted:
+                continue
+            try:
+                resp = genai.Client(api_key=key).models.generate_content(
+                    model=model,
+                    contents=user_prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_prompt,
+                        response_mime_type="application/json",
+                        response_schema=CallBatch,
+                        temperature=0,
+                    ),
+                )
+                if getattr(resp, "parsed", None) is not None:
+                    p = resp.parsed
+                    return p if isinstance(p, CallBatch) else CallBatch.model_validate(p)
+                return CallBatch.model_validate_json(resp.text)
+            except Exception as e:  # noqa: BLE001
+                last = e
+                msg = str(e)
+                if _is_daily_quota(msg):
+                    exhausted.add(key)
+                    continue
+                if not _is_retryable(msg):
+                    raise
+        if len(exhausted) == len(keys):
+            raise QuotaExhausted(f"Dzienny limit Gemini wyczerpany ({len(keys)} kluczy): {last}")
+        time.sleep(min(10 * 2 ** rnd, 60) + random.uniform(0, 5))
+    if last is not None and ("429" in str(last) or "resource_exhausted" in str(last).lower()):
+        raise QuotaExhausted(f"Limit Gemini: {last}")
+    raise RuntimeError(f"Gemini nie odpowiedzial po {max_rounds} rundach: {last}")
+
+
+def normalize(batch: CallBatch, keys: list[str]) -> list[dict]:
+    """Dokladnie jeden wynik na instrument z listy, w kolejnosci listy; spojnosc pol."""
+    got: dict[str, InstrumentCall] = {}
+    for it in batch.items:
+        k = it.instrument.strip().lower()
+        if k in keys and k not in got:
+            got[k] = it
+    out = []
+    for k in keys:
+        it = got.get(k)
+        if it is None or it.coverage_status == "not_mentioned":
+            out.append({"instrument": k, "coverage_status": "not_mentioned", "recommendation": None,
+                        "short_term_view": None, "levels": [], "reason": NOT_MENTIONED})
+            continue
+        out.append({
+            "instrument": k,
+            "coverage_status": "mentioned",
+            "recommendation": it.recommendation or "pass",
+            "short_term_view": it.short_term_view,
+            "levels": [lv.model_dump() for lv in it.levels[:6] if lv.price and lv.price > 0],
+            "reason": it.reason.strip() or "Instrument wspomniany bez jednoznacznej rekomendacji.",
+        })
+    return out

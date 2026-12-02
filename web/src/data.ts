@@ -20,7 +20,24 @@ export interface Signal {
   entryDate: string | null;
   entryPrice: number | null;
   outcomes: Record<string, Outcome>;
+  shortTerm?: "up" | "down" | "sideways" | null;
+  levels?: Level[];
 }
+
+export interface Level {
+  type: "target" | "support" | "resistance" | "stop" | "entry";
+  price: number;
+}
+
+export const LEVEL_LABEL: Record<Level["type"], string> = {
+  target: "cel",
+  support: "wsparcie",
+  resistance: "opór",
+  stop: "stop",
+  entry: "wejście",
+};
+
+export const SHORT_LABEL = { up: "↑ krótko w górę", down: "↓ krótko w dół", sideways: "→ krótko bokiem" } as const;
 
 export interface Instrument {
   key: string;

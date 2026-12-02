@@ -3,7 +3,7 @@ import { useData } from "../App";
 import { PriceChart } from "../components/PriceChart";
 import { EquityChart } from "../components/EquityChart";
 import { simulate } from "../strategy";
-import { HitBar, OutcomeCell, RecBadge, Stat } from "../components/ui";
+import { HitBar, OutcomeCell, RecBadge, SignalExtras, Stat } from "../components/ui";
 import { directionalStats, fmtDate, fmtPct, fmtPrice, fmtRate, loadPrices, REC_LABEL, REC_ORDER, type Candle, type Signal } from "../data";
 
 export function InstrumentPage({ slug }: { slug: string }) {
@@ -57,7 +57,13 @@ export function InstrumentPage({ slug }: { slug: string }) {
 
       <div className="card chart-card">
         {candles ? (
-          <PriceChart candles={candles} signals={signals} selectedVideo={selected} onSelect={onSelect} />
+          <PriceChart
+            candles={candles}
+            signals={signals}
+            selectedVideo={selected}
+            onSelect={onSelect}
+            levels={(signals.find((s) => s.videoId === selected) ?? signals.find((s) => s.levels?.length))?.levels}
+          />
         ) : (
           <div className="chart muted center">Ładowanie wykresu…</div>
         )}
@@ -147,7 +153,7 @@ export function InstrumentPage({ slug }: { slug: string }) {
                   <a href={`#/v/${s.videoId}`} onClick={(e) => e.stopPropagation()}>{fmtDate(s.publishedAt)}</a>
                 </td>
                 <td><RecBadge rec={s.rec} /></td>
-                <td className="hide-sm reason">{s.reason}</td>
+                <td className="hide-sm reason">{s.reason}<SignalExtras s={s} /></td>
                 <td className="num">{fmtPrice(s.entryPrice)}</td>
                 {meta.horizons.map((h) => (
                   <OutcomeCell key={h} o={s.outcomes[String(h)]} />

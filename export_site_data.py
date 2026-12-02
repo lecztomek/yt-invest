@@ -20,6 +20,7 @@ OUT_DIR = ROOT / "web" / "public" / "data"
 # instrument (tak jak w llm_recommendations) -> ticker Yahoo, nazwa wyswietlana, grupa
 INSTRUMENTS: dict[str, dict] = {
     "sp500": {"ticker": "^GSPC", "name": "S&P 500", "group": "Indeksy"},
+    "nasdaq": {"ticker": "^NDX", "name": "Nasdaq 100", "group": "Indeksy"},
     "dax": {"ticker": "^GDAXI", "name": "DAX", "group": "Indeksy"},
     "gold": {"ticker": "GC=F", "name": "Złoto", "group": "Surowce"},
     "silver": {"ticker": "SI=F", "name": "Srebro", "group": "Surowce"},
@@ -111,7 +112,7 @@ def export(db, cfg: dict, out: Path = OUT_DIR) -> int:
     ]
     recs = db.query(
         """SELECT youtube_video_id, provider, provider_model, prompt_version, instrument, recommendation, reason,
-                  channel_name, published_at
+                  channel_name, published_at, short_term_view, levels_json
            FROM llm_recommendations
            WHERE coverage_status = 'mentioned' AND recommendation IS NOT NULL
            ORDER BY published_at""")
@@ -119,8 +120,11 @@ def export(db, cfg: dict, out: Path = OUT_DIR) -> int:
         print("[WARN] Brak rekomendacji w bazie - nic do eksportu")
         return 1
 
+    # domyslnie aktualny prompt z configu - ale dopiero gdy pokrywa wiekszosc filmow (w trakcie ponownej analizy
+    # pokazujemy wariant z najwieksza liczba filmow, zeby strona nie zubozala)
     current_run = f"gemini:{cfg.get('prompt_version')}"
-    default_run = current_run if any(r["id"] == current_run for r in runs) else runs[0]["id"]
+    cur = next((r for r in runs if r["id"] == current_run), None)
+    default_run = current_run if cur and cur["videos"] >= 0.8 * runs[0]["videos"] else runs[0]["id"]
 
     first_pub = min(r["published_at"] for r in recs if r["published_at"])
     start = datetime.fromisoformat(first_pub) - timedelta(days=PRICE_HISTORY_DAYS_BEFORE)
@@ -157,6 +161,8 @@ def export(db, cfg: dict, out: Path = OUT_DIR) -> int:
                 "score": REC_SCORE[r["recommendation"]], "reason": r["reason"], "channel": r["channel_name"],
                 "publishedAt": pub, "entryDate": prices[idx]["time"] if idx is not None else None,
                 "entryPrice": entry, "outcomes": outcomes,
+                "shortTerm": r.get("short_term_view"),
+                "levels": json.loads(r["levels_json"]) if r.get("levels_json") else [],
             })
         all_signals.extend(signals)
         write_json(out / "prices" / f"{slug}.json", prices)

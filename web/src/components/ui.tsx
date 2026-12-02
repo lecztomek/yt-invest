@@ -1,5 +1,5 @@
-import type { Outcome, Rec } from "../data";
-import { REC_LABEL, fmtPct } from "../data";
+import type { Outcome, Rec, Signal } from "../data";
+import { LEVEL_LABEL, REC_LABEL, SHORT_LABEL, fmtPct, fmtPrice } from "../data";
 
 export function RecBadge({ rec }: { rec: Rec | null | undefined }) {
   if (!rec) return <span className="badge badge-none">brak</span>;
@@ -13,6 +13,21 @@ export function OutcomeCell({ o }: { o: Outcome | undefined }) {
     <td className={`num ${cls}`}>
       {fmtPct(o.ret)} <span className="mark">{o.hit == null ? "" : o.hit ? "✓" : "✗"}</span>
     </td>
+  );
+}
+
+/** Krotkoterminowe oczekiwanie autora i poziomy cenowe (prompt v10+). */
+export function SignalExtras({ s }: { s: Signal }) {
+  if (!s.shortTerm && !s.levels?.length) return null;
+  return (
+    <div className="extras">
+      {s.shortTerm && <span className={`chip short-${s.shortTerm}`}>{SHORT_LABEL[s.shortTerm]}</span>}
+      {s.levels?.map((l, i) => (
+        <span key={i} className={`chip level level-${l.type}`}>
+          {LEVEL_LABEL[l.type]} {fmtPrice(l.price)}
+        </span>
+      ))}
+    </div>
   );
 }
 

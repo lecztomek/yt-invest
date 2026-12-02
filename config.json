@@ -16,23 +16,69 @@
     "en",
     "pl"
   ],
-  "prompt_version": "recommendations_v2",
-  "system_prompt_path": "prompts/recommendations_v2.txt",
+  "prompt_version": "recommendations_v10",
+  "system_prompt_path": "prompts/recommendations_v10.txt",
   "gemini_model": "gemini-2.5-flash",
   "instruments": [
-    "sp500",
-    "gold",
-    "silver",
-    "oil",
-    "btc",
-    "eth",
-    "us 10years bonds",
-    "us 2years bonds",
-    "microsoft",
-    "amazon",
-    "nvidia",
-    "dax",
-    "dolar",
-    "euro"
+    {
+      "key": "sp500",
+      "description": "S&P 500 index (aliases: SPX, SPY, ES futures, 'the S&P'; 'the market' when the author means US large caps)"
+    },
+    {
+      "key": "nasdaq",
+      "description": "Nasdaq-100 / Nasdaq Composite (aliases: QQQ, NQ futures, NDX, 'tech')"
+    },
+    {
+      "key": "dax",
+      "description": "German DAX 40 index"
+    },
+    {
+      "key": "gold",
+      "description": "Gold (XAU/USD, gold futures, GLD)"
+    },
+    {
+      "key": "silver",
+      "description": "Silver (XAG/USD, silver futures, SLV)"
+    },
+    {
+      "key": "oil",
+      "description": "Crude oil (WTI or Brent, USO, 'crude', 'energy prices' when clearly about oil)"
+    },
+    {
+      "key": "btc",
+      "description": "Bitcoin (BTC)"
+    },
+    {
+      "key": "eth",
+      "description": "Ethereum (ETH)"
+    },
+    {
+      "key": "us 10years bonds",
+      "description": "US 10-year Treasury notes - evaluate the BOND PRICE (TLT/ZN). Rising 10Y yield = bearish, falling yield = bullish"
+    },
+    {
+      "key": "us 2years bonds",
+      "description": "US 2-year Treasury notes - evaluate the BOND PRICE (ZT). Rising 2Y yield = bearish, falling yield = bullish"
+    },
+    {
+      "key": "microsoft",
+      "description": "Microsoft stock (MSFT)"
+    },
+    {
+      "key": "amazon",
+      "description": "Amazon stock (AMZN)"
+    },
+    {
+      "key": "nvidia",
+      "description": "Nvidia stock (NVDA)"
+    },
+    {
+      "key": "dolar",
+      "description": "US Dollar Index (DXY, 'the dollar')"
+    },
+    {
+      "key": "euro",
+      "description": "EUR/USD exchange rate (euro vs dollar)"
+    }
   ]
 }

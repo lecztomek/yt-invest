@@ -243,60 +243,59 @@ def cmd_transcripts(args, cfg: dict, db: dbmod.BaseDB) -> int:
 
 # ======================================================================= etap 2: analiza
 
+def instruments_from_config(cfg: dict) -> list[dict]:
+    return [i if isinstance(i, dict) else {"key": i} for i in cfg["instruments"]]
+
+
 def cmd_analyze(args, cfg: dict, db: dbmod.BaseDB) -> int:
-    import analyze_video_gemini as gem
+    import llm
 
     keys = [k.strip() for k in os.environ.get("GEMINI_API_KEYS", os.environ.get("GEMINI_API_KEY", "")).split(",") if k.strip()]
     if not keys:
         log("[ERROR] Brak GEMINI_API_KEYS")
         return 2
     provider, model, prompt_version = "gemini", cfg["gemini_model"], cfg["prompt_version"]
-    system_prompt = gem.load_text(str(ROOT / cfg["system_prompt_path"]))
-    instruments = [x.strip().lower() for x in cfg["instruments"]]
+    system_prompt = (ROOT / cfg["system_prompt_path"]).read_text(encoding="utf-8").strip()
+    instruments = instruments_from_config(cfg)
+    inst_keys = [i["key"].strip().lower() for i in instruments]
     fails = failure_counts(db, "analysis")
 
     todo = db.query(
-        """SELECT t.youtube_video_id, t.channel_name, t.published_at FROM transcripts t
+        """SELECT t.youtube_video_id, t.channel_name, t.published_at, t.title FROM transcripts t
            WHERE NOT EXISTS (SELECT 1 FROM llm_runs r WHERE r.youtube_video_id = t.youtube_video_id
                              AND r.provider = ? AND r.prompt_version = ?)
            ORDER BY t.published_at DESC""",
         [provider, prompt_version],
     )
     max_runs = args.max if args.max is not None else cfg.get("max_analyses_per_run", 4)
-    todo = [t for t in todo if fails.get(t["youtube_video_id"], 0) < args.max_attempts][:max_runs]
-    log(f"[ANALYZE] {len(todo)} filmow do analizy ({provider}/{model}, {prompt_version})")
+    pending = [t for t in todo if fails.get(t["youtube_video_id"], 0) < args.max_attempts]
+    todo = pending[:max_runs]
+    log(f"[ANALYZE] {len(pending)} filmow czeka na analize, w tym przebiegu {len(todo)} ({model}, {prompt_version})")
     done = failed = 0
 
     for t in todo:
         vid = t["youtube_video_id"]
         try:
             text = db.query("SELECT transcript_text FROM transcripts WHERE youtube_video_id = ?", [vid])[0]["transcript_text"]
-            prompt = gem.build_user_prompt(video_id=vid, channel_name=t["channel_name"], published_at=t["published_at"],
-                                           instruments=instruments, transcript=text)
-            batch, _ = gem.call_gemini_with_random_keys(api_keys=keys, model=model, system_prompt=system_prompt,
-                                                        user_prompt=prompt, max_retries=3, max_delay=30)
-            batch = gem.normalize_results(batch, instruments)
-            save_analysis(db, vid, t["channel_name"], t["published_at"], provider, model, prompt_version,
-                          [i.model_dump() for i in batch.items])
+            prompt = llm.build_user_prompt(video_id=vid, channel=t["channel_name"], published_at=t["published_at"],
+                                           title=t.get("title"), instruments=instruments, transcript=text)
+            batch = llm.call_gemini(api_keys=keys, model=model, system_prompt=system_prompt, user_prompt=prompt)
+            items = llm.normalize(batch, inst_keys)
+            save_analysis(db, vid, t["channel_name"], t["published_at"], provider, model, prompt_version, items)
             clear_failure(db, vid)
             done += 1
-            mentioned = [i for i in batch.items if i.coverage_status == "mentioned"]
-            log(f"  [OK] {vid}: {len(mentioned)} instrumentow z rekomendacja")
+            calls = [f"{i['instrument']}={i['recommendation']}" for i in items if i["coverage_status"] == "mentioned"]
+            log(f"  [OK] {vid} {t['published_at'] or ''}: {', '.join(calls) or 'brak instrumentow'}")
+        except llm.QuotaExhausted as e:
+            log(f"  [QUOTA] Limit Gemini wyczerpany - koncze, reszta w nastepnym przebiegu. ({str(e)[:200]})")
+            break
         except Exception as e:  # noqa: BLE001
-            if is_quota_exhausted(e):
-                log("  [QUOTA] Limit Gemini wyczerpany - koncze, reszta w nastepnym przebiegu.")
-                break
             log(f"  [ERROR] {vid}: {str(e)[:300]}")
             record_failure(db, vid, "analysis", str(e))
             failed += 1
 
-    log(f"[DONE] analiza: ok={done}, bledy={failed}")
+    log(f"[DONE] analiza: ok={done}, bledy={failed}, zostalo={len(pending) - done}")
     return 1 if failed and not done else 0
-
-
-def is_quota_exhausted(e: Exception) -> bool:
-    msg = str(e).lower()
-    return "resource_exhausted" in msg or "quota" in msg or "429" in msg
 
 
 def save_analysis(db, vid, channel, published_at, provider, model, prompt_version, items: list[dict], created_at=None):
@@ -307,9 +306,10 @@ def save_analysis(db, vid, channel, published_at, provider, model, prompt_versio
     db.insert_many(
         "llm_recommendations",
         ["youtube_video_id", "provider", "provider_model", "prompt_version", "instrument", "coverage_status",
-         "recommendation", "reason", "channel_name", "published_at", "created_at"],
+         "recommendation", "reason", "channel_name", "published_at", "created_at", "short_term_view", "levels_json"],
         [[vid, provider, model, prompt_version, i["instrument"], i["coverage_status"], i.get("recommendation"),
-          i["reason"], channel, published_at, created_at] for i in items],
+          i["reason"], channel, published_at, created_at, i.get("short_term_view"),
+          json.dumps(i["levels"]) if i.get("levels") else None] for i in items],
     )
     db.insert_many(
         "llm_runs",
