@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-02T15:32:23.955534+00:00",
- "promptVersion": "recommendations_v10",
+ "generatedAt": "2026-12-02T15:47:17.140583+00:00",
+ "promptVersion": "recommendations_v11",
  "backfillDays": 60,
  "limits": {
   "daily_limit_gemini_transcripts": 4,
@@ -42,6 +42,13 @@
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v10",
+   "videos": 43
+  },
+  {
+   "id": "gemini:recommendations_v11",
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "promptVersion": "recommendations_v11",
    "videos": 43
   },
   {
@@ -115,7 +122,19 @@
    "videos": 1
   }
  ],
- "history": [],
+ "history": [
+  {
+   "id": 1,
+   "stage": "analyze",
+   "finished_at": "2026-12-02T15:47:12.363644+00:00",
+   "ok": 43,
+   "failed": 0,
+   "pending": 0,
+   "cost_usd": 0.2956,
+   "note": null,
+   "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/46917961408"
+  }
+ ],
  "failures": [
   {
    "youtube_video_id": "hdLCjzkip_k",
@@ -146,6 +165,6 @@
    "last_attempt_at": "2026-12-02T14:25:51.320487+00:00"
   }
  ],
- "recentCostUsd": 0,
+ "recentCostUsd": 0.296,
  "actionsUrl": "https://github.com/lecztomek/yt-invest/actions"
 }

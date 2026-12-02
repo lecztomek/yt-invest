@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T15:32:23.114663+00:00",
+ "generatedAt": "2026-12-02T15:47:16.308565+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -20,6 +20,13 @@
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v10",
+   "videos": 43
+  },
+  {
+   "id": "gemini:recommendations_v11",
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "promptVersion": "recommendations_v11",
    "videos": 43
   },
   {
@@ -100,8 +107,8 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 160,
-   "lastClose": 7392.97998046875,
+   "signalCount": 203,
+   "lastClose": 7394.8701171875,
    "lastDate": "2026-12-02"
   },
   {
@@ -110,8 +117,8 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 86,
-   "lastClose": 27284.4921875,
+   "signalCount": 129,
+   "lastClose": 27286.587890625,
    "lastDate": "2026-12-02"
   },
   {
@@ -120,8 +127,8 @@
    "name": "DAX",
    "ticker": "^GDAXI",
    "group": "Indeksy",
-   "signalCount": 21,
-   "lastClose": 25779.669921875,
+   "signalCount": 22,
+   "lastClose": 25784.009765625,
    "lastDate": "2026-12-02"
   },
   {
@@ -130,8 +137,8 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 152,
-   "lastClose": 3673.0,
+   "signalCount": 191,
+   "lastClose": 3669.5,
    "lastDate": "2026-12-02"
   },
   {
@@ -140,8 +147,8 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 132,
-   "lastClose": 44.529998779296875,
+   "signalCount": 165,
+   "lastClose": 44.42499923706055,
    "lastDate": "2026-12-02"
   },
   {
@@ -150,8 +157,8 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 158,
-   "lastClose": 87.77999877929688,
+   "signalCount": 200,
+   "lastClose": 87.70999908447266,
    "lastDate": "2026-12-02"
   },
   {
@@ -160,8 +167,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 156,
-   "lastClose": 59507.91015625,
+   "signalCount": 197,
+   "lastClose": 59401.73046875,
    "lastDate": "2026-12-02"
   },
   {
@@ -170,8 +177,8 @@
    "name": "Ethereum",
    "ticker": "ETH-USD",
    "group": "Krypto",
-   "signalCount": 62,
-   "lastClose": 1666.0899658203125,
+   "signalCount": 69,
+   "lastClose": 1659.489990234375,
    "lastDate": "2026-12-02"
   },
   {
@@ -180,8 +187,8 @@
    "name": "Microsoft",
    "ticker": "MSFT",
    "group": "Akcje",
-   "signalCount": 74,
-   "lastClose": 472.2900085449219,
+   "signalCount": 89,
+   "lastClose": 471.385009765625,
    "lastDate": "2026-12-02"
   },
   {
@@ -190,8 +197,8 @@
    "name": "Amazon",
    "ticker": "AMZN",
    "group": "Akcje",
-   "signalCount": 46,
-   "lastClose": 262.2099914550781,
+   "signalCount": 59,
+   "lastClose": 262.6700134277344,
    "lastDate": "2026-12-02"
   },
   {
@@ -200,8 +207,8 @@
    "name": "Nvidia",
    "ticker": "NVDA",
    "group": "Akcje",
-   "signalCount": 138,
-   "lastClose": 150.35409545898438,
+   "signalCount": 174,
+   "lastClose": 150.75999450683594,
    "lastDate": "2026-12-02"
   },
   {
@@ -210,8 +217,8 @@
    "name": "Anthropic",
    "ticker": "ANT",
    "group": "Akcje",
-   "signalCount": 46,
-   "lastClose": 112.94380187988281,
+   "signalCount": 69,
+   "lastClose": 109.33000183105469,
    "lastDate": "2026-12-02"
   },
   {
@@ -220,8 +227,8 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 154,
-   "lastClose": 104.72000122070312,
+   "signalCount": 194,
+   "lastClose": 104.78600311279297,
    "lastDate": "2026-12-02"
   },
   {
@@ -230,8 +237,8 @@
    "name": "EUR/USD",
    "ticker": "EURUSD=X",
    "group": "Waluty",
-   "signalCount": 12,
-   "lastClose": 1.0855406522750854,
+   "signalCount": 17,
+   "lastClose": 1.0856584310531616,
    "lastDate": "2026-12-02"
   },
   {
@@ -240,7 +247,7 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 94,
+   "signalCount": 135,
    "lastClose": 105.578125,
    "lastDate": "2026-12-02"
   },
@@ -250,7 +257,7 @@
    "name": "US 2Y (futures, cena)",
    "ticker": "ZT=F",
    "group": "Obligacje",
-   "signalCount": 70,
+   "signalCount": 91,
    "lastClose": 101.7109375,
    "lastDate": "2026-12-02"
   }
