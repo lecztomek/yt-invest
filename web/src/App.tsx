@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { loadAll, type Meta, type Signal } from "./data";
-import { Dashboard } from "./pages/Dashboard";
+import { NowPage } from "./pages/NowPage";
+import { VideosPage } from "./pages/VideosPage";
+import { ResultsPage } from "./pages/ResultsPage";
 import { InstrumentPage } from "./pages/InstrumentPage";
-import { VideoPage } from "./pages/VideoPage";
-import { StatsPage } from "./pages/StatsPage";
 import { StatusPage } from "./pages/StatusPage";
 import { STRATEGIES, type StrategyRules } from "./strategy";
 
@@ -14,6 +14,9 @@ interface Ctx {
   runId: string;
   horizon: number;
   strategy: StrategyRules;
+  setRunId: (v: string) => void;
+  setHorizon: (v: number) => void;
+  setStrategyId: (v: string) => void;
 }
 const DataCtx = createContext<Ctx | null>(null);
 export const useData = () => useContext(DataCtx)!;
@@ -49,9 +52,9 @@ function writePref(key: string, v: string) {
 export function App() {
   const [data, setData] = useState<{ meta: Meta; signals: Signal[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [runId, setRunId] = useState<string | null>(readPref("runId"));
+  const [runId, setRunId] = useState<string | null>(readPref("runId2"));
   const [horizon, setHorizon] = useState<number>(Number(readPref("horizon")) || 5);
-  const [strategyId, setStrategyId] = useState<string>(readPref("strategy") || STRATEGIES[0].id);
+  const [strategyId, setStrategyId] = useState<string>(readPref("strategy2") || STRATEGIES[0].id);
   const route = useHashRoute();
 
   useEffect(() => {
@@ -69,6 +72,9 @@ export function App() {
       runId: rid,
       horizon,
       strategy: STRATEGIES.find((s) => s.id === strategyId) ?? STRATEGIES[0],
+      setRunId: (v: string) => { setRunId(v); writePref("runId2", v); },
+      setHorizon: (v: number) => { setHorizon(v); writePref("horizon", String(v)); },
+      setStrategyId: (v: string) => { setStrategyId(v); writePref("strategy2", v); },
     };
   }, [data, runId, horizon, strategyId]);
 
@@ -78,10 +84,10 @@ export function App() {
   const [, section, param] = route.split("/");
   let page;
   if (section === "i" && param) page = <InstrumentPage slug={decodeURIComponent(param)} />;
-  else if (section === "v" && param) page = <VideoPage id={decodeURIComponent(param)} />;
-  else if (section === "stats") page = <StatsPage />;
+  else if ((section === "v" || section === "filmy")) page = <VideosPage id={param ? decodeURIComponent(param) : null} />;
+  else if (section === "wyniki" || section === "stats") page = <ResultsPage />;
   else if (section === "status") page = <StatusPage />;
-  else page = <Dashboard />;
+  else page = <NowPage />;
 
   return (
     <DataCtx.Provider value={ctx}>
@@ -91,57 +97,13 @@ export function App() {
             <span className="logo" /> YT Invest
           </a>
           <nav>
-            <a href="#/" className={!section ? "active" : ""}>Przegląd</a>
-            <a href="#/stats" className={section === "stats" ? "active" : ""}>Skuteczność</a>
+            <a href="#/" className={!section ? "active" : ""}>Teraz</a>
+            <a href="#/wyniki" className={section === "wyniki" || section === "stats" ? "active" : ""}>Wyniki</a>
+            <a href="#/filmy" className={section === "filmy" || section === "v" ? "active" : ""}>Filmy</a>
             <a href="#/status" className={section === "status" ? "active" : ""}>Stan danych</a>
           </nav>
-          <div className="controls">
-            <label>
-              Analiza
-              <select
-                value={ctx.runId}
-                onChange={(e) => {
-                  setRunId(e.target.value);
-                  writePref("runId", e.target.value);
-                }}
-              >
-                {ctx.meta.runs.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.provider} · {r.promptVersion.replace("recommendations_", "")} ({r.videos} film.)
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Strategia
-              <select
-                value={ctx.strategy.id}
-                onChange={(e) => {
-                  setStrategyId(e.target.value);
-                  writePref("strategy", e.target.value);
-                }}
-              >
-                {STRATEGIES.map((s) => (
-                  <option key={s.id} value={s.id}>{s.label}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Horyzont
-              <select
-                value={horizon}
-                onChange={(e) => {
-                  setHorizon(Number(e.target.value));
-                  writePref("horizon", e.target.value);
-                }}
-              >
-                {ctx.meta.horizons.map((h) => (
-                  <option key={h} value={h}>
-                    {h} {h === 1 ? "sesja" : h < 5 ? "sesje" : "sesji"}
-                  </option>
-                ))}
-              </select>
-            </label>
+          <div className="topbar-meta muted small">
+            {ctx.meta.videos[0]?.channel} · {ctx.meta.videos.length} filmów
           </div>
         </div>
       </header>
@@ -151,5 +113,50 @@ export function App() {
         porada inwestycyjna.
       </footer>
     </DataCtx.Provider>
+  );
+}
+
+/** Przelaczniki uzywane na stronach Wyniki i instrumentu. */
+export function StrategySelect() {
+  const { strategy, setStrategyId } = useData();
+  return (
+    <label className="control">
+      Strategia
+      <select value={strategy.id} onChange={(e) => setStrategyId(e.target.value)}>
+        {STRATEGIES.map((s) => (
+          <option key={s.id} value={s.id}>{s.label}</option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+export function RunSelect() {
+  const { meta, runId, setRunId } = useData();
+  return (
+    <label className="control">
+      Analiza
+      <select value={runId} onChange={(e) => setRunId(e.target.value)}>
+        {meta.runs.map((r) => (
+          <option key={r.id} value={r.id}>
+            {r.provider} · {r.promptVersion.replace("recommendations_", "")} ({r.videos} film.)
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+export function HorizonSelect() {
+  const { meta, horizon, setHorizon } = useData();
+  return (
+    <label className="control">
+      Horyzont
+      <select value={horizon} onChange={(e) => setHorizon(Number(e.target.value))}>
+        {meta.horizons.map((h) => (
+          <option key={h} value={h}>{h} {h === 1 ? "sesja" : "sesji"}</option>
+        ))}
+      </select>
+    </label>
   );
 }

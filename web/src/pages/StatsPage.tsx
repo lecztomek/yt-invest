@@ -5,7 +5,8 @@ import { loadPrices, type Candle } from "../data";
 import { HitBar } from "../components/ui";
 import { directionalStats, fmtPct, REC_LABEL, REC_ORDER } from "../data";
 
-export function StatsPage() {
+/** Szczegolowe tabele - pokazywane na stronie Wyniki po kliknieciu "Pokaz szczegoly". */
+export function StatsDetails() {
   const { meta, signals, allSignals } = useData();
   const [prices, setPrices] = useState<Record<string, Candle[]>>({});
   useEffect(() => {
@@ -37,7 +38,6 @@ export function StatsPage() {
 
   return (
     <>
-      <h1>Skuteczność sygnałów</h1>
 
       <h2>Strategie pozycyjne</h2>
       <p className="muted">

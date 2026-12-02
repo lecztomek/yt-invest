@@ -137,6 +137,21 @@ export function directionalStats(signals: Signal[], horizon: number): HitStats {
   return { n, hits, rate: n ? hits / n : null, avgRet: n ? sum / n : null };
 }
 
+/** Polska odmiana: 1 sygnal, 2-4 sygnaly, 5+ sygnalow. */
+export function plural(n: number, one: string, few: string, many: string) {
+  if (n === 1) return `${n} ${one}`;
+  const d = n % 10, t = n % 100;
+  return `${n} ${d >= 2 && d <= 4 && (t < 12 || t > 14) ? few : many}`;
+}
+
+/** Zmiana kursu od sygnalu; null gdy od filmu nie minela jeszcze zadna sesja. */
+export function moveSince(entryDate: string | null, entryPrice: number | null, candles?: { time: string; close: number }[]) {
+  if (!entryDate || !entryPrice || !candles?.length) return null;
+  const last = candles[candles.length - 1];
+  if (last.time <= entryDate) return null;
+  return last.close / entryPrice - 1;
+}
+
 export function fmtPct(v: number | null | undefined, digits = 1): string {
   if (v == null || Number.isNaN(v)) return "–";
   return `${v > 0 ? "+" : ""}${(v * 100).toFixed(digits)}%`;

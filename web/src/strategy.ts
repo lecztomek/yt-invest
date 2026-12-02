@@ -13,9 +13,9 @@ export interface StrategyRules {
 }
 
 export const STRATEGIES: StrategyRules[] = [
+  { id: "any", label: "Każde kup → każde sprzedaj", entry: 1, exit: 1, short: false },
   { id: "strong", label: "Mocne kup → mocne sprzedaj", entry: 2, exit: 2, short: false },
   { id: "strong-any", label: "Mocne kup → każde sprzedaj", entry: 2, exit: 1, short: false },
-  { id: "any", label: "Każde kup → każde sprzedaj", entry: 1, exit: 1, short: false },
   { id: "any-ls", label: "Long/short na każdym sygnale", entry: 1, exit: 1, short: true },
   { id: "strong-ls", label: "Long/short na mocnych", entry: 2, exit: 2, short: true },
 ];

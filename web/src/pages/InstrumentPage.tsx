@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useData } from "../App";
+import { StrategySelect, useData } from "../App";
 import { PriceChart } from "../components/PriceChart";
 import { EquityChart } from "../components/EquityChart";
 import { simulate } from "../strategy";
@@ -75,7 +75,10 @@ export function InstrumentPage({ slug }: { slug: string }) {
         </div>
       </div>
 
-      <h2>Strategia: {strategy.label}</h2>
+      <div className="card-head" style={{ marginTop: 32 }}>
+        <h2 style={{ margin: 0 }}>Strategia</h2>
+        <StrategySelect />
+      </div>
       <p className="muted small">
         Wejście po zamknięciu sesji w dniu filmu z sygnałem, pozycja trzymana do sygnału wyjścia. Zmień reguły w menu „Strategia”.
         {strat?.exposure != null && ` W pozycji ${fmtRate(strat.exposure)} czasu.`}
