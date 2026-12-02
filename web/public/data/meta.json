@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T13:18:53.303359+00:00",
+ "generatedAt": "2026-12-02T13:44:02.151065+00:00",
  "defaultRunId": "gemini:recommendations_v2",
  "horizons": [
   1,
@@ -9,74 +9,74 @@
  "passBand": 0.01,
  "runs": [
   {
+   "id": "gemini:recommendations_v2",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v2",
-   "videos": 20,
-   "id": "gemini:recommendations_v2"
+   "videos": 32
   },
   {
+   "id": "gemini:recommendations_v1",
    "provider": "gemini",
    "model": "gemini-3.1-flash-lite-preview",
    "promptVersion": "recommendations_v1",
-   "videos": 2,
-   "id": "gemini:recommendations_v1"
+   "videos": 2
   },
   {
+   "id": "groq:recommendations_v8",
    "provider": "groq",
    "model": "openai/gpt-oss-20b",
    "promptVersion": "recommendations_v8",
-   "videos": 2,
-   "id": "groq:recommendations_v8"
+   "videos": 2
   },
   {
+   "id": "groq:recommendations_v2",
    "provider": "groq",
    "model": "openai/gpt-oss-20b",
    "promptVersion": "recommendations_v2",
-   "videos": 1,
-   "id": "groq:recommendations_v2"
+   "videos": 1
   },
   {
+   "id": "groq:recommendations_v3",
    "provider": "groq",
    "model": "openai/gpt-oss-20b",
    "promptVersion": "recommendations_v3",
-   "videos": 1,
-   "id": "groq:recommendations_v3"
+   "videos": 1
   },
   {
+   "id": "groq:recommendations_v4",
    "provider": "groq",
    "model": "openai/gpt-oss-20b",
    "promptVersion": "recommendations_v4",
-   "videos": 1,
-   "id": "groq:recommendations_v4"
+   "videos": 1
   },
   {
+   "id": "groq:recommendations_v5",
    "provider": "groq",
    "model": "openai/gpt-oss-20b",
    "promptVersion": "recommendations_v5",
-   "videos": 1,
-   "id": "groq:recommendations_v5"
+   "videos": 1
   },
   {
+   "id": "groq:recommendations_v6",
    "provider": "groq",
    "model": "openai/gpt-oss-20b",
    "promptVersion": "recommendations_v6",
-   "videos": 1,
-   "id": "groq:recommendations_v6"
+   "videos": 1
   },
   {
+   "id": "groq:recommendations_v7",
    "provider": "groq",
    "model": "openai/gpt-oss-20b",
    "promptVersion": "recommendations_v7",
-   "videos": 1,
-   "id": "groq:recommendations_v7"
+   "videos": 1
   },
   {
+   "id": "groq:recommendations_v9",
    "provider": "groq",
    "model": "openai/gpt-oss-20b",
    "promptVersion": "recommendations_v9",
-   "videos": 1,
-   "id": "groq:recommendations_v9"
+   "videos": 1
   }
  ],
  "instruments": [
@@ -86,7 +86,7 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 30,
+   "signalCount": 42,
    "lastClose": 7404.2001953125,
    "lastDate": "2026-12-01"
   },
@@ -96,8 +96,8 @@
    "name": "DAX",
    "ticker": "^GDAXI",
    "group": "Indeksy",
-   "signalCount": 1,
-   "lastClose": 25723.6796875,
+   "signalCount": 10,
+   "lastClose": 25729.669921875,
    "lastDate": "2026-12-02"
   },
   {
@@ -106,8 +106,8 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 30,
-   "lastClose": 3656.699951171875,
+   "signalCount": 42,
+   "lastClose": 3681.300048828125,
    "lastDate": "2026-12-02"
   },
   {
@@ -116,8 +116,8 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 28,
-   "lastClose": 43.7599983215332,
+   "signalCount": 40,
+   "lastClose": 44.34000015258789,
    "lastDate": "2026-12-02"
   },
   {
@@ -126,8 +126,8 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 30,
-   "lastClose": 87.44999694824219,
+   "signalCount": 42,
+   "lastClose": 87.05999755859375,
    "lastDate": "2026-12-02"
   },
   {
@@ -136,8 +136,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 30,
-   "lastClose": 59850.80078125,
+   "signalCount": 42,
+   "lastClose": 59813.26953125,
    "lastDate": "2026-12-02"
   },
   {
@@ -146,8 +146,8 @@
    "name": "Ethereum",
    "ticker": "ETH-USD",
    "group": "Krypto",
-   "signalCount": 23,
-   "lastClose": 1680.489990234375,
+   "signalCount": 29,
+   "lastClose": 1677.6600341796875,
    "lastDate": "2026-12-02"
   },
   {
@@ -156,7 +156,7 @@
    "name": "Microsoft",
    "ticker": "MSFT",
    "group": "Akcje",
-   "signalCount": 21,
+   "signalCount": 27,
    "lastClose": 475.4599914550781,
    "lastDate": "2026-12-01"
   },
@@ -166,7 +166,7 @@
    "name": "Amazon",
    "ticker": "AMZN",
    "group": "Akcje",
-   "signalCount": 7,
+   "signalCount": 10,
    "lastClose": 262.4800109863281,
    "lastDate": "2026-12-01"
   },
@@ -176,7 +176,7 @@
    "name": "Nvidia",
    "ticker": "NVDA",
    "group": "Akcje",
-   "signalCount": 27,
+   "signalCount": 37,
    "lastClose": 156.6699981689453,
    "lastDate": "2026-12-01"
   },
@@ -186,8 +186,8 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 30,
-   "lastClose": 104.8010025024414,
+   "signalCount": 42,
+   "lastClose": 104.75599670410156,
    "lastDate": "2026-12-02"
   },
   {
@@ -197,7 +197,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 1,
-   "lastClose": 1.08672034740448,
+   "lastClose": 1.086130142211914,
    "lastDate": "2026-12-02"
   },
   {
@@ -206,8 +206,8 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 7,
-   "lastClose": 105.65625,
+   "signalCount": 12,
+   "lastClose": 105.640625,
    "lastDate": "2026-12-02"
   },
   {
@@ -216,8 +216,8 @@
    "name": "US 2Y (futures, cena)",
    "ticker": "ZT=F",
    "group": "Obligacje",
-   "signalCount": 9,
-   "lastClose": 101.72265625,
+   "signalCount": 14,
+   "lastClose": 101.70703125,
    "lastDate": "2026-12-02"
   }
  ],
