@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T15:47:16.308565+00:00",
+ "generatedAt": "2026-12-03T17:22:07.068082+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,20 +13,20 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 75
-  },
-  {
-   "id": "gemini:recommendations_v10",
-   "provider": "gemini",
-   "model": "gemini-2.5-flash",
-   "promptVersion": "recommendations_v10",
-   "videos": 43
+   "videos": 76
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
+   "videos": 44
+  },
+  {
+   "id": "gemini:recommendations_v10",
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "promptVersion": "recommendations_v10",
    "videos": 43
   },
   {
@@ -107,9 +107,9 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 203,
-   "lastClose": 7394.8701171875,
-   "lastDate": "2026-12-02"
+   "signalCount": 205,
+   "lastClose": 7410.1298828125,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "nasdaq",
@@ -117,9 +117,9 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 129,
-   "lastClose": 27286.587890625,
-   "lastDate": "2026-12-02"
+   "signalCount": 131,
+   "lastClose": 27668.91796875,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "dax",
@@ -128,8 +128,8 @@
    "ticker": "^GDAXI",
    "group": "Indeksy",
    "signalCount": 22,
-   "lastClose": 25784.009765625,
-   "lastDate": "2026-12-02"
+   "lastClose": 25812.6796875,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "gold",
@@ -137,9 +137,9 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 191,
-   "lastClose": 3669.5,
-   "lastDate": "2026-12-02"
+   "signalCount": 193,
+   "lastClose": 3769.60009765625,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "silver",
@@ -147,9 +147,9 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 165,
-   "lastClose": 44.42499923706055,
-   "lastDate": "2026-12-02"
+   "signalCount": 167,
+   "lastClose": 46.439998626708984,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "oil",
@@ -157,9 +157,9 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 200,
-   "lastClose": 87.70999908447266,
-   "lastDate": "2026-12-02"
+   "signalCount": 202,
+   "lastClose": 85.58000183105469,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "btc",
@@ -167,9 +167,9 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 197,
-   "lastClose": 59401.73046875,
-   "lastDate": "2026-12-02"
+   "signalCount": 199,
+   "lastClose": 53745.80859375,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "eth",
@@ -178,8 +178,8 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1659.489990234375,
-   "lastDate": "2026-12-02"
+   "lastClose": 1610.97998046875,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "microsoft",
@@ -188,8 +188,8 @@
    "ticker": "MSFT",
    "group": "Akcje",
    "signalCount": 89,
-   "lastClose": 471.385009765625,
-   "lastDate": "2026-12-02"
+   "lastClose": 469.80999755859375,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "amazon",
@@ -198,8 +198,8 @@
    "ticker": "AMZN",
    "group": "Akcje",
    "signalCount": 59,
-   "lastClose": 262.6700134277344,
-   "lastDate": "2026-12-02"
+   "lastClose": 260.2099914550781,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "nvidia",
@@ -207,9 +207,9 @@
    "name": "Nvidia",
    "ticker": "NVDA",
    "group": "Akcje",
-   "signalCount": 174,
-   "lastClose": 150.75999450683594,
-   "lastDate": "2026-12-02"
+   "signalCount": 176,
+   "lastClose": 151.02000427246094,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "anthropic",
@@ -218,8 +218,8 @@
    "ticker": "ANT",
    "group": "Akcje",
    "signalCount": 69,
-   "lastClose": 109.33000183105469,
-   "lastDate": "2026-12-02"
+   "lastClose": 118.82319641113281,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "dolar",
@@ -227,9 +227,9 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 194,
-   "lastClose": 104.78600311279297,
-   "lastDate": "2026-12-02"
+   "signalCount": 196,
+   "lastClose": 105.01499938964844,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "euro",
@@ -238,8 +238,8 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 17,
-   "lastClose": 1.0856584310531616,
-   "lastDate": "2026-12-02"
+   "lastClose": 1.0821340084075928,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "us 10years bonds",
@@ -248,8 +248,8 @@
    "ticker": "ZN=F",
    "group": "Obligacje",
    "signalCount": 135,
-   "lastClose": 105.578125,
-   "lastDate": "2026-12-02"
+   "lastClose": 105.453125,
+   "lastDate": "2026-12-03"
   },
   {
    "key": "us 2years bonds",
@@ -258,11 +258,19 @@
    "ticker": "ZT=F",
    "group": "Obligacje",
    "signalCount": 91,
-   "lastClose": 101.7109375,
-   "lastDate": "2026-12-02"
+   "lastClose": 101.6796875,
+   "lastDate": "2026-12-03"
   }
  ],
  "videos": [
+  {
+   "id": "AqsYan26ymg",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-03T02:50:06+00:00",
+   "url": "https://www.youtube.com/watch?v=AqsYan26ymg",
+   "lang": "en",
+   "title": "Something Strange Is Happening With Banks... SP500, NASDAQ, NVDA, SMH"
+  },
   {
    "id": "mwk_5BRSZd8",
    "channel": "FX Evolution - Trading Academy",
