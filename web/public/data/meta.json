@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T09:50:07.155674+00:00",
+ "generatedAt": "2026-12-04T11:34:38.351006+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -128,7 +128,7 @@
    "ticker": "^GDAXI",
    "group": "Indeksy",
    "signalCount": 22,
-   "lastClose": 25864.41015625,
+   "lastClose": 25911.009765625,
    "lastDate": "2026-12-04"
   },
   {
@@ -138,7 +138,7 @@
    "ticker": "GC=F",
    "group": "Surowce",
    "signalCount": 195,
-   "lastClose": 3662.0,
+   "lastClose": 3676.89990234375,
    "lastDate": "2026-12-04"
   },
   {
@@ -148,7 +148,7 @@
    "ticker": "SI=F",
    "group": "Surowce",
    "signalCount": 169,
-   "lastClose": 43.43000030517578,
+   "lastClose": 43.790000915527344,
    "lastDate": "2026-12-04"
   },
   {
@@ -158,7 +158,7 @@
    "ticker": "CL=F",
    "group": "Surowce",
    "signalCount": 204,
-   "lastClose": 82.79000091552734,
+   "lastClose": 82.69000244140625,
    "lastDate": "2026-12-04"
   },
   {
@@ -168,7 +168,7 @@
    "ticker": "BTC-USD",
    "group": "Krypto",
    "signalCount": 201,
-   "lastClose": 50695.44921875,
+   "lastClose": 50958.828125,
    "lastDate": "2026-12-04"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1546.760009765625,
+   "lastClose": 1563.0699462890625,
    "lastDate": "2026-12-04"
   },
   {
@@ -228,7 +228,7 @@
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
    "signalCount": 198,
-   "lastClose": 105.2229995727539,
+   "lastClose": 105.22699737548828,
    "lastDate": "2026-12-04"
   },
   {
@@ -238,7 +238,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 17,
-   "lastClose": 1.0806137323379517,
+   "lastClose": 1.0807305574417114,
    "lastDate": "2026-12-04"
   },
   {
@@ -248,7 +248,7 @@
    "ticker": "ZN=F",
    "group": "Obligacje",
    "signalCount": 135,
-   "lastClose": 105.5625,
+   "lastClose": 105.5,
    "lastDate": "2026-12-04"
   },
   {
@@ -258,7 +258,7 @@
    "ticker": "ZT=F",
    "group": "Obligacje",
    "signalCount": 91,
-   "lastClose": 101.69140625,
+   "lastClose": 101.6796875,
    "lastDate": "2026-12-04"
   }
  ],
