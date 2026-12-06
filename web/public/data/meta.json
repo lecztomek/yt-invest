@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T16:26:34.006871+00:00",
+ "generatedAt": "2026-12-06T20:54:13.526088+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,14 +13,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 77
+   "videos": 78
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 45
+   "videos": 46
   },
   {
    "id": "gemini:recommendations_v10",
@@ -107,7 +107,7 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 207,
+   "signalCount": 209,
    "lastClose": 7297.06982421875,
    "lastDate": "2026-12-04"
   },
@@ -117,7 +117,7 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 133,
+   "signalCount": 135,
    "lastClose": 26895.390625,
    "lastDate": "2026-12-04"
   },
@@ -137,7 +137,7 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 195,
+   "signalCount": 197,
    "lastClose": 3783.300048828125,
    "lastDate": "2026-12-04"
   },
@@ -147,7 +147,7 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 169,
+   "signalCount": 171,
    "lastClose": 46.12300109863281,
    "lastDate": "2026-12-04"
   },
@@ -157,7 +157,7 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 204,
+   "signalCount": 206,
    "lastClose": 83.1500015258789,
    "lastDate": "2026-12-04"
   },
@@ -167,8 +167,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 201,
-   "lastClose": 46775.78125,
+   "signalCount": 203,
+   "lastClose": 46616.5703125,
    "lastDate": "2026-12-06"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1455.9599609375,
+   "lastClose": 1449.7900390625,
    "lastDate": "2026-12-06"
   },
   {
@@ -207,7 +207,7 @@
    "name": "Nvidia",
    "ticker": "NVDA",
    "group": "Akcje",
-   "signalCount": 178,
+   "signalCount": 180,
    "lastClose": 138.80999755859375,
    "lastDate": "2026-12-04"
   },
@@ -217,7 +217,7 @@
    "name": "Anthropic",
    "ticker": "ANT",
    "group": "Akcje",
-   "signalCount": 71,
+   "signalCount": 73,
    "lastClose": 126.0,
    "lastDate": "2026-12-04"
   },
@@ -227,7 +227,7 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 198,
+   "signalCount": 200,
    "lastClose": 104.9000015258789,
    "lastDate": "2026-12-04"
   },
@@ -237,9 +237,9 @@
    "name": "EUR/USD",
    "ticker": "EURUSD=X",
    "group": "Waluty",
-   "signalCount": 17,
-   "lastClose": 1.0813149213790894,
-   "lastDate": "2026-12-04"
+   "signalCount": 19,
+   "lastClose": 1.08236825466156,
+   "lastDate": "2026-12-06"
   },
   {
    "key": "us 10years bonds",
@@ -247,7 +247,7 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 135,
+   "signalCount": 137,
    "lastClose": 105.875,
    "lastDate": "2026-12-04"
   },
@@ -257,12 +257,20 @@
    "name": "US 2Y (futures, cena)",
    "ticker": "ZT=F",
    "group": "Obligacje",
-   "signalCount": 91,
+   "signalCount": 93,
    "lastClose": 101.80859375,
    "lastDate": "2026-12-04"
   }
  ],
  "videos": [
+  {
+   "id": "Hh1aEcvBEww",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-06T12:23:00+00:00",
+   "url": "https://www.youtube.com/watch?v=Hh1aEcvBEww",
+   "lang": "en",
+   "title": "The BIGGEST LIQUIDATION In HISTORY..."
+  },
   {
    "id": "HYapMk5gr9c",
    "channel": "FX Evolution - Trading Academy",
