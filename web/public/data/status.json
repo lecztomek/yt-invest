@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-06T21:09:26.186891+00:00",
+ "generatedAt": "2026-12-06T21:41:21.442644+00:00",
  "promptVersion": "recommendations_v11",
  "backfillDays": 60,
  "limits": {
@@ -124,6 +124,17 @@
  ],
  "history": [
   {
+   "id": 9,
+   "stage": "transcripts-youtube",
+   "finished_at": "2026-12-06T21:40:37.969845+00:00",
+   "ok": 0,
+   "failed": 1,
+   "pending": null,
+   "cost_usd": null,
+   "note": null,
+   "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/47700411991"
+  },
+  {
    "id": 8,
    "stage": "analyze",
    "finished_at": "2026-12-06T20:54:09.611497+00:00",
@@ -213,6 +224,13 @@
   }
  ],
  "failures": [
+  {
+   "youtube_video_id": "faJFm3Fr7zE",
+   "stage": "transcript",
+   "error": "\nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=faJFm3Fr7zE! This is most likely caused by:\n\nThe video is unplayable for the following reason: This live event will begin in 12 hours.\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!",
+   "attempts": 1,
+   "last_attempt_at": "2026-12-06T21:40:37.891793+00:00"
+  },
   {
    "youtube_video_id": "hdLCjzkip_k",
    "stage": "analysis",
