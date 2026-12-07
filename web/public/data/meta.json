@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T04:20:05.248631+00:00",
+ "generatedAt": "2026-12-07T14:09:01.152907+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,14 +13,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 78
+   "videos": 79
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 46
+   "videos": 47
   },
   {
    "id": "gemini:recommendations_v10",
@@ -107,7 +107,7 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 209,
+   "signalCount": 211,
    "lastClose": 7297.06982421875,
    "lastDate": "2026-12-04"
   },
@@ -117,7 +117,7 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 135,
+   "signalCount": 137,
    "lastClose": 26895.390625,
    "lastDate": "2026-12-04"
   },
@@ -128,8 +128,8 @@
    "ticker": "^GDAXI",
    "group": "Indeksy",
    "signalCount": 22,
-   "lastClose": 25917.05078125,
-   "lastDate": "2026-12-04"
+   "lastClose": 25798.189453125,
+   "lastDate": "2026-12-07"
   },
   {
    "key": "gold",
@@ -137,9 +137,9 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 197,
-   "lastClose": 3796.199951171875,
-   "lastDate": "2026-12-06"
+   "signalCount": 199,
+   "lastClose": 3783.10009765625,
+   "lastDate": "2026-12-07"
   },
   {
    "key": "silver",
@@ -147,9 +147,9 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 171,
-   "lastClose": 46.064998626708984,
-   "lastDate": "2026-12-06"
+   "signalCount": 173,
+   "lastClose": 45.275001525878906,
+   "lastDate": "2026-12-07"
   },
   {
    "key": "oil",
@@ -157,9 +157,9 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 206,
-   "lastClose": 84.4000015258789,
-   "lastDate": "2026-12-06"
+   "signalCount": 208,
+   "lastClose": 83.55999755859375,
+   "lastDate": "2026-12-07"
   },
   {
    "key": "btc",
@@ -167,8 +167,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 203,
-   "lastClose": 47205.62890625,
+   "signalCount": 205,
+   "lastClose": 46552.8203125,
    "lastDate": "2026-12-07"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1469.7900390625,
+   "lastClose": 1453.81005859375,
    "lastDate": "2026-12-07"
   },
   {
@@ -207,7 +207,7 @@
    "name": "Nvidia",
    "ticker": "NVDA",
    "group": "Akcje",
-   "signalCount": 180,
+   "signalCount": 182,
    "lastClose": 138.80999755859375,
    "lastDate": "2026-12-04"
   },
@@ -217,7 +217,7 @@
    "name": "Anthropic",
    "ticker": "ANT",
    "group": "Akcje",
-   "signalCount": 73,
+   "signalCount": 75,
    "lastClose": 126.0,
    "lastDate": "2026-12-04"
   },
@@ -227,9 +227,9 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 200,
-   "lastClose": 104.98899841308594,
-   "lastDate": "2026-12-06"
+   "signalCount": 202,
+   "lastClose": 104.64600372314453,
+   "lastDate": "2026-12-07"
   },
   {
    "key": "euro",
@@ -237,8 +237,8 @@
    "name": "EUR/USD",
    "ticker": "EURUSD=X",
    "group": "Waluty",
-   "signalCount": 19,
-   "lastClose": 1.082602620124817,
+   "signalCount": 21,
+   "lastClose": 1.0868383646011353,
    "lastDate": "2026-12-07"
   },
   {
@@ -247,9 +247,9 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 137,
-   "lastClose": 105.8125,
-   "lastDate": "2026-12-06"
+   "signalCount": 139,
+   "lastClose": 105.984375,
+   "lastDate": "2026-12-07"
   },
   {
    "key": "us 2years bonds",
@@ -258,11 +258,19 @@
    "ticker": "ZT=F",
    "group": "Obligacje",
    "signalCount": 93,
-   "lastClose": 101.78515625,
-   "lastDate": "2026-12-06"
+   "lastClose": 101.83203125,
+   "lastDate": "2026-12-07"
   }
  ],
  "videos": [
+  {
+   "id": "faJFm3Fr7zE",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-07T11:38:09+00:00",
+   "url": "https://www.youtube.com/watch?v=faJFm3Fr7zE",
+   "lang": "en",
+   "title": "Monday US Stock Market Open Stream: Bitcoin Crashed But Will Markets Follow? SP500, Nasdaq, Bitcoin"
+  },
   {
    "id": "Hh1aEcvBEww",
    "channel": "FX Evolution - Trading Academy",
