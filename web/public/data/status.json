@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T20:50:13.473709+00:00",
+ "generatedAt": "2026-12-08T04:36:23.635851+00:00",
  "promptVersion": "recommendations_v11",
  "backfillDays": 60,
  "limits": {
@@ -22,10 +22,10 @@
   },
   {
    "source": "youtube",
-   "n": 34,
+   "n": 35,
    "oldest": "2026-03-20T03:17:41+00:00",
-   "newest": "2026-12-07T11:38:09+00:00",
-   "last_added": "2026-12-07T14:08:21.131411+00:00"
+   "newest": "2026-12-08T04:13:04+00:00",
+   "last_added": "2026-12-08T04:35:39.273664+00:00"
   }
  ],
  "pendingAnalyses": 0,
@@ -35,14 +35,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 79
+   "videos": 80
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 47
+   "videos": 48
   },
   {
    "id": "gemini:recommendations_v10",
@@ -123,6 +123,28 @@
   }
  ],
  "history": [
+  {
+   "id": 14,
+   "stage": "analyze",
+   "finished_at": "2026-12-08T04:36:18.283916+00:00",
+   "ok": 1,
+   "failed": 0,
+   "pending": 0,
+   "cost_usd": 0.0058,
+   "note": null,
+   "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/47987774514"
+  },
+  {
+   "id": 13,
+   "stage": "transcripts-youtube",
+   "finished_at": "2026-12-08T04:35:39.470240+00:00",
+   "ok": 1,
+   "failed": 0,
+   "pending": null,
+   "cost_usd": null,
+   "note": null,
+   "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/47987709059"
+  },
   {
    "id": 12,
    "stage": "analyze",
@@ -286,6 +308,6 @@
    "last_attempt_at": "2026-12-02T14:25:51.320487+00:00"
   }
  ],
- "recentCostUsd": 0.387,
+ "recentCostUsd": 0.393,
  "actionsUrl": "https://github.com/lecztomek/yt-invest/actions"
 }
