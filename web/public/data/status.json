@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T08:16:32.785786+00:00",
+ "generatedAt": "2026-12-08T18:59:56.924910+00:00",
  "promptVersion": "recommendations_v11",
  "backfillDays": 60,
  "limits": {
@@ -123,6 +123,17 @@
   }
  ],
  "history": [
+  {
+   "id": 15,
+   "stage": "transcripts-youtube",
+   "finished_at": "2026-12-08T18:59:23.105315+00:00",
+   "ok": 0,
+   "failed": 0,
+   "pending": null,
+   "cost_usd": null,
+   "note": null,
+   "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/48136631267"
+  },
   {
    "id": 14,
    "stage": "analyze",
