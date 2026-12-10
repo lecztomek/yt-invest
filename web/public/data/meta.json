@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T09:57:54.499156+00:00",
+ "generatedAt": "2026-12-10T11:20:35.657260+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -128,7 +128,7 @@
    "ticker": "^GDAXI",
    "group": "Indeksy",
    "signalCount": 22,
-   "lastClose": 25868.009765625,
+   "lastClose": 25841.5390625,
    "lastDate": "2026-12-10"
   },
   {
@@ -138,7 +138,7 @@
    "ticker": "GC=F",
    "group": "Surowce",
    "signalCount": 205,
-   "lastClose": 3789.300048828125,
+   "lastClose": 3802.199951171875,
    "lastDate": "2026-12-10"
   },
   {
@@ -148,7 +148,7 @@
    "ticker": "SI=F",
    "group": "Surowce",
    "signalCount": 179,
-   "lastClose": 45.314998626708984,
+   "lastClose": 45.65999984741211,
    "lastDate": "2026-12-10"
   },
   {
@@ -158,7 +158,7 @@
    "ticker": "CL=F",
    "group": "Surowce",
    "signalCount": 214,
-   "lastClose": 82.06999969482422,
+   "lastClose": 82.11000061035156,
    "lastDate": "2026-12-10"
   },
   {
@@ -168,7 +168,7 @@
    "ticker": "BTC-USD",
    "group": "Krypto",
    "signalCount": 211,
-   "lastClose": 47703.6796875,
+   "lastClose": 48169.80078125,
    "lastDate": "2026-12-10"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1459.7900390625,
+   "lastClose": 1472.300048828125,
    "lastDate": "2026-12-10"
   },
   {
@@ -228,7 +228,7 @@
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
    "signalCount": 208,
-   "lastClose": 104.7959976196289,
+   "lastClose": 104.76499938964844,
    "lastDate": "2026-12-10"
   },
   {
@@ -238,7 +238,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.0868383646011353,
+   "lastClose": 1.087311029434204,
    "lastDate": "2026-12-10"
   },
   {
@@ -248,7 +248,7 @@
    "ticker": "ZN=F",
    "group": "Obligacje",
    "signalCount": 145,
-   "lastClose": 106.296875,
+   "lastClose": 106.3125,
    "lastDate": "2026-12-10"
   },
   {
