@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T22:32:23.719656+00:00",
+ "generatedAt": "2026-12-10T09:57:54.499156+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,14 +13,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 81
+   "videos": 82
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 49
+   "videos": 50
   },
   {
    "id": "gemini:recommendations_v10",
@@ -107,7 +107,7 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 215,
+   "signalCount": 217,
    "lastClose": 7258.06982421875,
    "lastDate": "2026-12-09"
   },
@@ -117,7 +117,7 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 141,
+   "signalCount": 143,
    "lastClose": 26852.439453125,
    "lastDate": "2026-12-09"
   },
@@ -128,8 +128,8 @@
    "ticker": "^GDAXI",
    "group": "Indeksy",
    "signalCount": 22,
-   "lastClose": 25975.259765625,
-   "lastDate": "2026-12-09"
+   "lastClose": 25868.009765625,
+   "lastDate": "2026-12-10"
   },
   {
    "key": "gold",
@@ -137,9 +137,9 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 203,
-   "lastClose": 3858.800048828125,
-   "lastDate": "2026-12-09"
+   "signalCount": 205,
+   "lastClose": 3789.300048828125,
+   "lastDate": "2026-12-10"
   },
   {
    "key": "silver",
@@ -147,9 +147,9 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 177,
-   "lastClose": 47.154998779296875,
-   "lastDate": "2026-12-09"
+   "signalCount": 179,
+   "lastClose": 45.314998626708984,
+   "lastDate": "2026-12-10"
   },
   {
    "key": "oil",
@@ -157,9 +157,9 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 212,
-   "lastClose": 82.3499984741211,
-   "lastDate": "2026-12-09"
+   "signalCount": 214,
+   "lastClose": 82.06999969482422,
+   "lastDate": "2026-12-10"
   },
   {
    "key": "btc",
@@ -167,9 +167,9 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 209,
-   "lastClose": 50183.01953125,
-   "lastDate": "2026-12-09"
+   "signalCount": 211,
+   "lastClose": 47703.6796875,
+   "lastDate": "2026-12-10"
   },
   {
    "key": "eth",
@@ -178,8 +178,8 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1506.8199462890625,
-   "lastDate": "2026-12-09"
+   "lastClose": 1459.7900390625,
+   "lastDate": "2026-12-10"
   },
   {
    "key": "microsoft",
@@ -207,7 +207,7 @@
    "name": "Nvidia",
    "ticker": "NVDA",
    "group": "Akcje",
-   "signalCount": 186,
+   "signalCount": 188,
    "lastClose": 132.82000732421875,
    "lastDate": "2026-12-09"
   },
@@ -227,9 +227,9 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 206,
-   "lastClose": 104.59100341796875,
-   "lastDate": "2026-12-09"
+   "signalCount": 208,
+   "lastClose": 104.7959976196289,
+   "lastDate": "2026-12-10"
   },
   {
    "key": "euro",
@@ -238,8 +238,8 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.089561939239502,
-   "lastDate": "2026-12-09"
+   "lastClose": 1.0868383646011353,
+   "lastDate": "2026-12-10"
   },
   {
    "key": "us 10years bonds",
@@ -247,9 +247,9 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 143,
+   "signalCount": 145,
    "lastClose": 106.296875,
-   "lastDate": "2026-12-09"
+   "lastDate": "2026-12-10"
   },
   {
    "key": "us 2years bonds",
@@ -257,12 +257,20 @@
    "name": "US 2Y (futures, cena)",
    "ticker": "ZT=F",
    "group": "Obligacje",
-   "signalCount": 93,
+   "signalCount": 95,
    "lastClose": 101.8515625,
-   "lastDate": "2026-12-09"
+   "lastDate": "2026-12-10"
   }
  ],
  "videos": [
+  {
+   "id": "_724yqmYzLk",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-10T04:24:09+00:00",
+   "url": "https://www.youtube.com/watch?v=_724yqmYzLk",
+   "lang": "en",
+   "title": "Wall Street Ai Goes Crazy... SP500, Nasdaq, NVDA"
+  },
   {
    "id": "4gCPmfU7j1c",
    "channel": "FX Evolution - Trading Academy",
