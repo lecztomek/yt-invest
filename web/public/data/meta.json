@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T23:53:39.845780+00:00",
+ "generatedAt": "2026-12-13T05:59:46.074231+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -148,7 +148,7 @@
    "ticker": "SI=F",
    "group": "Surowce",
    "signalCount": 181,
-   "lastClose": 43.29199981689453,
+   "lastClose": 43.68199920654297,
    "lastDate": "2026-12-11"
   },
   {
@@ -168,8 +168,8 @@
    "ticker": "BTC-USD",
    "group": "Krypto",
    "signalCount": 213,
-   "lastClose": 47599.98828125,
-   "lastDate": "2026-12-12"
+   "lastClose": 48410.390625,
+   "lastDate": "2026-12-13"
   },
   {
    "key": "eth",
@@ -178,8 +178,8 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1457.6600341796875,
-   "lastDate": "2026-12-12"
+   "lastClose": 1487.06005859375,
+   "lastDate": "2026-12-13"
   },
   {
    "key": "microsoft",
@@ -248,7 +248,7 @@
    "ticker": "ZN=F",
    "group": "Obligacje",
    "signalCount": 145,
-   "lastClose": 106.84375,
+   "lastClose": 106.734375,
    "lastDate": "2026-12-11"
   },
   {
@@ -258,7 +258,7 @@
    "ticker": "ZT=F",
    "group": "Obligacje",
    "signalCount": 95,
-   "lastClose": 102.03515625,
+   "lastClose": 101.93359375,
    "lastDate": "2026-12-11"
   }
  ],
