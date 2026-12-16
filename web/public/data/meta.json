@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T12:11:53.811125+00:00",
+ "generatedAt": "2026-12-16T06:06:37.282691+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,14 +13,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 86
+   "videos": 87
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 54
+   "videos": 55
   },
   {
    "id": "gemini:recommendations_v10",
@@ -107,7 +107,7 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 225,
+   "signalCount": 227,
    "lastClose": 6984.580078125,
    "lastDate": "2026-12-14"
   },
@@ -117,7 +117,7 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 151,
+   "signalCount": 153,
    "lastClose": 25951.630859375,
    "lastDate": "2026-12-14"
   },
@@ -128,8 +128,8 @@
    "ticker": "^GDAXI",
    "group": "Indeksy",
    "signalCount": 24,
-   "lastClose": 25171.990234375,
-   "lastDate": "2026-12-15"
+   "lastClose": 25358.3203125,
+   "lastDate": "2026-12-14"
   },
   {
    "key": "gold",
@@ -137,9 +137,9 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 213,
-   "lastClose": 3718.199951171875,
-   "lastDate": "2026-12-15"
+   "signalCount": 215,
+   "lastClose": 3704.89990234375,
+   "lastDate": "2026-12-16"
   },
   {
    "key": "silver",
@@ -148,8 +148,8 @@
    "ticker": "SI=F",
    "group": "Surowce",
    "signalCount": 187,
-   "lastClose": 42.775001525878906,
-   "lastDate": "2026-12-15"
+   "lastClose": 42.60499954223633,
+   "lastDate": "2026-12-16"
   },
   {
    "key": "oil",
@@ -158,8 +158,8 @@
    "ticker": "CL=F",
    "group": "Surowce",
    "signalCount": 216,
-   "lastClose": 76.91999816894531,
-   "lastDate": "2026-12-15"
+   "lastClose": 76.3499984741211,
+   "lastDate": "2026-12-16"
   },
   {
    "key": "btc",
@@ -167,9 +167,9 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 219,
-   "lastClose": 45458.76953125,
-   "lastDate": "2026-12-15"
+   "signalCount": 221,
+   "lastClose": 44713.7109375,
+   "lastDate": "2026-12-16"
   },
   {
    "key": "eth",
@@ -178,8 +178,8 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1390.7099609375,
-   "lastDate": "2026-12-15"
+   "lastClose": 1404.3399658203125,
+   "lastDate": "2026-12-16"
   },
   {
    "key": "microsoft",
@@ -207,7 +207,7 @@
    "name": "Nvidia",
    "ticker": "NVDA",
    "group": "Akcje",
-   "signalCount": 196,
+   "signalCount": 198,
    "lastClose": 123.62000274658203,
    "lastDate": "2026-12-14"
   },
@@ -227,9 +227,9 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 216,
-   "lastClose": 106.05899810791016,
-   "lastDate": "2026-12-15"
+   "signalCount": 218,
+   "lastClose": 106.01100158691406,
+   "lastDate": "2026-12-16"
   },
   {
    "key": "euro",
@@ -238,8 +238,8 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.0728462934494019,
-   "lastDate": "2026-12-15"
+   "lastClose": 1.0742292404174805,
+   "lastDate": "2026-12-16"
   },
   {
    "key": "us 10years bonds",
@@ -247,9 +247,9 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 149,
-   "lastClose": 106.875,
-   "lastDate": "2026-12-15"
+   "signalCount": 151,
+   "lastClose": 107.046875,
+   "lastDate": "2026-12-16"
   },
   {
    "key": "us 2years bonds",
@@ -257,12 +257,20 @@
    "name": "US 2Y (futures, cena)",
    "ticker": "ZT=F",
    "group": "Obligacje",
-   "signalCount": 99,
-   "lastClose": 102.00390625,
-   "lastDate": "2026-12-15"
+   "signalCount": 101,
+   "lastClose": 102.0703125,
+   "lastDate": "2026-12-16"
   }
  ],
  "videos": [
+  {
+   "id": "i37wSD2OO40",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-16T03:00:02+00:00",
+   "url": "https://www.youtube.com/watch?v=i37wSD2OO40",
+   "lang": "en",
+   "title": "Wall Street Has Never Seen This Before…"
+  },
   {
    "id": "dTy51i2yFmI",
    "channel": "FX Evolution - Trading Academy",
