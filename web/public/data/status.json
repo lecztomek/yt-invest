@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T03:18:28.633287+00:00",
+ "generatedAt": "2026-12-17T06:32:21.089943+00:00",
  "promptVersion": "recommendations_v11",
  "backfillDays": 60,
  "limits": {
@@ -15,10 +15,10 @@
  "sources": [
   {
    "source": "gemini",
-   "n": 47,
+   "n": 48,
    "oldest": "2026-10-05T05:32:02+00:00",
-   "newest": "2026-12-15T03:40:48+00:00",
-   "last_added": "2026-12-15T12:03:43.602645+00:00"
+   "newest": "2026-12-17T00:30:17+00:00",
+   "last_added": "2026-12-17T06:32:04.599586+00:00"
   },
   {
    "source": "youtube",
@@ -35,14 +35,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 87
+   "videos": 88
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 55
+   "videos": 56
   },
   {
    "id": "gemini:recommendations_v10",
@@ -123,6 +123,39 @@
   }
  ],
  "history": [
+  {
+   "id": 37,
+   "stage": "analyze",
+   "finished_at": "2026-12-17T06:32:14.424824+00:00",
+   "ok": 1,
+   "failed": 0,
+   "pending": 0,
+   "cost_usd": 0.0066,
+   "note": null,
+   "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/49992676044"
+  },
+  {
+   "id": 36,
+   "stage": "transcripts-gemini",
+   "finished_at": "2026-12-17T06:32:05.164504+00:00",
+   "ok": 1,
+   "failed": 0,
+   "pending": 0,
+   "cost_usd": 0.0322,
+   "note": null,
+   "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/49992676044"
+  },
+  {
+   "id": 35,
+   "stage": "transcripts-youtube",
+   "finished_at": "2026-12-17T06:31:10.079602+00:00",
+   "ok": 0,
+   "failed": 1,
+   "pending": null,
+   "cost_usd": null,
+   "note": null,
+   "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/49992605403"
+  },
   {
    "id": 34,
    "stage": "transcripts-youtube",
@@ -528,6 +561,6 @@
    "last_attempt_at": "2026-12-02T14:25:51.320487+00:00"
   }
  ],
- "recentCostUsd": 0.504,
+ "recentCostUsd": 0.543,
  "actionsUrl": "https://github.com/lecztomek/yt-invest/actions"
 }

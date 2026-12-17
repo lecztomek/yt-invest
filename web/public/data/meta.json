@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T03:18:27.713714+00:00",
+ "generatedAt": "2026-12-17T06:32:20.220728+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,14 +13,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 87
+   "videos": 88
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 55
+   "videos": 56
   },
   {
    "id": "gemini:recommendations_v10",
@@ -107,7 +107,7 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 227,
+   "signalCount": 229,
    "lastClose": 6974.080078125,
    "lastDate": "2026-12-16"
   },
@@ -117,8 +117,8 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 153,
-   "lastClose": 26252.681640625,
+   "signalCount": 155,
+   "lastClose": 26252.6796875,
    "lastDate": "2026-12-16"
   },
   {
@@ -137,9 +137,9 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 215,
-   "lastClose": 3694.199951171875,
-   "lastDate": "2026-12-16"
+   "signalCount": 217,
+   "lastClose": 3699.5,
+   "lastDate": "2026-12-17"
   },
   {
    "key": "silver",
@@ -147,9 +147,9 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 187,
-   "lastClose": 42.935001373291016,
-   "lastDate": "2026-12-16"
+   "signalCount": 189,
+   "lastClose": 43.31999969482422,
+   "lastDate": "2026-12-17"
   },
   {
    "key": "oil",
@@ -157,9 +157,9 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 216,
-   "lastClose": 79.75,
-   "lastDate": "2026-12-16"
+   "signalCount": 218,
+   "lastClose": 80.02999877929688,
+   "lastDate": "2026-12-17"
   },
   {
    "key": "btc",
@@ -167,8 +167,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 221,
-   "lastClose": 44776.6015625,
+   "signalCount": 223,
+   "lastClose": 45019.05859375,
    "lastDate": "2026-12-17"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1390.4000244140625,
+   "lastClose": 1402.0699462890625,
    "lastDate": "2026-12-17"
   },
   {
@@ -207,7 +207,7 @@
    "name": "Nvidia",
    "ticker": "NVDA",
    "group": "Akcje",
-   "signalCount": 198,
+   "signalCount": 200,
    "lastClose": 123.27999877929688,
    "lastDate": "2026-12-16"
   },
@@ -227,9 +227,9 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 218,
-   "lastClose": 106.50499725341797,
-   "lastDate": "2026-12-16"
+   "signalCount": 220,
+   "lastClose": 106.4739990234375,
+   "lastDate": "2026-12-17"
   },
   {
    "key": "euro",
@@ -238,7 +238,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.0681477785110474,
+   "lastClose": 1.068261981010437,
    "lastDate": "2026-12-17"
   },
   {
@@ -247,9 +247,9 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 151,
-   "lastClose": 106.546875,
-   "lastDate": "2026-12-16"
+   "signalCount": 153,
+   "lastClose": 106.515625,
+   "lastDate": "2026-12-17"
   },
   {
    "key": "us 2years bonds",
@@ -257,12 +257,20 @@
    "name": "US 2Y (futures, cena)",
    "ticker": "ZT=F",
    "group": "Obligacje",
-   "signalCount": 101,
-   "lastClose": 101.984375,
-   "lastDate": "2026-12-16"
+   "signalCount": 103,
+   "lastClose": 101.96875,
+   "lastDate": "2026-12-17"
   }
  ],
  "videos": [
+  {
+   "id": "b73sFMZnw1Q",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-17T00:30:17+00:00",
+   "url": "https://www.youtube.com/watch?v=b73sFMZnw1Q",
+   "lang": "en",
+   "title": "Is Wall Street Heading Towards A 1929 Style Crash?"
+  },
   {
    "id": "i37wSD2OO40",
    "channel": "FX Evolution - Trading Academy",
