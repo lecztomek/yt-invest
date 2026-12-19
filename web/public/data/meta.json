@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T19:49:30.521104+00:00",
+ "generatedAt": "2026-12-19T02:16:51.589586+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -108,7 +108,7 @@
    "ticker": "^GSPC",
    "group": "Indeksy",
    "signalCount": 231,
-   "lastClose": 7298.22998046875,
+   "lastClose": 7301.330078125,
    "lastDate": "2026-12-18"
   },
   {
@@ -118,7 +118,7 @@
    "ticker": "^NDX",
    "group": "Indeksy",
    "signalCount": 157,
-   "lastClose": 27776.365234375,
+   "lastClose": 27826.76171875,
    "lastDate": "2026-12-18"
   },
   {
@@ -128,8 +128,8 @@
    "ticker": "^GDAXI",
    "group": "Indeksy",
    "signalCount": 24,
-   "lastClose": 25464.880859375,
-   "lastDate": "2026-12-18"
+   "lastClose": 25175.509765625,
+   "lastDate": "2026-12-17"
   },
   {
    "key": "gold",
@@ -138,7 +138,7 @@
    "ticker": "GC=F",
    "group": "Surowce",
    "signalCount": 219,
-   "lastClose": 3671.39990234375,
+   "lastClose": 3675.10009765625,
    "lastDate": "2026-12-18"
   },
   {
@@ -148,7 +148,7 @@
    "ticker": "SI=F",
    "group": "Surowce",
    "signalCount": 191,
-   "lastClose": 43.005001068115234,
+   "lastClose": 43.10499954223633,
    "lastDate": "2026-12-18"
   },
   {
@@ -158,7 +158,7 @@
    "ticker": "CL=F",
    "group": "Surowce",
    "signalCount": 218,
-   "lastClose": 80.62000274658203,
+   "lastClose": 81.05000305175781,
    "lastDate": "2026-12-18"
   },
   {
@@ -168,8 +168,8 @@
    "ticker": "BTC-USD",
    "group": "Krypto",
    "signalCount": 225,
-   "lastClose": 45553.76953125,
-   "lastDate": "2026-12-18"
+   "lastClose": 47044.578125,
+   "lastDate": "2026-12-19"
   },
   {
    "key": "eth",
@@ -178,8 +178,8 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1498.010009765625,
-   "lastDate": "2026-12-18"
+   "lastClose": 1564.31005859375,
+   "lastDate": "2026-12-19"
   },
   {
    "key": "microsoft",
@@ -188,8 +188,8 @@
    "ticker": "MSFT",
    "group": "Akcje",
    "signalCount": 97,
-   "lastClose": 451.6499938964844,
-   "lastDate": "2026-12-18"
+   "lastClose": 439.20001220703125,
+   "lastDate": "2026-12-17"
   },
   {
    "key": "amazon",
@@ -198,8 +198,8 @@
    "ticker": "AMZN",
    "group": "Akcje",
    "signalCount": 63,
-   "lastClose": 266.5150146484375,
-   "lastDate": "2026-12-18"
+   "lastClose": 259.42999267578125,
+   "lastDate": "2026-12-17"
   },
   {
    "key": "nvidia",
@@ -208,8 +208,8 @@
    "ticker": "NVDA",
    "group": "Akcje",
    "signalCount": 202,
-   "lastClose": 139.42999267578125,
-   "lastDate": "2026-12-18"
+   "lastClose": 137.77000427246094,
+   "lastDate": "2026-12-17"
   },
   {
    "key": "anthropic",
@@ -218,8 +218,8 @@
    "ticker": "ANT",
    "group": "Akcje",
    "signalCount": 83,
-   "lastClose": 146.38160705566406,
-   "lastDate": "2026-12-18"
+   "lastClose": 137.5,
+   "lastDate": "2026-12-17"
   },
   {
    "key": "dolar",
@@ -228,7 +228,7 @@
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
    "signalCount": 222,
-   "lastClose": 106.27300262451172,
+   "lastClose": 106.44100189208984,
    "lastDate": "2026-12-18"
   },
   {
@@ -238,7 +238,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.0687185525894165,
+   "lastClose": 1.0730650424957275,
    "lastDate": "2026-12-18"
   },
   {
@@ -258,7 +258,7 @@
    "ticker": "ZT=F",
    "group": "Obligacje",
    "signalCount": 103,
-   "lastClose": 101.8125,
+   "lastClose": 101.81640625,
    "lastDate": "2026-12-18"
   }
  ],
