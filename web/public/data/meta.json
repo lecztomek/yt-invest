@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T05:35:08.765723+00:00",
+ "generatedAt": "2026-12-20T12:49:08.961055+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,14 +13,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 89
+   "videos": 90
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 57
+   "videos": 58
   },
   {
    "id": "gemini:recommendations_v10",
@@ -107,7 +107,7 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 231,
+   "signalCount": 233,
    "lastClose": 7301.330078125,
    "lastDate": "2026-12-18"
   },
@@ -117,7 +117,7 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 157,
+   "signalCount": 159,
    "lastClose": 27826.759765625,
    "lastDate": "2026-12-18"
   },
@@ -137,7 +137,7 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 219,
+   "signalCount": 221,
    "lastClose": 3677.89990234375,
    "lastDate": "2026-12-18"
   },
@@ -167,8 +167,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 225,
-   "lastClose": 46336.05078125,
+   "signalCount": 227,
+   "lastClose": 46445.578125,
    "lastDate": "2026-12-20"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1540.489990234375,
+   "lastClose": 1552.699951171875,
    "lastDate": "2026-12-20"
   },
   {
@@ -217,7 +217,7 @@
    "name": "Anthropic",
    "ticker": "ANT",
    "group": "Akcje",
-   "signalCount": 83,
+   "signalCount": 85,
    "lastClose": 155.07000732421875,
    "lastDate": "2026-12-18"
   },
@@ -227,7 +227,7 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 222,
+   "signalCount": 224,
    "lastClose": 106.29000091552734,
    "lastDate": "2026-12-18"
   },
@@ -263,6 +263,14 @@
   }
  ],
  "videos": [
+  {
+   "id": "CBZRxsOD2QI",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-20T03:21:07+00:00",
+   "url": "https://www.youtube.com/watch?v=CBZRxsOD2QI",
+   "lang": "en",
+   "title": "There's Something Different About This Stock Market Rally..."
+  },
   {
    "id": "2CR2Mw_1N5c",
    "channel": "FX Evolution - Trading Academy",
