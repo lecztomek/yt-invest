@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T12:49:08.961055+00:00",
+ "generatedAt": "2026-12-20T13:28:25.577501+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -168,7 +168,7 @@
    "ticker": "BTC-USD",
    "group": "Krypto",
    "signalCount": 227,
-   "lastClose": 46445.578125,
+   "lastClose": 47170.73046875,
    "lastDate": "2026-12-20"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1552.699951171875,
+   "lastClose": 1569.800048828125,
    "lastDate": "2026-12-20"
   },
   {
