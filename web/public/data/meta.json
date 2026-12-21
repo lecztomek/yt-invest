@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T16:55:50.124382+00:00",
+ "generatedAt": "2026-12-21T17:52:14.153597+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,14 +13,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 90
+   "videos": 91
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 58
+   "videos": 59
   },
   {
    "id": "gemini:recommendations_v10",
@@ -107,8 +107,8 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 233,
-   "lastClose": 7324.6298828125,
+   "signalCount": 235,
+   "lastClose": 7339.0400390625,
    "lastDate": "2026-12-21"
   },
   {
@@ -117,8 +117,8 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 159,
-   "lastClose": 27722.3515625,
+   "signalCount": 161,
+   "lastClose": 27811.3046875,
    "lastDate": "2026-12-21"
   },
   {
@@ -137,8 +137,8 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 221,
-   "lastClose": 3645.10009765625,
+   "signalCount": 223,
+   "lastClose": 3641.60009765625,
    "lastDate": "2026-12-21"
   },
   {
@@ -147,8 +147,8 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 191,
-   "lastClose": 42.369998931884766,
+   "signalCount": 193,
+   "lastClose": 42.314998626708984,
    "lastDate": "2026-12-21"
   },
   {
@@ -158,7 +158,7 @@
    "ticker": "CL=F",
    "group": "Surowce",
    "signalCount": 218,
-   "lastClose": 81.38999938964844,
+   "lastClose": 81.19000244140625,
    "lastDate": "2026-12-21"
   },
   {
@@ -167,8 +167,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 227,
-   "lastClose": 45064.21875,
+   "signalCount": 229,
+   "lastClose": 44929.98828125,
    "lastDate": "2026-12-21"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1479.8299560546875,
+   "lastClose": 1480.969970703125,
    "lastDate": "2026-12-21"
   },
   {
@@ -188,7 +188,7 @@
    "ticker": "MSFT",
    "group": "Akcje",
    "signalCount": 97,
-   "lastClose": 462.0199890136719,
+   "lastClose": 462.0350036621094,
    "lastDate": "2026-12-21"
   },
   {
@@ -198,7 +198,7 @@
    "ticker": "AMZN",
    "group": "Akcje",
    "signalCount": 63,
-   "lastClose": 268.1199951171875,
+   "lastClose": 268.3699951171875,
    "lastDate": "2026-12-21"
   },
   {
@@ -208,7 +208,7 @@
    "ticker": "NVDA",
    "group": "Akcje",
    "signalCount": 202,
-   "lastClose": 141.47000122070312,
+   "lastClose": 141.90989685058594,
    "lastDate": "2026-12-21"
   },
   {
@@ -217,8 +217,8 @@
    "name": "Anthropic",
    "ticker": "ANT",
    "group": "Akcje",
-   "signalCount": 85,
-   "lastClose": 142.52499389648438,
+   "signalCount": 87,
+   "lastClose": 144.10989379882812,
    "lastDate": "2026-12-21"
   },
   {
@@ -227,8 +227,8 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 224,
-   "lastClose": 106.1969985961914,
+   "signalCount": 226,
+   "lastClose": 106.18199920654297,
    "lastDate": "2026-12-21"
   },
   {
@@ -238,7 +238,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.0697474479675293,
+   "lastClose": 1.0700910091400146,
    "lastDate": "2026-12-21"
   },
   {
@@ -247,8 +247,8 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 155,
-   "lastClose": 106.0,
+   "signalCount": 157,
+   "lastClose": 105.953125,
    "lastDate": "2026-12-21"
   },
   {
@@ -258,11 +258,19 @@
    "ticker": "ZT=F",
    "group": "Obligacje",
    "signalCount": 103,
-   "lastClose": 101.7421875,
+   "lastClose": 101.73828125,
    "lastDate": "2026-12-21"
   }
  ],
  "videos": [
+  {
+   "id": "LGd8d_60-lY",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-21T11:34:26+00:00",
+   "url": "https://www.youtube.com/watch?v=LGd8d_60-lY",
+   "lang": "en",
+   "title": "Monday US Open Stream: What Tends To Happen After A Huge Tech Rally?  SP500, Nasdaq, GOLD, ANT"
+  },
   {
    "id": "CBZRxsOD2QI",
    "channel": "FX Evolution - Trading Academy",
