@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T03:57:35.169036+00:00",
+ "generatedAt": "2026-12-22T08:16:02.179726+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,14 +13,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 91
+   "videos": 92
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 59
+   "videos": 60
   },
   {
    "id": "gemini:recommendations_v10",
@@ -107,7 +107,7 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 235,
+   "signalCount": 237,
    "lastClose": 7349.16015625,
    "lastDate": "2026-12-21"
   },
@@ -117,8 +117,8 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 161,
-   "lastClose": 27897.916015625,
+   "signalCount": 163,
+   "lastClose": 27897.919921875,
    "lastDate": "2026-12-21"
   },
   {
@@ -137,9 +137,9 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 223,
-   "lastClose": 3629.39990234375,
-   "lastDate": "2026-12-21"
+   "signalCount": 225,
+   "lastClose": 3610.0,
+   "lastDate": "2026-12-22"
   },
   {
    "key": "silver",
@@ -147,9 +147,9 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 193,
-   "lastClose": 41.96500015258789,
-   "lastDate": "2026-12-21"
+   "signalCount": 195,
+   "lastClose": 41.400001525878906,
+   "lastDate": "2026-12-22"
   },
   {
    "key": "oil",
@@ -158,8 +158,8 @@
    "ticker": "CL=F",
    "group": "Surowce",
    "signalCount": 218,
-   "lastClose": 81.22000122070312,
-   "lastDate": "2026-12-21"
+   "lastClose": 81.47000122070312,
+   "lastDate": "2026-12-22"
   },
   {
    "key": "btc",
@@ -167,8 +167,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 229,
-   "lastClose": 45765.03125,
+   "signalCount": 231,
+   "lastClose": 44969.328125,
    "lastDate": "2026-12-22"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1505.9200439453125,
+   "lastClose": 1451.280029296875,
    "lastDate": "2026-12-22"
   },
   {
@@ -217,7 +217,7 @@
    "name": "Anthropic",
    "ticker": "ANT",
    "group": "Akcje",
-   "signalCount": 87,
+   "signalCount": 89,
    "lastClose": 148.5,
    "lastDate": "2026-12-21"
   },
@@ -227,9 +227,9 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 226,
-   "lastClose": 106.28099822998047,
-   "lastDate": "2026-12-21"
+   "signalCount": 228,
+   "lastClose": 106.18699645996094,
+   "lastDate": "2026-12-22"
   },
   {
    "key": "euro",
@@ -238,7 +238,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.0690613985061646,
+   "lastClose": 1.0700910091400146,
    "lastDate": "2026-12-22"
   },
   {
@@ -247,9 +247,9 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 157,
-   "lastClose": 105.96875,
-   "lastDate": "2026-12-21"
+   "signalCount": 159,
+   "lastClose": 106.015625,
+   "lastDate": "2026-12-22"
   },
   {
    "key": "us 2years bonds",
@@ -257,12 +257,20 @@
    "name": "US 2Y (futures, cena)",
    "ticker": "ZT=F",
    "group": "Obligacje",
-   "signalCount": 103,
-   "lastClose": 101.734375,
-   "lastDate": "2026-12-21"
+   "signalCount": 105,
+   "lastClose": 101.73828125,
+   "lastDate": "2026-12-22"
   }
  ],
  "videos": [
+  {
+   "id": "BE_wr7C61yw",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-22T03:44:23+00:00",
+   "url": "https://www.youtube.com/watch?v=BE_wr7C61yw",
+   "lang": "en",
+   "title": "Wall Streets Biggest Bear Is Sounding The Alarm..."
+  },
   {
    "id": "LGd8d_60-lY",
    "channel": "FX Evolution - Trading Academy",
