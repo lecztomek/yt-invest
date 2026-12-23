@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T03:22:32.042572+00:00",
+ "generatedAt": "2026-12-23T10:48:41.787517+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -108,8 +108,8 @@
    "ticker": "^GSPC",
    "group": "Indeksy",
    "signalCount": 237,
-   "lastClose": 7318.06982421875,
-   "lastDate": "2026-12-22"
+   "lastClose": 7349.16015625,
+   "lastDate": "2026-12-21"
   },
   {
    "key": "nasdaq",
@@ -118,8 +118,8 @@
    "ticker": "^NDX",
    "group": "Indeksy",
    "signalCount": 163,
-   "lastClose": 27528.255859375,
-   "lastDate": "2026-12-22"
+   "lastClose": 27897.919921875,
+   "lastDate": "2026-12-21"
   },
   {
    "key": "dax",
@@ -128,8 +128,8 @@
    "ticker": "^GDAXI",
    "group": "Indeksy",
    "signalCount": 24,
-   "lastClose": 25786.970703125,
-   "lastDate": "2026-12-21"
+   "lastClose": 26266.119140625,
+   "lastDate": "2026-12-23"
   },
   {
    "key": "gold",
@@ -138,8 +138,8 @@
    "ticker": "GC=F",
    "group": "Surowce",
    "signalCount": 225,
-   "lastClose": 3617.300048828125,
-   "lastDate": "2026-12-22"
+   "lastClose": 3620.699951171875,
+   "lastDate": "2026-12-23"
   },
   {
    "key": "silver",
@@ -148,8 +148,8 @@
    "ticker": "SI=F",
    "group": "Surowce",
    "signalCount": 195,
-   "lastClose": 41.650001525878906,
-   "lastDate": "2026-12-22"
+   "lastClose": 41.48500061035156,
+   "lastDate": "2026-12-23"
   },
   {
    "key": "oil",
@@ -158,8 +158,8 @@
    "ticker": "CL=F",
    "group": "Surowce",
    "signalCount": 218,
-   "lastClose": 84.0999984741211,
-   "lastDate": "2026-12-22"
+   "lastClose": 81.69000244140625,
+   "lastDate": "2026-12-23"
   },
   {
    "key": "btc",
@@ -168,7 +168,7 @@
    "ticker": "BTC-USD",
    "group": "Krypto",
    "signalCount": 231,
-   "lastClose": 47070.73828125,
+   "lastClose": 47212.16015625,
    "lastDate": "2026-12-23"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1518.3800048828125,
+   "lastClose": 1516.22998046875,
    "lastDate": "2026-12-23"
   },
   {
@@ -228,8 +228,8 @@
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
    "signalCount": 228,
-   "lastClose": 106.19999694824219,
-   "lastDate": "2026-12-22"
+   "lastClose": 106.27300262451172,
+   "lastDate": "2026-12-23"
   },
   {
    "key": "euro",
@@ -238,7 +238,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.069290041923523,
+   "lastClose": 1.0684902667999268,
    "lastDate": "2026-12-23"
   },
   {
@@ -248,8 +248,8 @@
    "ticker": "ZN=F",
    "group": "Obligacje",
    "signalCount": 159,
-   "lastClose": 105.890625,
-   "lastDate": "2026-12-22"
+   "lastClose": 105.96875,
+   "lastDate": "2026-12-23"
   },
   {
    "key": "us 2years bonds",
@@ -258,8 +258,8 @@
    "ticker": "ZT=F",
    "group": "Obligacje",
    "signalCount": 105,
-   "lastClose": 101.74609375,
-   "lastDate": "2026-12-22"
+   "lastClose": 101.7578125,
+   "lastDate": "2026-12-23"
   }
  ],
  "videos": [
