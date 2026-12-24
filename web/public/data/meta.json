@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T03:23:48.389009+00:00",
+ "generatedAt": "2026-12-24T10:53:44.798535+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,14 +13,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 92
+   "videos": 93
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 60
+   "videos": 61
   },
   {
    "id": "gemini:recommendations_v10",
@@ -107,7 +107,7 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 237,
+   "signalCount": 239,
    "lastClose": 7378.43994140625,
    "lastDate": "2026-12-23"
   },
@@ -117,8 +117,8 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 163,
-   "lastClose": 27865.04296875,
+   "signalCount": 165,
+   "lastClose": 27865.0390625,
    "lastDate": "2026-12-23"
   },
   {
@@ -137,9 +137,9 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 225,
-   "lastClose": 3644.0,
-   "lastDate": "2026-12-23"
+   "signalCount": 227,
+   "lastClose": 3661.800048828125,
+   "lastDate": "2026-12-24"
   },
   {
    "key": "silver",
@@ -147,9 +147,9 @@
    "name": "Srebro",
    "ticker": "SI=F",
    "group": "Surowce",
-   "signalCount": 195,
-   "lastClose": 42.39500045776367,
-   "lastDate": "2026-12-23"
+   "signalCount": 197,
+   "lastClose": 42.70500183105469,
+   "lastDate": "2026-12-24"
   },
   {
    "key": "oil",
@@ -157,9 +157,9 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 218,
-   "lastClose": 81.12000274658203,
-   "lastDate": "2026-12-23"
+   "signalCount": 220,
+   "lastClose": 81.08999633789062,
+   "lastDate": "2026-12-24"
   },
   {
    "key": "btc",
@@ -167,8 +167,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 231,
-   "lastClose": 47021.5,
+   "signalCount": 233,
+   "lastClose": 48237.4609375,
    "lastDate": "2026-12-24"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1527.949951171875,
+   "lastClose": 1567.739990234375,
    "lastDate": "2026-12-24"
   },
   {
@@ -217,9 +217,9 @@
    "name": "Anthropic",
    "ticker": "ANT",
    "group": "Akcje",
-   "signalCount": 89,
-   "lastClose": 137.85000610351562,
-   "lastDate": "2026-12-22"
+   "signalCount": 91,
+   "lastClose": 152.91000366210938,
+   "lastDate": "2026-12-23"
   },
   {
    "key": "dolar",
@@ -227,9 +227,9 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 228,
-   "lastClose": 106.2490005493164,
-   "lastDate": "2026-12-23"
+   "signalCount": 230,
+   "lastClose": 106.23899841308594,
+   "lastDate": "2026-12-24"
   },
   {
    "key": "euro",
@@ -238,7 +238,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.0689470767974854,
+   "lastClose": 1.0687185525894165,
    "lastDate": "2026-12-24"
   },
   {
@@ -247,9 +247,9 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 159,
-   "lastClose": 105.96875,
-   "lastDate": "2026-12-23"
+   "signalCount": 161,
+   "lastClose": 105.921875,
+   "lastDate": "2026-12-24"
   },
   {
    "key": "us 2years bonds",
@@ -257,12 +257,20 @@
    "name": "US 2Y (futures, cena)",
    "ticker": "ZT=F",
    "group": "Obligacje",
-   "signalCount": 105,
-   "lastClose": 101.74609375,
-   "lastDate": "2026-12-23"
+   "signalCount": 107,
+   "lastClose": 101.73828125,
+   "lastDate": "2026-12-24"
   }
  ],
  "videos": [
+  {
+   "id": "hb-fi7-Ikdg",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-24T02:40:08+00:00",
+   "url": "https://www.youtube.com/watch?v=hb-fi7-Ikdg",
+   "lang": "en",
+   "title": "The Stock Market Just Reached a Critical Level..."
+  },
   {
    "id": "BE_wr7C61yw",
    "channel": "FX Evolution - Trading Academy",
