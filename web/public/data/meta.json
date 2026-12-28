@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T02:53:28.987906+00:00",
+ "generatedAt": "2026-12-28T12:20:36.914917+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,14 +13,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 93
+   "videos": 94
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 61
+   "videos": 62
   },
   {
    "id": "gemini:recommendations_v10",
@@ -107,7 +107,7 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 239,
+   "signalCount": 241,
    "lastClose": 7430.93017578125,
    "lastDate": "2026-12-24"
   },
@@ -117,7 +117,7 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 165,
+   "signalCount": 167,
    "lastClose": 28003.509765625,
    "lastDate": "2026-12-24"
   },
@@ -128,8 +128,8 @@
    "ticker": "^GDAXI",
    "group": "Indeksy",
    "signalCount": 24,
-   "lastClose": 26305.619140625,
-   "lastDate": "2026-12-23"
+   "lastClose": 26324.939453125,
+   "lastDate": "2026-12-28"
   },
   {
    "key": "gold",
@@ -137,9 +137,9 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 227,
-   "lastClose": 3617.800048828125,
-   "lastDate": "2026-12-27"
+   "signalCount": 229,
+   "lastClose": 3608.199951171875,
+   "lastDate": "2026-12-28"
   },
   {
    "key": "silver",
@@ -148,8 +148,8 @@
    "ticker": "SI=F",
    "group": "Surowce",
    "signalCount": 197,
-   "lastClose": 42.28499984741211,
-   "lastDate": "2026-12-27"
+   "lastClose": 41.970001220703125,
+   "lastDate": "2026-12-28"
   },
   {
    "key": "oil",
@@ -157,9 +157,9 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 220,
-   "lastClose": 81.19000244140625,
-   "lastDate": "2026-12-27"
+   "signalCount": 222,
+   "lastClose": 80.94000244140625,
+   "lastDate": "2026-12-28"
   },
   {
    "key": "btc",
@@ -167,8 +167,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 233,
-   "lastClose": 48443.3515625,
+   "signalCount": 235,
+   "lastClose": 48105.48046875,
    "lastDate": "2026-12-28"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1556.739990234375,
+   "lastClose": 1530.0,
    "lastDate": "2026-12-28"
   },
   {
@@ -217,7 +217,7 @@
    "name": "Anthropic",
    "ticker": "ANT",
    "group": "Akcje",
-   "signalCount": 91,
+   "signalCount": 93,
    "lastClose": 157.0500030517578,
    "lastDate": "2026-12-24"
   },
@@ -227,9 +227,9 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 230,
-   "lastClose": 106.25199890136719,
-   "lastDate": "2026-12-27"
+   "signalCount": 232,
+   "lastClose": 106.43000030517578,
+   "lastDate": "2026-12-28"
   },
   {
    "key": "euro",
@@ -238,7 +238,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.0689470767974854,
+   "lastClose": 1.0673497915267944,
    "lastDate": "2026-12-28"
   },
   {
@@ -247,9 +247,9 @@
    "name": "US 10Y (futures, cena)",
    "ticker": "ZN=F",
    "group": "Obligacje",
-   "signalCount": 161,
-   "lastClose": 105.9375,
-   "lastDate": "2026-12-27"
+   "signalCount": 163,
+   "lastClose": 105.921875,
+   "lastDate": "2026-12-28"
   },
   {
    "key": "us 2years bonds",
@@ -257,12 +257,20 @@
    "name": "US 2Y (futures, cena)",
    "ticker": "ZT=F",
    "group": "Obligacje",
-   "signalCount": 107,
+   "signalCount": 109,
    "lastClose": 101.76171875,
-   "lastDate": "2026-12-27"
+   "lastDate": "2026-12-28"
   }
  ],
  "videos": [
+  {
+   "id": "ER3F4y5hrIg",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-28T01:26:14+00:00",
+   "url": "https://www.youtube.com/watch?v=ER3F4y5hrIg",
+   "lang": "en",
+   "title": "The Stock Market Is Sending a Familiar Warning..."
+  },
   {
    "id": "hb-fi7-Ikdg",
    "channel": "FX Evolution - Trading Academy",
