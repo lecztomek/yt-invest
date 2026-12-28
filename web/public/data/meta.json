@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T19:51:41.666134+00:00",
+ "generatedAt": "2026-12-28T01:37:25.273593+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -138,8 +138,8 @@
    "ticker": "GC=F",
    "group": "Surowce",
    "signalCount": 227,
-   "lastClose": 3651.5,
-   "lastDate": "2026-12-24"
+   "lastClose": 3641.300048828125,
+   "lastDate": "2026-12-27"
   },
   {
    "key": "silver",
@@ -148,8 +148,8 @@
    "ticker": "SI=F",
    "group": "Surowce",
    "signalCount": 197,
-   "lastClose": 42.810001373291016,
-   "lastDate": "2026-12-24"
+   "lastClose": 42.73500061035156,
+   "lastDate": "2026-12-27"
   },
   {
    "key": "oil",
@@ -158,8 +158,8 @@
    "ticker": "CL=F",
    "group": "Surowce",
    "signalCount": 220,
-   "lastClose": 80.62999725341797,
-   "lastDate": "2026-12-24"
+   "lastClose": 80.1500015258789,
+   "lastDate": "2026-12-27"
   },
   {
    "key": "btc",
@@ -168,8 +168,8 @@
    "ticker": "BTC-USD",
    "group": "Krypto",
    "signalCount": 233,
-   "lastClose": 50176.30859375,
-   "lastDate": "2026-12-27"
+   "lastClose": 48948.828125,
+   "lastDate": "2026-12-28"
   },
   {
    "key": "eth",
@@ -178,8 +178,8 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1607.219970703125,
-   "lastDate": "2026-12-27"
+   "lastClose": 1569.300048828125,
+   "lastDate": "2026-12-28"
   },
   {
    "key": "microsoft",
@@ -228,8 +228,8 @@
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
    "signalCount": 230,
-   "lastClose": 106.05999755859375,
-   "lastDate": "2026-12-24"
+   "lastClose": 106.12799835205078,
+   "lastDate": "2026-12-27"
   },
   {
    "key": "euro",
@@ -238,8 +238,8 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.067463755607605,
-   "lastDate": "2026-12-24"
+   "lastClose": 1.0705492496490479,
+   "lastDate": "2026-12-28"
   },
   {
    "key": "us 10years bonds",
@@ -248,8 +248,8 @@
    "ticker": "ZN=F",
    "group": "Obligacje",
    "signalCount": 161,
-   "lastClose": 105.921875,
-   "lastDate": "2026-12-24"
+   "lastClose": 106.09375,
+   "lastDate": "2026-12-27"
   },
   {
    "key": "us 2years bonds",
@@ -258,8 +258,8 @@
    "ticker": "ZT=F",
    "group": "Obligacje",
    "signalCount": 107,
-   "lastClose": 101.75,
-   "lastDate": "2026-12-24"
+   "lastClose": 101.78515625,
+   "lastDate": "2026-12-27"
   }
  ],
  "videos": [
