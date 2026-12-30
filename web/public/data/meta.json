@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T03:33:52.022875+00:00",
+ "generatedAt": "2026-12-30T07:09:38.280827+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -138,8 +138,8 @@
    "ticker": "GC=F",
    "group": "Surowce",
    "signalCount": 231,
-   "lastClose": 3564.10009765625,
-   "lastDate": "2026-12-29"
+   "lastClose": 3577.60009765625,
+   "lastDate": "2026-12-30"
   },
   {
    "key": "silver",
@@ -148,8 +148,8 @@
    "ticker": "SI=F",
    "group": "Surowce",
    "signalCount": 199,
-   "lastClose": 41.3650016784668,
-   "lastDate": "2026-12-29"
+   "lastClose": 41.77000045776367,
+   "lastDate": "2026-12-30"
   },
   {
    "key": "oil",
@@ -158,8 +158,8 @@
    "ticker": "CL=F",
    "group": "Surowce",
    "signalCount": 224,
-   "lastClose": 78.4000015258789,
-   "lastDate": "2026-12-29"
+   "lastClose": 78.08999633789062,
+   "lastDate": "2026-12-30"
   },
   {
    "key": "btc",
@@ -168,7 +168,7 @@
    "ticker": "BTC-USD",
    "group": "Krypto",
    "signalCount": 237,
-   "lastClose": 48084.921875,
+   "lastClose": 48546.421875,
    "lastDate": "2026-12-30"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1542.6800537109375,
+   "lastClose": 1566.6400146484375,
    "lastDate": "2026-12-30"
   },
   {
@@ -228,8 +228,8 @@
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
    "signalCount": 234,
-   "lastClose": 106.8219985961914,
-   "lastDate": "2026-12-29"
+   "lastClose": 106.80599975585938,
+   "lastDate": "2026-12-30"
   },
   {
    "key": "euro",
@@ -238,7 +238,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.0625863075256348,
+   "lastClose": 1.062699317932129,
    "lastDate": "2026-12-30"
   },
   {
@@ -249,7 +249,7 @@
    "group": "Obligacje",
    "signalCount": 165,
    "lastClose": 105.65625,
-   "lastDate": "2026-12-29"
+   "lastDate": "2026-12-30"
   },
   {
    "key": "us 2years bonds",
@@ -258,8 +258,8 @@
    "ticker": "ZT=F",
    "group": "Obligacje",
    "signalCount": 111,
-   "lastClose": 101.734375,
-   "lastDate": "2026-12-29"
+   "lastClose": 101.73046875,
+   "lastDate": "2026-12-30"
   }
  ],
  "videos": [
