@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T07:09:39.248811+00:00",
+ "generatedAt": "2026-12-30T15:16:41.351180+00:00",
  "promptVersion": "recommendations_v11",
  "backfillDays": 60,
  "limits": {
@@ -15,10 +15,10 @@
  "sources": [
   {
    "source": "gemini",
-   "n": 53,
+   "n": 54,
    "oldest": "2026-10-05T05:32:02+00:00",
-   "newest": "2026-12-29T05:09:30+00:00",
-   "last_added": "2026-12-29T15:50:56.061024+00:00"
+   "newest": "2026-12-30T04:39:50+00:00",
+   "last_added": "2026-12-30T15:16:26.482838+00:00"
   },
   {
    "source": "youtube",
@@ -35,14 +35,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 95
+   "videos": 96
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 63
+   "videos": 64
   },
   {
    "id": "gemini:recommendations_v10",
@@ -123,6 +123,28 @@
   }
  ],
  "history": [
+  {
+   "id": 58,
+   "stage": "analyze",
+   "finished_at": "2026-12-30T15:16:34.871720+00:00",
+   "ok": 1,
+   "failed": 0,
+   "pending": 0,
+   "cost_usd": 0.0062,
+   "note": null,
+   "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/52778578241"
+  },
+  {
+   "id": 57,
+   "stage": "transcripts-gemini",
+   "finished_at": "2026-12-30T15:16:26.921997+00:00",
+   "ok": 1,
+   "failed": 0,
+   "pending": 0,
+   "cost_usd": 0.0332,
+   "note": null,
+   "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/52778578241"
+  },
   {
    "id": 56,
    "stage": "analyze",
@@ -540,28 +562,6 @@
    "cost_usd": null,
    "note": null,
    "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/48519790490"
-  },
-  {
-   "id": 18,
-   "stage": "transcripts-youtube",
-   "finished_at": "2026-12-09T21:37:39.151497+00:00",
-   "ok": 0,
-   "failed": 0,
-   "pending": null,
-   "cost_usd": null,
-   "note": null,
-   "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/48411187997"
-  },
-  {
-   "id": 17,
-   "stage": "analyze",
-   "finished_at": "2026-12-09T06:05:30.738655+00:00",
-   "ok": 1,
-   "failed": 0,
-   "pending": 0,
-   "cost_usd": 0.0051,
-   "note": null,
-   "run_url": "https://github.com/lecztomek/yt-invest/actions/runs/48240912312"
   }
  ],
  "failures": [
@@ -594,6 +594,6 @@
    "last_attempt_at": "2026-12-02T14:25:51.320487+00:00"
   }
  ],
- "recentCostUsd": 0.372,
+ "recentCostUsd": 0.406,
  "actionsUrl": "https://github.com/lecztomek/yt-invest/actions"
 }
