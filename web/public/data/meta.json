@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T21:27:39.998269+00:00",
+ "generatedAt": "2026-12-31T03:44:23.673772+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -138,7 +138,7 @@
    "ticker": "GC=F",
    "group": "Surowce",
    "signalCount": 233,
-   "lastClose": 3532.39990234375,
+   "lastClose": 3580.300048828125,
    "lastDate": "2026-12-30"
   },
   {
@@ -148,7 +148,7 @@
    "ticker": "SI=F",
    "group": "Surowce",
    "signalCount": 199,
-   "lastClose": 40.56999969482422,
+   "lastClose": 41.814998626708984,
    "lastDate": "2026-12-30"
   },
   {
@@ -158,7 +158,7 @@
    "ticker": "CL=F",
    "group": "Surowce",
    "signalCount": 226,
-   "lastClose": 77.06999969482422,
+   "lastClose": 78.87999725341797,
    "lastDate": "2026-12-30"
   },
   {
@@ -168,8 +168,8 @@
    "ticker": "BTC-USD",
    "group": "Krypto",
    "signalCount": 239,
-   "lastClose": 48560.83984375,
-   "lastDate": "2026-12-30"
+   "lastClose": 51000.3515625,
+   "lastDate": "2026-12-31"
   },
   {
    "key": "eth",
@@ -178,8 +178,8 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1559.72998046875,
-   "lastDate": "2026-12-30"
+   "lastClose": 1641.6300048828125,
+   "lastDate": "2026-12-31"
   },
   {
    "key": "microsoft",
@@ -228,7 +228,7 @@
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
    "signalCount": 236,
-   "lastClose": 106.98699951171875,
+   "lastClose": 106.9469985961914,
    "lastDate": "2026-12-30"
   },
   {
@@ -238,8 +238,8 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.0601080656051636,
-   "lastDate": "2026-12-30"
+   "lastClose": 1.0597710609436035,
+   "lastDate": "2026-12-31"
   },
   {
    "key": "us 10years bonds",
@@ -248,7 +248,7 @@
    "ticker": "ZN=F",
    "group": "Obligacje",
    "signalCount": 167,
-   "lastClose": 105.75,
+   "lastClose": 105.484375,
    "lastDate": "2026-12-30"
   },
   {
@@ -258,7 +258,7 @@
    "ticker": "ZT=F",
    "group": "Obligacje",
    "signalCount": 113,
-   "lastClose": 101.78515625,
+   "lastClose": 101.7265625,
    "lastDate": "2026-12-30"
   }
  ],
