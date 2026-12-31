@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T03:44:23.673772+00:00",
+ "generatedAt": "2026-12-31T07:13:15.799044+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -13,14 +13,14 @@
    "provider": "gemini",
    "model": "najnowsza analiza dla każdego filmu",
    "promptVersion": "najnowsza",
-   "videos": 96
+   "videos": 97
   },
   {
    "id": "gemini:recommendations_v11",
    "provider": "gemini",
    "model": "gemini-2.5-flash",
    "promptVersion": "recommendations_v11",
-   "videos": 64
+   "videos": 65
   },
   {
    "id": "gemini:recommendations_v10",
@@ -107,7 +107,7 @@
    "name": "S&P 500",
    "ticker": "^GSPC",
    "group": "Indeksy",
-   "signalCount": 245,
+   "signalCount": 247,
    "lastClose": 7331.43994140625,
    "lastDate": "2026-12-30"
   },
@@ -117,8 +117,8 @@
    "name": "Nasdaq 100",
    "ticker": "^NDX",
    "group": "Indeksy",
-   "signalCount": 171,
-   "lastClose": 27555.18359375,
+   "signalCount": 173,
+   "lastClose": 27555.1796875,
    "lastDate": "2026-12-30"
   },
   {
@@ -137,9 +137,9 @@
    "name": "Złoto",
    "ticker": "GC=F",
    "group": "Surowce",
-   "signalCount": 233,
-   "lastClose": 3580.300048828125,
-   "lastDate": "2026-12-30"
+   "signalCount": 235,
+   "lastClose": 3576.10009765625,
+   "lastDate": "2026-12-31"
   },
   {
    "key": "silver",
@@ -148,8 +148,8 @@
    "ticker": "SI=F",
    "group": "Surowce",
    "signalCount": 199,
-   "lastClose": 41.814998626708984,
-   "lastDate": "2026-12-30"
+   "lastClose": 42.15999984741211,
+   "lastDate": "2026-12-31"
   },
   {
    "key": "oil",
@@ -157,9 +157,9 @@
    "name": "Ropa WTI",
    "ticker": "CL=F",
    "group": "Surowce",
-   "signalCount": 226,
-   "lastClose": 78.87999725341797,
-   "lastDate": "2026-12-30"
+   "signalCount": 228,
+   "lastClose": 79.38999938964844,
+   "lastDate": "2026-12-31"
   },
   {
    "key": "btc",
@@ -167,8 +167,8 @@
    "name": "Bitcoin",
    "ticker": "BTC-USD",
    "group": "Krypto",
-   "signalCount": 239,
-   "lastClose": 51000.3515625,
+   "signalCount": 241,
+   "lastClose": 50841.671875,
    "lastDate": "2026-12-31"
   },
   {
@@ -178,7 +178,7 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1641.6300048828125,
+   "lastClose": 1637.8399658203125,
    "lastDate": "2026-12-31"
   },
   {
@@ -227,9 +227,9 @@
    "name": "Indeks dolara (DXY)",
    "ticker": "DX-Y.NYB",
    "group": "Waluty",
-   "signalCount": 236,
-   "lastClose": 106.9469985961914,
-   "lastDate": "2026-12-30"
+   "signalCount": 238,
+   "lastClose": 107.04299926757812,
+   "lastDate": "2026-12-31"
   },
   {
    "key": "euro",
@@ -238,7 +238,7 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.0597710609436035,
+   "lastClose": 1.0588732957839966,
    "lastDate": "2026-12-31"
   },
   {
@@ -248,8 +248,8 @@
    "ticker": "ZN=F",
    "group": "Obligacje",
    "signalCount": 167,
-   "lastClose": 105.484375,
-   "lastDate": "2026-12-30"
+   "lastClose": 105.390625,
+   "lastDate": "2026-12-31"
   },
   {
    "key": "us 2years bonds",
@@ -257,12 +257,20 @@
    "name": "US 2Y (futures, cena)",
    "ticker": "ZT=F",
    "group": "Obligacje",
-   "signalCount": 113,
-   "lastClose": 101.7265625,
-   "lastDate": "2026-12-30"
+   "signalCount": 115,
+   "lastClose": 101.71484375,
+   "lastDate": "2026-12-31"
   }
  ],
  "videos": [
+  {
+   "id": "-NYy8fgJgMg",
+   "channel": "FX Evolution - Trading Academy",
+   "publishedAt": "2026-12-31T00:00:10+00:00",
+   "url": "https://www.youtube.com/watch?v=-NYy8fgJgMg",
+   "lang": "en",
+   "title": "Wall Street's Biggest Warning May Be Hiding in Plain Sight..."
+  },
   {
    "id": "PfEidqe1Nrw",
    "channel": "FX Evolution - Trading Academy",
