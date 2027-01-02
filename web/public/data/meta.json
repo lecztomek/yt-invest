@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T19:36:42.505830+00:00",
+ "generatedAt": "2027-01-02T03:31:48.606639+00:00",
  "defaultRunId": "gemini:latest",
  "horizons": [
   1,
@@ -168,8 +168,8 @@
    "ticker": "BTC-USD",
    "group": "Krypto",
    "signalCount": 241,
-   "lastClose": 49074.78125,
-   "lastDate": "2027-01-01"
+   "lastClose": 47258.80859375,
+   "lastDate": "2027-01-02"
   },
   {
    "key": "eth",
@@ -178,8 +178,8 @@
    "ticker": "ETH-USD",
    "group": "Krypto",
    "signalCount": 69,
-   "lastClose": 1611.449951171875,
-   "lastDate": "2027-01-01"
+   "lastClose": 1544.8299560546875,
+   "lastDate": "2027-01-02"
   },
   {
    "key": "microsoft",
@@ -238,8 +238,8 @@
    "ticker": "EURUSD=X",
    "group": "Waluty",
    "signalCount": 21,
-   "lastClose": 1.0551862716674805,
-   "lastDate": "2027-01-01"
+   "lastClose": 1.059714913368225,
+   "lastDate": "2026-12-31"
   },
   {
    "key": "us 10years bonds",
